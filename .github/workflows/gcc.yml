@@ -193,6 +193,12 @@ jobs:
         ctest -L auxiliary --output-on-failure --no-tests=error
       working-directory: ${{runner.workspace}}/ERF/build
 
+    - name: Run Immersed-Forcing and Cloud-Optics Integration Tests
+      if: matrix.particles == 'OFF' && matrix.particles_precision == 'DOUBLE' && matrix.mesh_precision == 'DOUBLE'
+      run: |
+        ctest -L '^(immersed-forcing|cloud_optics)$' --output-on-failure --no-tests=error
+      working-directory: ${{runner.workspace}}/ERF/build
+
     # Keep the existing DOUBLE unit/regression coverage and add focused SINGLE
     # SHOC and SBM remapping runtime checks without repeating the full unit
     # suite in the SINGLE build.
@@ -208,6 +214,12 @@ jobs:
         ctest -R '^(SBMRemapping|SBMFoundation)\.' -j 4 \
               --output-on-failure \
               --no-tests=error
+      working-directory: ${{runner.workspace}}/ERF/build
+
+    - name: Run SINGLE SBM Integration Tests
+      if: matrix.mesh_precision == 'SINGLE' && matrix.particles == 'ON' && matrix.particles_precision == 'SINGLE'
+      run: |
+        ctest -L sbm --output-on-failure --no-tests=error
       working-directory: ${{runner.workspace}}/ERF/build
 
     # The SDM diagnostics restart check, in the leg that builds the ML-uphys diagnostics.
@@ -247,6 +259,23 @@ jobs:
       run: |
         ctest -L smoke --output-on-failure --no-tests=error
       working-directory: ${{runner.workspace}}/ERF/build
+
+    # For ci-required: the tests this leg registered and the ones its ctest calls selected.
+    - name: Record registered and run tests
+      run: |
+        mkdir -p ${{runner.workspace}}/ctest-record
+        ctest --show-only=json-v1 > ${{runner.workspace}}/ctest-record/registered.json
+        cp Testing/Temporary/CTestCostData.txt ${{runner.workspace}}/ctest-record/
+      working-directory: ${{runner.workspace}}/ERF/build
+
+    - name: Upload registered and run tests
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      with:
+        name: ctest-record-${{matrix.mesh_precision}}-${{matrix.particles}}-${{matrix.particles_precision}}
+        path: ${{runner.workspace}}/ctest-record
+        if-no-files-found: error
+        retention-days: 1
+        overwrite: true
 
     # A test that dies on a signal (for example SIGILL from amrex.fpe_trap_invalid)
     # writes Backtrace.<rank> into its run directory; the log only says "See
@@ -367,3 +396,57 @@ jobs:
           # 'skipped' is legitimate (path filters); anything other than that or
           # 'success' means the matrix did not pass.
           [[ "${result}" == "success" || "${result}" == "skipped" ]] || exit 1
+
+      - name: Download registered and run tests
+        if: needs.library.result == 'success'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: ctest-record-*
+          path: ctest-records
+
+      # CTestCostData.txt lists every test a build directory's ctest calls selected,
+      # except tests whose names contain spaces (parameterized GoogleTest cases).
+      # A test registered in some leg but selected in none fails here.
+      - name: Check every registered test runs
+        if: needs.library.result == 'success'
+        run: |
+          python3 - <<'PY'
+          import json
+          import sys
+          from pathlib import Path
+
+          # Run by ci.yml's infrastructure and stress steps, not here.
+          RUN_ELSEWHERE = {'erf_mpi_gtest_listener_self_test', 'erf_unit_tests_shuffle_repeat'}
+          legs = sorted(p for p in Path('ctest-records').iterdir() if p.is_dir()) if Path('ctest-records').is_dir() else []
+          if not legs:
+              print('::error title=CTest coverage check::No ctest-record-* artifacts were downloaded.')
+              sys.exit(1)
+          registered, labels_of, disabled, ran = {}, {}, set(), set()
+          for leg in legs:
+              for test in json.loads((leg / 'registered.json').read_text())['tests']:
+                  name = test['name']
+                  registered.setdefault(name, []).append(leg.name)
+                  for prop in test.get('properties', []):
+                      if prop['name'] == 'LABELS':
+                          labels_of.setdefault(name, set()).update(prop.get('value', []))
+                      elif prop['name'] == 'DISABLED' and prop['value']:
+                          disabled.add(name)
+              for line in (leg / 'CTestCostData.txt').read_text().splitlines():
+                  if line.strip() and line != '---':
+                      ran.add(line.split()[0])
+          if not registered:
+              print('::error title=CTest coverage check::No registered tests found in ctest-record-* artifacts.')
+              sys.exit(1)
+          unrecordable = {name for name in registered if ' ' in name}
+          never_ran = sorted(set(registered) - ran - disabled - unrecordable - RUN_ELSEWHERE)
+          print(f'{len(registered)} registered tests across {len(legs)} legs: '
+                f'{len(ran & set(registered))} ran, {len(disabled)} disabled, '
+                f'{len(unrecordable)} not checked (spaces in the name), {len(never_ran)} never ran')
+          for name in never_ran:
+              labels = ';'.join(sorted(labels_of.get(name, ()))) or '(none)'
+              print(f'never ran: {name} [labels={labels}] (registered in {", ".join(registered[name])})')
+          if never_ran:
+              print('::error title=Registered tests that never ran::' + ', '.join(never_ran)
+                    + '. Add or widen a ctest step in gcc.yml that runs them in a leg that registers them.')
+              sys.exit(1)
+          PY
