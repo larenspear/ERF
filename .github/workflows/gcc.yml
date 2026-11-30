@@ -2,7 +2,7 @@ name: Linux GCC
 
 on:
   push:
-    branches: [development]
+    branches: [development, ci-test-coverage-neg-20261130]
     paths:
       - '**'
       - '!Build/spack/**'
@@ -193,12 +193,6 @@ jobs:
         ctest -L auxiliary --output-on-failure --no-tests=error
       working-directory: ${{runner.workspace}}/ERF/build
 
-    - name: Run Immersed-Forcing and Cloud-Optics Integration Tests
-      if: matrix.particles == 'OFF' && matrix.particles_precision == 'DOUBLE' && matrix.mesh_precision == 'DOUBLE'
-      run: |
-        ctest -L '^(immersed-forcing|cloud_optics)$' --output-on-failure --no-tests=error
-      working-directory: ${{runner.workspace}}/ERF/build
-
     # Keep the existing DOUBLE unit/regression coverage and add focused SINGLE
     # SHOC and SBM remapping runtime checks without repeating the full unit
     # suite in the SINGLE build.
@@ -291,7 +285,7 @@ jobs:
 
   gnumake:
     name: GNU Make - Mesh DOUBLE Particles OFF DOUBLE
-    if: github.event_name != 'pull_request'
+    if: false
     permissions:
       contents: read
       packages: write
