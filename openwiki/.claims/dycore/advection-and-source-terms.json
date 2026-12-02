@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:306d04f88ecd813a72e7bfe8b33d7bec56480f7f501ebdaf1296ac25a4443d63",
+  "claims": [
+    {
+      "id": "claim_028002fd7d8f46e9b426d22e3fc722f6",
+      "statement": "Advection schemes are chosen independently for horizontal and vertical directions for three variable classes: dycore (momenta, rho, rho*theta), dry scalars, and moist scalars.",
+      "evidence": [
+        {
+          "resource": "repo://Source/DataStructs/ERF_AdvStruct.H#L30-L75",
+          "version": "repo-lines-v1:sha256:61c082d9ab58102457a6edf59f3ac31ef050e58c4aed806bb2cfe84881fe1a4e:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhZTVjZTYxZDk2NjM1YjcwYTE2YzkxYWRmMjNhNWJmNjM5YTBjYjJkY2I3YTJlNDBlMzRmZDRiNTBhNzhlYjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYzMzgyMjU1NWM0NzliYTQyMmI0YTA2N2ZjOTkwMjljZmU3NDNjYmRjMTE0M2Y0OWMwZDNiNjY1MDE2M2M3ZWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVlMzNmYmYyZjNhZTA1NzVkMmU1M2U1YzBiMzUyN2M4NzIyYTAyNTRmOGY4ODNjZWMyNGExNWNjMGQ3NjA1MWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAxMWNmYTg3YmI2YTdmODNhMDQxM2Y0MmU1YmI4NDBhZTBlMzM5YjZiZjY1OTg0YTA4ODUyZDdhYzEyMGRjOTQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d9e0370ee34a4390867d887ac0c888be",
+      "statement": "Supported advection types include centered 2nd/4th/6th, upwind 3rd/5th (with Blended aliases), Upwind_3rd_SL, and WENO3/5/7, WENO-Z 3/5/7 and WENOMZQ3.",
+      "evidence": [
+        {
+          "resource": "repo://Source/DataStructs/ERF_AdvStruct.H#L320-L400",
+          "version": "repo-lines-v1:sha256:9b84a913fe3569067eaebb8163f2d228260c890cd1971d54ca7bd382301eceda:eyJzZWxlY3RlZExpbmVDb3VudCI6ODEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3NzBiZTNiYjU5MDc3ZTY5MDYzZDlhMjljMjk4NTliM2VmNDFmNWIzOWVjNjA3OTg1OGZjNzkzNmJiMDhhYWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2OTM3ZjQyMjYxM2RlMzQ2OThkYjRlZjkyODRiN2NhZWU5MWFhNTcxMWM2NTdhN2FlOTEzZGIxYjNhMDJhNzMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIwYjc3ZjcxYTM2NGRhOTg2N2NjNTAyZmEzNjEyNzMzMTgwYWFjOTM2MGUxM2U5NzAxN2YxMjI1YjlmZjU0YjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU3MzY4NmIzYmQ2ZDUyNTE2N2YzODUyODlmOTI0NjNjYzg0NTdjNzExYzk4NWE1MWI0ZTk3ZmU1NTkwNTUwMDMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_41af735ac4d24e718281e747f2d1f024",
+      "statement": "Momentum advection dispatches to separate kernels for ConstantDz, StretchedDz, terrain-fitted, and EB meshes.",
+      "evidence": [
+        {
+          "resource": "repo://Source/Advection/ERF_AdvectionSrcForMom.cpp#L110-L130",
+          "version": "repo-lines-v1:sha256:6c596c31470f2ea98bfd980b2426d93e4e0c416f18ef77eb7e7d42380bce1957:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBjNTA3ZjM0YjRjMzJhYzA0MzMzOTZiYWNmN2U3NmU3NWE0MmVlOTNlMTI2YjFhYjJlYTk0NDdmMzUxMzU4OTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyMWY4NGE4NGE5MmUxMzE4NjYxNzZkZWRlYjZlYWI0NGRiMjE0MTFiZTkwY2ExYTdhMzE2MWI3ZjA3NjZjNzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ5OTk3MmEwMTUyNTlmZTZjMGM2MWM3MmIwNDM5ZTI3M2I0YjhlY2Y1YmE4YzA5N2ZhNDQ5MmRkY2ZlYTNkMGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBiMzAxYWI4NTMyYWM0NmRjZGVkNjg0NTFkYTVjNGM4MzM1ZjU3ZGU1NmFjYzk1M2YxMmRiYmQxZmM0NTAyMTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_568210c0351d4ad79855be73d6774c5e",
+      "statement": "Advection kernels are templated on horizontal and vertical interpolation functor types such as CENTERED2, UPWIND3 and CENTERED6.",
+      "evidence": [
+        {
+          "resource": "repo://Source/Advection/ERF_AdvectionSrcForMom_T.H#L29-L35",
+          "version": "repo-lines-v1:sha256:1b78c619777cadb6ed3b7b8334ae4da9ab761abd7bf22d9947c2f7be338af972:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzhkNGM4YmYwZmI4ZDgzZTVlMDVlODU4YjlhMmNjNGI4MTFhYTQxNjgzODM1MmM4ZDZjNDljZTgyYjVhMmE4NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmQ5ZGNjM2ZkZTFkZGMzMmVlM2Q4MTFjOGMwYjQ0ZDg2OTE5OGIxYWFiYWQwYzExMGRiYWM2ZWYxMDQwM2RjNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODk5NzFhNjY5ZDVhNDlkYjY3Mzk0ZDVkYzUwOWVhZjg5YjlhZjI3M2FlMGY3NGZjNTQ1Mzc3ZTM2NjExZWRiOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDQzYjYyM2M1YzMwYzZhZTIzZDYwMWNmNjRkMDA3NjhhYzJhYTYyYWIyMWQ2NWQ5OTg0ZDg4NDYzODU1NDE5MyJ9"
+        },
+        {
+          "resource": "repo://Source/Utils/ERF_Interpolation_UPW.H#L9-L12",
+          "version": "repo-lines-v1:sha256:d3b00a1c38210e9b207a366d6171848f3887aeabd108c7a5f24846f2f04d7670:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGY1MWM5YjZmY2I2NjNiMjBjYTMwOWVjYzg5NTUyZmM1MTUwN2E2MTkwOGIxOThiYWU3ZGFmMTI0MTI3Mzc1OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTYzOTk2ZDY1ZjJhMDliZjEwM2FmMjY1ZjQxN2NkZmQ0NzcxNTQzMmE5NzRlZTQwMWY0N2NiZGFiZGJiYmI3MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmUxNmEyMDU1YTAzMzhhM2Q3MmIzZTJiNzZjODQyYmEzMjQ4NTVlNWJiOTQxNjhlYjdjN2M5NjI1YmI0Yjk4ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTMzZWU4YjZkZTc3NTkxZmMzMTE3MzlkZjM1ZTJmZTBhZjMxYTFjNjEwMGM3ZTBlZjQxNjc2MzNhM2NlMTJhMiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_b1cff060adde4329b71aafc0205a760b",
+      "statement": "AdvectionSrcForRho records face mass fluxes (area times momentum over map factor) and time-averaged momenta that are then used to advect scalars consistently.",
+      "evidence": [
+        {
+          "resource": "repo://Source/Advection/ERF_AdvectionSrcForState.cpp#L18-L66",
+          "version": "repo-lines-v1:sha256:1ea2468e6549696491a75f43e97cd737a4900750308cef172833b34c5de3a3cb:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNjODVjZDRlYTJiMDlkNWMzZTI3ODY1ZGYxMTFlYWNkMTQ5NTY5M2VkZWJhNjUzZmYyNTZmMzBjZTdiMTllNGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyZDExY2FmNDNlOTdlZjM2OWU2YmVlZDFhMjY4YmQwNTgzOGYyOWI5ZGQyNTRiZjY5YmE2NDg4NDE0NzIzNGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM3ZWViNjQzYmZjMGFiN2ExNWU3ZTZkMjcxYTg0NDRkNGEyZjg1ZWU3ODM4YjY5ZWNjZTFhZDNkNGEyYmNkYTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU1MzdhODA5MTBmNzYxYmY3ZmZjZTA5MTNlODQxZmE2MjU5NjYxM2Q1OTdkNGJjOGFhNzlkOTA2ZjIyMmUzNzkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1b219764a6fd492fb42cdea9ff41a97d",
+      "statement": "make_sources assembles cell-centered sources in a fixed order: user sources, radiation heating, Rayleigh damping, large-scale forcing, subsidence, numerical diffusion, sponges, turbulent perturbation, sounding nudging, canopy TKE terms, immersed forcing, and four-stream radiation.",
+      "evidence": [
+        {
+          "resource": "repo://Source/SourceTerms/ERF_MakeSources.cpp#L230-L248",
+          "version": "repo-lines-v1:sha256:f627e8429f0c2652a78b19b0d66675552501da4f4e7a0bafddad6fe3a39a4469:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc5MDNkOWM5NDI2MGQ2MWU2NGJlZWQ5ODg0M2JjY2FiMTAxZGEzM2Y4NmJkNThmZWRmOWM3MjNiNzEwNTgwNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhlODFlMGM1Nzc1MDEzODk2ZDMxMGE0ZWIwNTI1OGQ2NzZlMmI3NGNiNWZmMjE2MzMwMTAyYzQ0NjlhOWI3MWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFmMDgzMTVhMjA2Yzk1ODMyODljNGNmMzFkNDEwNDU0YTQ4YmY4NTY1OGQxY2M4N2FlYzYyN2M3MTdkNTMzYWEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_05cfec5a8fe4494c885de453b774fee7",
+      "statement": "make_mom_sources assembles momentum sources for Coriolis, Rayleigh damping, geostrophic forcing, subsidence, sounding nudging, numerical diffusion, sponge, forest canopy, immersed forcing for terrain and buildings, and constant mass flux, while buoyancy is computed separately.",
+      "evidence": [
+        {
+          "resource": "repo://Source/SourceTerms/ERF_MakeMomSources.cpp#L102-L117",
+          "version": "repo-lines-v1:sha256:7db1525828820d6b05c0eb544b0b4ced1061579723faa70e5110c37fd768498f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYxMTM1M2JmN2RkYTg2MGYyNWI0NWFiOTkxMmMxNTA0ZDJiMTE4MDY1ZDU3NjRmY2RlY2FkZjNlYjFlOTk5NzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYxMTM1M2JmN2RkYTg2MGYyNWI0NWFiOTkxMmMxNTA0ZDJiMTE4MDY1ZDU3NjRmY2RlY2FkZjNlYjFlOTk5NzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMzMDI1MzQwMTZlZDViN2I0YWI2NDM3OGIyOGU5NjU2NDU0OWU0ZDNlNmFmM2I2ZDgxMDAwMjRhMjc5ZDYyNDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdjODI3MDY3MTJhODMyMTkyODRhZWYxYzA1MDYxMDUwNjMzMWQ0NjU2MmRiNDFjNzJjZTk4ZDZlZGU1OGIyMTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e8def9fc0b124fac924f6f51d930fc62",
+      "statement": "Within each RK stage's slow RHS, make_sources is called first (resetting cc_src), then mass-source and fire heat-flux terms are added, followed by make_buoyancy and make_mom_sources.",
+      "evidence": [
+        {
+          "resource": "repo://Source/TimeIntegration/ERF_TI_slow_rhs_pre.H#L128-L175",
+          "version": "repo-lines-v1:sha256:5e3d3cf1950453b420656ec34dc66cb3fbb92b4e554264e46525f54290f4a39f:eyJzZWxlY3RlZExpbmVDb3VudCI6NDgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhMzhmNDY3NTNjOWMwNTI1ODU3Njc2OWY4MTlhMjM4ZWNlODAyNWEyNTU3YzhhY2FjOTJiODJjZDBmYzA3YzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkYzUzMTJjMDY5MTE3OTE5NmZlZjE0NGUzOWIzZTM3ZDhhYjJiOTQ5NWFkZTg2ZTJiNDQ2MzVjYjcwODJiMmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMzYTk2ZDAwMDc1N2ExNjY1ZTBkNWIwNzVlZWYzZGZmYWM2ZDI2MzdhZmMwMzQwMDA5NTYwZjQwMmJjOTZkNWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJkMDE2YmVjNzkwOTFjMmVlMjYzMGQ1NmJlNzc1NTRkOTJkNzdiM2ZmY2U5ZTkwZTYzZWM3YTkzNmE4YTYzNzgifQ"
+        },
+        {
+          "resource": "repo://Source/TimeIntegration/ERF_TI_slow_rhs_pre.H#L266-L280",
+          "version": "repo-lines-v1:sha256:27d6cca56c2461761f70866f11c9b863d800abafe15a0aa4d5d8635556f02e83:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZkM2FhYmI1YWE2YWMxMzNmMDQwMDc4MDFmMDY5OTU0YmMwMzFlODEyOTA1NzFhNjU3YmMzMzE1ZGE0Y2NmNzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUzNzZkNWY4YjhjYWQ4ZWZhODUwNDIwMDA4NDQyZjJkNTg3NThiMmY1NTQzYjgzZjBkMjAwYTI1ZDdhYTdlMWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5NzA1Y2E0MTNhYWU1NjFhMDM4MDk0NmE1NWQ1YjE1MjU0MmY1NWE2N2U1MmRjZjc2ZDczNzM5ZGNiYzIwOTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE2M2ZkZWIzZjUzYjhkNmNiN2VhNzIyOGM1ZTQ5OTkyZGFlODAzYzMxMTVjODcwNWIzNmJmY2M0Y2MwOGU0NTAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4a03a23f9f69466e9dbd388492c1f568",
+      "statement": "The 6th-order numerical diffusion is currently deactivated: a nonzero erf.num_diff_coeff aborts and use_num_diff is forced to false.",
+      "evidence": [
+        {
+          "resource": "repo://Source/DataStructs/ERF_DataStruct.H#L1888-L1897",
+          "version": "repo-lines-v1:sha256:5aa5b0e074f1a4b548902af7a179f9c739a149a8a47cf2427bfc59de6d2444fa:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdkOWQxZWMyZmIzOWNlNTdlNDQ5ZmJjNGQ3NTMzY2UyYzBiMDMyZjJiOWIwMzA1NDYzMTkwYzdiZWZiNjlkMjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxNmU4M2U1MzYzMzM2NjExZDEyNjQwMjM3M2UxZDgzMmJlMjlkZTA4MGM2MTljOTAxOGI2ZWE5NWEyNDgzNzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE4OGIxNmFmYmFhOTlmZmU2NDZkNWEwYjcwYTBlYWE5YWRkYTFmNzllZjRmM2E5NWJhYzg4MTZiOGExYTBmN2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU4MjQ0YjY2NzY1MGNjNzNiNGUxYjIyZTA0MGI0MzRmZmVhZGE3ZGYwNDcyMzE4M2UxZWExOGZmZTE1YTM3NWIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_99c0546e178546aeadafe5952ce7e18d",
+      "statement": "Rayleigh damping can be applied slow or fast and explicit or implicit, and sponge zones are Standard or Input_Sponge, disabled when sponge_strength is zero.",
+      "evidence": [
+        {
+          "resource": "repo://Source/DataStructs/ERF_DampingStruct.H#L35-L52",
+          "version": "repo-lines-v1:sha256:3c21cc6209a830d2b02d2c4b1cc04f87ba3b596755c59a6e518d2eee10d82b08:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU1YmQ5MWE3ZDAzNWMxMjE4OTNiNTE3NjBiNGIwNmY5ZDRkY2E1ZTIxYzlkMTYzOTJkNmI5YTAzZDg1ZTE0YmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFhZTc2NGJjNWIzZGY3NDllYmE4N2IzMjczMDEyZDYyZjJjZDE1NGJhMmJhNDkzZjdlNWZiN2EyYTVjZTEyNzQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY0M2QyZGJjNDA0ZjQ0NGUzNTIxNTRkN2I4YzFmZDlhMWJjYThmZWFlZDVhNGU2YTAzYmRmYThhMTBhMDYwMmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZhZDcyNWQ2ZmI3NjEzMjI2MzI3YjdlN2VmY2Q2YTM0NDZmN2RiODJlMjRkYWVlNTgwYmQyNzY5MDI5Y2ZkYTAifQ"
+        },
+        {
+          "resource": "repo://Source/DataStructs/ERF_SpongeStruct.H#L14-L44",
+          "version": "repo-lines-v1:sha256:6303159f0b7af1d018b2d86ef4b187e5b0c9363fe6cbd4b740c79a575bc58ba0:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwMzExZTBlODg4NzRlNWJjMGJjMjc1YmU0MDhmZjgyZGFkMTYzZTgzM2I2ZTA1OTU3MzUyNzEyMDdjOGZhMzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYyNzNiNWFkZjc5ZDgyOGI5ODBmNjgxMjUzMWRmMWJkZDU0NjExYzQ5OTc4ODcyOGFkZjVkNDlmN2YzMTk0NGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI3ZTBmY2Q1MTU3MzZlYjkzOWUzMDc4YjliNGZiNWRkM2YyMWVkMjlmYjk4Y2RjM2NlMzNjM2EzYWNkYmE4NjIifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-02T20:48:38.594Z"
+  }
+}

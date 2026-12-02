@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:e205bb4b8f4294095016be3f72daf2e0ef78cddef2610c7c74cc62988ba14926",
+  "claims": [
+    {
+      "id": "claim_176708d516c7435aac8adaa62b9e90de",
+      "statement": "ERF is a single class deriving from amrex::AmrCore, and main() constructs one ERF object then calls InitData() and Evolve().",
+      "evidence": [
+        {
+          "resource": "repo://Source/ERF.H#L117-L126",
+          "version": "repo-lines-v1:sha256:008aaada508c048313d69132428720d836bb7a6fd22dc19826aee555d1c2b1e2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhMzQ5YmJkMWEyMTEwNGYwNTFlMzRiMmM4YTllNzBjYzdmYmI1MGJjMTlhNjc3ODFmMmExNDBjMzg2ZDk0MzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQwZjMwYTYyYWRiMDQxOGNlNDc4YTAzOWM2ZWRjZWUyYzAwNzU1MmMwMTM0ZWRjM2U1NmE0YmE5YTk5Yzg5YjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJiNzk2YjgzMjE0NjI0ZmM5MGZkOWEzNzQ3YzUxOWMxNTI5MTlhMWFjODQ2NDIxNmE1YTRiZjY5NTY5NWQwNGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhkYmQwMjVhYjhiNzI4NDQ3ZDc0OWU4YTZiNmY2MDRhZDBjNjlkY2IyNzdlYmRhNzU1ZjcxYjBkMzY0NTlmZmUifQ"
+        },
+        {
+          "resource": "repo://Source/main.cpp#L318-L345",
+          "version": "repo-lines-v1:sha256:91b6bf31fcc563661d3467fe3f6c33609cc7ed9aaff40a5a38bc701904f85cc7:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI5MDU2NTdkMWRlODllMTMyZDU5ZWY1NTY1NWMzN2M4YjFkMWQ2NTQ3MDZiMWMyMWU2ZGYxZDM0YjQyZTg2ZjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2MGM3NTNlOTllYmYyYzkyMmIzMGRmZGFkNzkwMzkyYjUyOGM5MDkzNmYwZTgyYzc3NjFlY2M0MGEyODA4YTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgwNzc5NTQ0YjA3ZTRlZjc4MmZiYjZhYjM2YmNkYjZiODMwNTQxZDc1NDE0OGRiZDMzODA4Mzg3MzY3YjQ3MTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk5OWJkZWZlZWFjYTYzNDBlMDI5MGRjODZlODg5Yzg5ZDVlMTg5YWE1YmE0NGI1ODViM2I3MDczNGY0YTYyZDgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_880d1a03dea8407f991f47b75809ad4a",
+      "statement": "main() handles --validate-input, --help and --describe options before amrex::Initialize, and aborts when the inputs file does not exist.",
+      "evidence": [
+        {
+          "resource": "repo://Source/main.cpp#L262-L310",
+          "version": "repo-lines-v1:sha256:c6e9e8655f73cd1ae7b18341eec5d42ba5535b1f9bdece0c9e6c2daa2b2a27a4:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIwMzgxYTNlOGY3NjFhYTViZTY2MWM3MWEwN2MxODA0MTIxYmQzOTA3OTU4ZjI5MmJlMzM5ZGZiNDBhNzA5MzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZkYWIyNmJiM2JkMGFlMWE5Mzc5Zjg5MGNmMTc2NDg0MTM1NWZhMDA1YzUyODdlMDM1MGRmY2MxMjY0MWRmNjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVjN2RlMzVjNWU3ODdhM2IwNzFkZGI4ZjU2YWVhOGI1MmJmNWVlNWNlY2ZkNTI2YWYwYTRhM2U5NjQwM2Q0MGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMxY2YxMjAyNGFiMjA1NWViZjAwMjE0MzdlYzViY2JlODZiOGU5ODA4NDA2NWJjOTUxNTI2YjdmNTQwNDMwYmIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_986ac87eea2c42df8d78faf04682614b",
+      "statement": "add_par sets ERF-specific AMReX defaults before input parsing, including no_box_split_dir=2 (never split grids vertically), n_proper=2, max_grid_size=2048 and blocking_factor=1, and maps erf.n_cell/prob_lo/prob_hi/is_periodic aliases onto amr/geometry keys, aborting when both forms are given.",
+      "evidence": [
+        {
+          "resource": "repo://Source/main.cpp#L22-L160",
+          "version": "repo-lines-v1:sha256:8b8a0d292938b227f3ce6a0ad8ccfbda0ff056bbd9297e960570958f9e291def:eyJzZWxlY3RlZExpbmVDb3VudCI6MTM5LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIyYjRjYTRmYTMwODJiMmFjMTA2OGJmN2Y5YmVjOWVjMjM4ZTUyYjQ4NDY3Mjg1NGJlYzhmMWVmYTg3NDUxNzg4IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI5YTJlNjE5ZDM2Y2NhNjk5OWU2Y2VlNWE3NTIxYWZjMmMxNzRmODY0MDk4NTk3ZmIwMzZlYzI2YTY5NzU5OTVlIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIwMGZlOWMyZWM4YWFkZmM0YTE3MTU0MjI3OTEzZWZhMjYyZGRjMTRiMzZmM2IyZTVhMmI1ZjNiNGEyZjlkMTI2IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJkNjUyNWIzODc4Zjg0NDk3ZWFkNzc3Yzc1ZDI4OWVmNzEzOTUyZmI5ZDExMDcyN2NhZTRhODhkZTBhZGI4YzNhIn0"
+        }
+      ]
+    },
+    {
+      "id": "claim_e0c6a50dc71d4dccaf80787214951415",
+      "statement": "An atexit trap makes any exit() taken while AMReX is still initialized report failure, flushing Fortran units and calling MPI_Abort.",
+      "evidence": [
+        {
+          "resource": "repo://Source/main.cpp#L170-L240",
+          "version": "repo-lines-v1:sha256:fcf5c5d86ab1527668f0708e0efc9cc21a4a16a528ca1b9033eeed84d9e6aa08:eyJzZWxlY3RlZExpbmVDb3VudCI6NzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgxMWE2NDkxYjFmZDc1NDQ2OTVhYzExYzg1YThlMGVhNzVhNmEwMWM1YWUxMmVmZTJjMzVkMmU0YzhjNmQyYTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhMzQ5YmJkMWEyMTEwNGYwNTFlMzRiMmM4YTllNzBjYzdmYmI1MGJjMTlhNjc3ODFmMmExNDBjMzg2ZDk0MzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhhYjQ5OTkyYjlhNWYxNTJjMTY5OThjZGE4NTZkNmJlOTJkZmZhM2JiYjgxZTc1MzZjYTM2MTZjMDVkNzk3ZjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE0MDI4M2M4NDc0Zjk1Y2QwYmIxNmRlZTlmM2JhZDZhODcwMThjY2Y1YjIxODM3ODAwNDFkOTNmMDdiM2ExNWMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a1d66ae665024bf29c19104f77d12cbb",
+      "statement": "ERF_shared reads parameters, records execution provenance, initializes microphysics, fire, flood and (when windfarm_type is not None) wind-farm objects, and obtains the problem object from amrex_probinit using the zlevels_stag vertical extent on non-ConstantDz meshes.",
+      "evidence": [
+        {
+          "resource": "repo://Source/ERF_Constructors.cpp#L439-L498",
+          "version": "repo-lines-v1:sha256:c97fa35f7c7edb328b9a3cea2e7719006fdcf7727b05627f4078d3aac3006828:eyJzZWxlY3RlZExpbmVDb3VudCI6NjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVmNDVmODU5Y2M0Zjc0MTdmODU3NjMzMGVkYjhkZjhhYzZiYjkzMjcxMTIxNWM2YTU2MWNhNThlMmU5YWZhNzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY2MmRlYjJiY2Q0YjczOTU0MGY2MDhkMzEyMDczYzk4M2FlNThmOWM4YjhiZDZhNmYyMTNlZTlmOTY4MTI1NmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY2YWEyNTM0ZTkyZGM0Y2I5ZGZlMTNiYTQ2MmU4NmM2MzQ1YTFhZWEzMjE4Njc1ZjVmMTdkZTgyNTRmNzYzZjcifQ"
+        },
+        {
+          "resource": "repo://Source/ERF_Constructors.cpp#L620-L631",
+          "version": "repo-lines-v1:sha256:64ef49d351333d221eb4f909244ffaafb0998830e876bdd4dd59a36593df48be:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhMzQ5YmJkMWEyMTEwNGYwNTFlMzRiMmM4YTllNzBjYzdmYmI1MGJjMTlhNjc3ODFmMmExNDBjMzg2ZDk0MzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEyNzVlMGFjYzU3NjVlNWNjN2VkNGE3YmI5YTBjYmYzODZjNDUxNGQzMzhmYWRlYWE3Y2RkY2JiZGE1MDMyNjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhjYjIxZTVhMzg2NWRhNDFkMzA5MGYzZjY1NTRiNzdjZDJkMDJmNzYyZjE2MDQwMTQ1NmRmNDgwNjE5MTZmYmMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c4c45023693148578d0c7c822a34dbce",
+      "statement": "InitData_pre starts from scratch via InitFromScratch unless a restart checkpoint is given, in which case it only calls init_bcs; InitData_post performs the restart.",
+      "evidence": [
+        {
+          "resource": "repo://Source/ERF.cpp#L1986-L2062",
+          "version": "repo-lines-v1:sha256:951ae2be7aa314cda660af8621b1c61cc74ce5c09c582919d01f1e9a42f91943:eyJzZWxlY3RlZExpbmVDb3VudCI6NzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlmNjUyYzE2ZTA1ZWJhZWJkZGQ0ZTE2ZmE4ZWIyNmNkOTNhMGY2ZjMyZWZkODA2ZDE4ZWUxZDY0MWIxNDFmNjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3MmE0MjkzODJiMmUxNDcxOGUwZTM3YjA1NzBhOGExNzAyOTkxZmNkODQ5OGNkODQwNjBhOGJmNGYwNTAxN2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhmZGY0Y2ExYzFlNWU2NGM4ODA5NDkzNGVkMzE4ZmY0NjQ5MjRlYWFkMTNiNTFkNThjZjc0ZDA4MzA5MmFmMjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIxZDM0MjkxNzZhZTViMzZmYWExNzhiOWE2NGNlNzMxNTUzOGRiMTQwM2I1OGI3YjI4MjNjNWUwYjMzYTc5ODYifQ"
+        },
+        {
+          "resource": "repo://Source/ERF.cpp#L2101-L2115",
+          "version": "repo-lines-v1:sha256:17286f7c76799473d2c2c11117950d214fff86bfe21f85b6e60e6f1bcff2ee1d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhMDFjNjcxYjZjMjdiMTJlMzg4YzM1NDcyM2YwYTRiYmE0ZWUzMjY1ZjQ5OTMyMjQ0NTNjYWY4YTM3MWIyZTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE3NmQzNzkyMjJiNWE1Y2VhMzUwYjk4NDgyYzZlZTY5ZWNhNzU2MTIxM2FjNWQ2ZjljM2U1Y2M1ZGNjOTcyNTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY1ZWExNTBmNzBkY2JhOGZiODAzZjJmZTE2ZjY3MGZhNTRlZTk5MjkyOWI3OTY2ZDE5MTZiMzBlMzZkZDVmNTMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d57b56c3c2084ecc9ffc44b00e4c48cd",
+      "statement": "Lagrangian microphysics is only available when built with ERF_USE_PARTICLES; otherwise initializeMicrophysics aborts.",
+      "evidence": [
+        {
+          "resource": "repo://Source/ERF.cpp#L4581-L4600",
+          "version": "repo-lines-v1:sha256:9068822feb7b981a1c4a4a0b234d0b25ca92f5182697e217cab85562400f3062:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI1OTU0ZjFkOTljYjY1MjllNTdkOGRkMTUxYTk3MzIxMDk4Yzg1NmMwZTgxNzlhMzFkZTdkOWEwZGM4MTA2OGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFhNTg3ODVkOTA3MmFhNTBkYzFmZWViNDIxOWRhNWVhYWYwNDZkZDYyZjhiMjM5ZjQwYjkxYzQ3YzNjYmIyNTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNjNWIwNmI3OTM1NWZkY2I3NTAyY2JlNTUzZTk0NjVlNTc3OTY1MDM2NDA1Yzk5M2MwNDkyYzUyYjkyZmE3Y2UifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-02T20:48:38.594Z"
+  }
+}

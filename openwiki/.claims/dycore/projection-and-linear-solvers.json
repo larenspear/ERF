@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:b0960f10ac10295327356f2538c1a84a8494f7651e293498522c78a85e7ecdcd",
+  "claims": [
+    {
+      "id": "claim_ba58f98b7a4d4d139023cf599e8d9332",
+      "statement": "projection_uses_terrain_solver returns false for EB, always true for pseudo-incompressible levels, and otherwise true on VariableDz (terrain-fitted) meshes or when map factors are non-unit.",
+      "evidence": [
+        {
+          "resource": "repo://Source/LinearSolvers/ERF_PoissonSolve.cpp#L155-L160",
+          "version": "repo-lines-v1:sha256:95487e4f57a8b7bb2c4edf85c8fae5cff9ba0eb6ec9b55eb0ccaf8282aa84d04:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjVkYTg5YTMxNmEzNDcwNzFiOWNlMTg1OTdiMWFiOWNlNGZhZTg4ZmUyZGMwM2ZiY2UwY2ViY2Q4NTMxYjBiNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjgzMWUyMmU3NDI5ZjFmYTU0OTYzODhiY2UzYjIyMTg5ZmYwOGYzMDg0NTRkNGQzOGNmMDM4ZTk3ZDQzMDFjMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTAxYjViMWQyNjYzYWIxZGU0NjcwOGRjNjFmMzk1YWQ4Nzk0NzlmZGYxZTNlNWM2OTZiMDE1ZmQxOGRiODkzOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_212103924ce64bb5948d6802d96d9822",
+      "statement": "On ConstantDz meshes without the terrain solver, the projection uses the immersed-forcing GMRES/MLMG solvers with implicit drag, MLMG when FFT is not selected or the region wraps a periodic boundary, and the FFT solver otherwise.",
+      "evidence": [
+        {
+          "resource": "repo://Source/LinearSolvers/ERF_PoissonSolve.cpp#L1160-L1190",
+          "version": "repo-lines-v1:sha256:a9dd43bb46dcad81bfd1cd82b8fdef83cd601f52154eb67a75c4c905a504c5a3:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4ZDEzZTI3ZWNjMDdkNTI0NGYzMDI2ZTY0M2Q1ZGUwMjhmMWMwNWE4ZGMzMjc4YmY2MjMxMTg5ZjIxZGU2MGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQyMzk2ZTEzNTk4ZTVlNTU4M2E2ZGNkOTgyNzJhZjQxNDUwMTA2OTE1Mzc3NzNiMjQxODZjNWE0NDlmODVlOWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVkYjQ3OGNkZjgwNzc5MmViN2U4ZDNlNWQ3ZGM4ZTcwNjk4YTQ3YzFjNTYyODE0MjY5NWU1ZGE2MWFlOWVhNDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI0MzEwZTgxMzI0NTM1YTExN2M2ZmRmYTBlZjg4YmI0YjUwYjE5ZWNmMGU2ZDlmYmNlYzIxN2I5OTMyZjhmZjcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d18079a189054e66a702520dea35aedb",
+      "statement": "On StretchedDz meshes without the terrain solver, the projection uses the hybrid FFT solver for rectangular regions and flat MLMG for non-rectangular or wrapping regions.",
+      "evidence": [
+        {
+          "resource": "repo://Source/LinearSolvers/ERF_PoissonSolve.cpp#L1189-L1214",
+          "version": "repo-lines-v1:sha256:e77335dbc61ad512aa75f6032fa4f3692c5be0352e18b82c36e7356d3fa2f4ac:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5OTJkYjU5YTg0ZjA5ZTVhMzVmMDY4NmZjNzY3Yzk0OWI4NTllMTU5ZGZkZDc4ZjY4ZTlhMWVkM2Q2MjMwYWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkZjU3OGUyMTM0ZDhkMzQ2ZDZhNDNhM2JkNDZiMTFjNjMxNmNmODM3OThmOGE1OTZiYjJkZmRhNzRlODZkZDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNkZTYxZDM5NDdlNGU1ZmNkMTVlY2Y3NGU3MTYxZDRkYWQ5MDE1MjFiMjk2YjEyYjM2NWYzY2E2ZGRhOTVlM2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk3OWU5Y2ZjNDkyYTM1YjA1NWQwZDZjMzVjNmNhZTVmZGMxMTZkNmQzZTEyMTI2NjQ0NGIxYzM4NzIyZjQyMmEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e9ffb735c44147f8aeae719933971cc9",
+      "statement": "When the terrain solver is needed, terrain_poisson_solver selects FFT-preconditioned GMRES (gmres_fft, requiring an FFT build) or MLTerrainPoisson multigrid (mlmg / gmres_mlmg).",
+      "evidence": [
+        {
+          "resource": "repo://Source/LinearSolvers/ERF_PoissonSolve.cpp#L1217-L1255",
+          "version": "repo-lines-v1:sha256:16be868b95226d0737868c935dd2b42e61011ea20707d2ac1d8f8a1b24fd52c5:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmNjNhODA3ZjBmYmI2YjRiOTY5YjVkNTNiY2M4YmI0YmFlMzJhNmZiNzBiZDMxYzM1MzBlMTYyYzI3ZmU2OWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcyZmFiNTkwYzlmNTkwNjc3MmQxYzZjMDBkYmE1NTMwODdmNDdmYzNiNTVkNDBhYTk5ZDA3YjA1ZmJkOTJiN2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlmZmM3M2E3ZWRmYzM2MGRmODBjMmUwMGM2OGRlOGJjZDY2MGUzMWEwYTAyNjkwMTQzNGMzNzkwMzg4YWVjYWUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_961364e70e90437c9dda6c97880f7c48",
+      "statement": "project_momenta first imposes inflow velocities and rebuilds momenta, then on refined levels fills coarse/fine face momenta from the coarser level before forming the divergence.",
+      "evidence": [
+        {
+          "resource": "repo://Source/LinearSolvers/ERF_PoissonSolve.cpp#L267-L310",
+          "version": "repo-lines-v1:sha256:f6e1794c0dcd7d8edff82963d3269e9e526c400b2359b150d66a98bc3a334843:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmMzZjNGI2Zjc1ODBiODcxN2Q3MmRiY2FhMTc1ZTIyMThiMzMxYmY3MjkyN2I5ZGEyNjY5MTkwNTQ3YjQyMjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1ODkwMjg0YmIyMzcwNTk2Y2NhNzJjN2VhOGU4NTdiMTY2ODMxNzFlYjEyMTYzY2RiM2M3OWVjNWU1ZmVlZDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ5NzJkZmY4YTJhYTZmNjc5ODlkMTI2YzQ5ODhhMDBlMzQwMDgyODk4NWY1NjdmODliNGJiYTZlZjMzZmY3YWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBlMTk0ZjQ2NTZhODA4ODc5NGZmZThlZDM2YjM5NThkYjVlNmIyZGFiN2FkMTdmZWRjZjA2MTIzZDgxMTRjN2UifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_245d85a9bb1144bd842eabc2e55c5a51",
+      "statement": "After the solve, the pressure increment pp_inc is accumulated as phi divided by dt.",
+      "evidence": [
+        {
+          "resource": "repo://Source/LinearSolvers/ERF_PoissonSolve.cpp#L1475-L1479",
+          "version": "repo-lines-v1:sha256:70a53201f46384ede8e2cc4794db4002bcb85a498362f30fca61d793d4f19724:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGJhMzU1OGZmYzM0NDQ3ZjBlZTdlY2E1Y2IzYzllNTE2ZDcwYWY5NGYyYWU1NDcwZjM3ZGZmYTExODczMDY2YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmI5YzY0ZWQ5ZjExOTZiZDNlZDVhMmQ2N2ZlMDRjYzQ0NGMwZGNjMWZiZGUxZWM3NjA1NTIxZmMwOWQwZGM3ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_91665e3b305a4ead9853c2850cc475d9",
+      "statement": "On terrain-fitted meshes the Poisson operator sets the full flux through Neumann faces (walls, inflow, symmetry, coarse/fine and real-BC lateral faces) to zero and removes the J-weighted mean of the right-hand side so the singular problem is solvable.",
+      "evidence": [
+        {
+          "resource": "repo://Docs/sphinx_doc/LinearSolvers.rst",
+          "version": "repo-file-v1:sha256:879d8665e95c38bba0aa8d0da08a23f96df5a5d98acc5e11719b1220d6cb0c38"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-02T20:48:38.594Z"
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:45074342ee423a2625090c9162abff6d6cbd108a06d85a322cd325d86b97f4e4",
+  "claims": [
+    {
+      "id": "claim_950344e540a64109b0d5b9c648acd480",
+      "statement": "ReadParameters snapshots the user-specified ParmParse entries before any queryAdd inserts defaults, so later code can distinguish user-given keys from defaults.",
+      "evidence": [
+        {
+          "resource": "repo://Source/ERF.cpp#L5044-L5050",
+          "version": "repo-lines-v1:sha256:ccf6ccb9252b38877cb01bbbc3402e8d98d34c00886fd9eb0175f4758d58b503:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2ZkOGQ5NzNlYWUzZGIyMTI0Mjk5YjQ4ODkzZmI5OGYwOTFjMzBlYTdlOGI2YjFkNjIxZWMwOGEyNTJmMDA3YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWYzZGU2MDQ4NmYyZWVkNTFlOWRiZDkxNmY0NjFlMTlmOTc4MjNiN2JlMzFiMmZhYWZhOWE3YjY2MmMyOWE0OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDAwNjlhNmIwZDJhOTUwNzcyMjJmOTdmMzAzZDUwNDA2OTRlOWExYmFjZjQzZjEzNDc2ZDQxOWM4NWEzY2RjZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDRhM2MyOTY4NTJiNGExMGM4NjE4M2EwMTA4MWJjYjc3OTc3Y2U4NzVjZTM3MjhiNzdmODNjMzVlMzg2Y2YzMiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_e2b228d2095d4abc8571b3a603801a32",
+      "statement": "ReadParameters calls SolverChoice::init_params and finishes with ParameterSanityChecks.",
+      "evidence": [
+        {
+          "resource": "repo://Source/ERF.cpp#L5494-L5494",
+          "version": "repo-lines-v1:sha256:edb6d18c2effc1479479448e823d0de22016e0f32430cf880bf6c2e1c209066b:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWRiNmQxOGMyZWZmYzE0Nzk0Nzk0NDhlODIzZDBkZTIyMDE2ZTBmMzI0MzBjZjg4MGJmNmMyZTFjMjA5MDY2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWRiNmQxOGMyZWZmYzE0Nzk0Nzk0NDhlODIzZDBkZTIyMDE2ZTBmMzI0MzBjZjg4MGJmNmMyZTFjMjA5MDY2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmZlY2JiZDY3NmM5Yjk4MjQ0NjUwYjA1NWJiM2QzNzA5MmNiNmM4OGFiZjhjYTZlN2RkMDlmZjU4NDViZmU5MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDQ5YzcxNWZlNzFjMzM4YjM0OTU1ODdkNDQ4ZTk2MzBjMDE1NTQ5ZGVlNWRlYTY0ZTg2YWU1MWVkYjg4ZDgxMyJ9"
+        },
+        {
+          "resource": "repo://Source/ERF.cpp#L5905-L5914",
+          "version": "repo-lines-v1:sha256:eec156c3decefc7276d25d9a667ac55850cd2d12f32f84482fbcaeb0cbc2c044:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI2YjIzNTliYmViODIyZDNkOTI1M2MwMDZiNzZmYjEzZWMzYTZmOTQ2ODY1ZDYxNWNkN2MyZjRhZmRlNzBmNjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY5YTNmNDg1MWYxYzJhNzk0MWNjMmU1NjgwNzE5NWFlMjk4ZmRkM2ZjZDRlNWNmMmU2NzcyODY0NzQ5NDBhYWUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b381635860de4469b9a0e8f006a0fb8e",
+      "statement": "init_type WRFInput or Metgrid enables real lateral boundary conditions and requires terrain_type StaticFittedMesh; init_type Real/Ideal are rejected as deprecated.",
+      "evidence": [
+        {
+          "resource": "repo://Source/DataStructs/ERF_DataStruct.H#L1048-L1066",
+          "version": "repo-lines-v1:sha256:5e76edda1b887e05812a3a2c9a32fd4758c396f193162f64e2913a905031ce1f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZkZDVlMmI3YmY3MzRjZGMzMDU0NWEyYWUwMTU4ZjZmNTUzNzA4NTU2YmNmYjljMWYzNTI0ZTU1YjVlYWYzYTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MjJjNDJjZDE5YzZkMDNkODA4YzQ1MjcyMDU1MjgyNWI3ZWExYzViNDkxYjIxODUxMWNhYzc0MTVjZjlkOWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjczNzMwMTJiOWMxYzFmZjg3YTVmZjRjZGQ2NGNlMTkyN2E4ZDU3ZTUxZjYyYjlhNWM3YzBjOGEyNTUwOWNiNmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZjNDk0NzU1YmNmNzhjM2Q2MTU0YzJhNWQyNmI4ZTU0Mjg2MTMyZTUwOGU4MjUzMzQxYTE4NDQ4MTNlZjA3YzQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8743d1aa74b24589ae4b0369cacd67da",
+      "statement": "compressibility_type is read per level (FullyCompressible, Anelastic, PseudoIncompressible), and specifying it together with the deprecated erf.anelastic aborts.",
+      "evidence": [
+        {
+          "resource": "repo://Source/DataStructs/ERF_DataStruct.H#L1225-L1256",
+          "version": "repo-lines-v1:sha256:cac4335f7e41834301f700bf95164665aaed3df4feb79a0a9ac99be75f8ddefd:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjllM2Y1YTU4N2IzYzEyMWU0Yjg5NmVhOTI2ZjgwODNlMjlmYjU1ZDAzOGNkODViNzU3ZGQxODQ3MmVlZjUzNjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE3ZjJlNjI3ZDlkMGJiMzY0OTU3Y2YxNGI1MzQzYjNjODNhOTMwMDYzNGEwYTZkZDVlMzlmMDU0MGQ4ZTIwNTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIzNzAyMDU5ZGYxZmRjOWY5ZGVmN2NiNjdmNTVjMTlmMTk4MzU1ZWEyYTdmZDI2ZGZlOGM4OWIwMTdlOTdjZWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM3Y2YxOWJlYmRkODgwMGQ4NmQ5NjFjZTQ4MmMwOTJjNDdkNjA5OWFmYmJiOTBhNzg3YzM1NTQ3ODYwNTY1ODMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_222a7912225440578b4179fb55f991ed",
+      "statement": "timestepping_type is read per level and supersedes the deprecated substepping_type and anelastic_type; giving both forms aborts.",
+      "evidence": [
+        {
+          "resource": "repo://Source/DataStructs/ERF_DataStruct.H#L1323-L1350",
+          "version": "repo-lines-v1:sha256:41a7cc2a0acd244eb7053eb33569f1b4f8ff769fe640af65796486823ade6326:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmOTQ3ODcxNTZkMTQxZGNhMDYwMDgxMjNhZDRjZDVjZjZhMjliOWVlYmI1YTA4YmQ2NzU0ODEwNjEwYTUzMmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFiMWFkZWFlZDkwZTA5OGIyM2E4NmRlYWE1MmI1MjY0NDllYzAxMzk5N2FhMjdmNTMwYzY5Mjc1YmVhYzQ4MzEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJmZGNiZTM2Y2RiMDBlOWFiNzkxMzliYmYzZTU2OTEyNTU2MmY1MjlkYWRiNDliM2RjYzIzNzc0MTE2MDc1N2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM2M2U0MzdkNTk5NjhiOGY3YmYzMjk0NWViZmZlNDg1Mjk2Y2RiZmUxMzRlNWNlMjA3YTgyZmYwMzM1NjViZWIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_661ef3b9bc1140ec850d884613820079",
+      "statement": "mesh_type is derived rather than read: terrain-fitted meshes become VariableDz, and grid stretching or terrain_z_levels turn a ConstantDz mesh into StretchedDz.",
+      "evidence": [
+        {
+          "resource": "repo://Source/DataStructs/ERF_DataStruct.H#L1100-L1176",
+          "version": "repo-lines-v1:sha256:1ef5a8f8fe936db44eca363503480ec51a646809a495c8545b7caf7b5cb940cf:eyJzZWxlY3RlZExpbmVDb3VudCI6NzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2NmJhNDQ0YjkxYWRjZjZlNzNlOGVkZGQ3NzkxODg1N2VkNmUyNjY5NGNkNzgwZWNiOGVlYTE2MDJhNWEyMDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MjJjNDJjZDE5YzZkMDNkODA4YzQ1MjcyMDU1MjgyNWI3ZWExYzViNDkxYjIxODUxMWNhYzc0MTVjZjlkOWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFiNzYyZDBkNzc0MTI3MDBiYjdiZGQ4ODg1YTQwNjUzMjA4ZDQ5MTFkNGYzMDM5MGI4ZTlkZjI1MTdmZjBhM2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxOGQxZmRlZTg5NTA2NWZiMDE5YTc5N2Q0YWYxYmQ1MTQ4MzE5MjgwZDU1YzQ1ZTk1ZDYyMWFhYmQyZWUxYTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_339692c5bd63497ba1aa21ea1de0935f",
+      "statement": "CheckForDuplicateInputs aborts when a key is set twice in one inputs file or sibling includes, while allowing later includes to override an earlier base deck and UNSET to drop keys.",
+      "evidence": [
+        {
+          "resource": "repo://Source/ERF_InputsName.H#L260-L285",
+          "version": "repo-lines-v1:sha256:f8d04df6dd2a91991a0f7790f25e50d86a97841e926e8a2245647ae46a08dbed:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ1ZjQxODVhMjUwNWU5YmJiYjNiMTY0MTg0MDFlZjlhN2RjYjBjNTRlMjFiMjM1MjVmZjA0NWQxNWNkMjIzZTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlhMzQ5YmJkMWEyMTEwNGYwNTFlMzRiMmM4YTllNzBjYzdmYmI1MGJjMTlhNjc3ODFmMmExNDBjMzg2ZDk0MzgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_947df98a96be41aca309c1d2ec8af480",
+      "statement": "--validate-input runs a preflight that never constructs an ERF simulation and reports a status with exit code 0 (passed), 2 (invalid) or 3 (inspection error).",
+      "evidence": [
+        {
+          "resource": "repo://Source/IO/ERF_InputPreflight.H#L1-L10",
+          "version": "repo-lines-v1:sha256:827a75bb2242662b2e4e313707580db5da219f5c189297b0d027d6566ac21dbf:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5MTE2NjcwMDVlYmJjNzY1OWU3MThjM2EyZWFhZGJkYjQ2ZDk5OTc2OTAyZjFlNWVkM2M1ODU0M2I0ODg3ZWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhMzQ5YmJkMWEyMTEwNGYwNTFlMzRiMmM4YTllNzBjYzdmYmI1MGJjMTlhNjc3ODFmMmExNDBjMzg2ZDk0MzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://Source/IO/ERF_InputPreflight.cpp#L30-L50",
+          "version": "repo-lines-v1:sha256:c69ad496582e7777e8c6ff60344b5a458eb99acc24516aa5e0455ce4ec08f77c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNiODA3NzljMjIxYTIxOGJlMWYzNDExNGExNTA5YWE4NjBkMjllZDNkZGE2YzNjNmM5MTZhN2U1Njg5MTRkYmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmOGZlYjIyZDBlMDlmYmRmN2QyOTIwYjY2NzRhNGIxZTFlYzZhOGYxODNhMmY4MWUyZTFhYjE0MmVhYWRlMjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEzNmI1OWNjZGQ0MTIyYjAzZWU0Y2I3Y2JjZGExOTAwZjExZjEyZWY2Y2VhMGYyODUxODVhOGI4ZTZlYTVlNDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ0YzY4M2MxY2ZkZTI2YWJmYTc0MjVmMDQwOTlkMjhiZDI3N2QyOTY2MjAyYTlmZmU5N2U5MTRlODA3NDIyNGIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_dcf0b8ff45404c1dab7e85a96d41e348",
+      "statement": "ParameterSanityChecks requires a positive cfl or fixed_dt and only permits use_real_bcs with WRFInput or Metgrid initialization.",
+      "evidence": [
+        {
+          "resource": "repo://Source/ERF.cpp#L5922-L5942",
+          "version": "repo-lines-v1:sha256:9f280b1fee4811f4bd2dc87be9798270f77987409ba84920fdd46079d58d7557:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVkZjBmYTMxYzdmMWI4NzdiYTNkYzQzNjgyMzJkNjQwODdmZDU5Yzk1NDZmZjc4YzlhNjQ5MTBjYzlmZWEyODMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3YWZlMGFmMTg0NzUwNTkxZDU4ZmEyZmRhMDFhMDA3YTRhNmQzYzAxNmExNjUwMDI4MDM0NDFhZTI2MjMwZTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQwMDY5YTZiMGQyYTk1MDc3MjIyZjk3ZjMwM2Q1MDQwNjk0ZTlhMWJhY2Y0M2YxMzQ3NmQ0MTljODVhM2NkY2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYyNzE5ZWVmMDg4ZTc1ODM1M2UwOGNlMGJiMjAyNmM0YmJlNzM0ZTAyN2I0ODdmNGQ4YzlmMjQ4NTYwY2M1MzEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_29464bb5b8a94a7db0d0a98c4a653318",
+      "statement": "Exec/Tools provides a ParmParse-compatible Python inputs checker that grades findings as ERROR, WARNING, ADVICE or INFO without running ERF.",
+      "evidence": [
+        {
+          "resource": "repo://Exec/Tools/erf_input_checker/README.md",
+          "version": "repo-file-v1:sha256:b6b163768a8f44677ee627c6c7093bc0f9603fc19d09eab8e6cc5d1dc4f9d24e"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-02T20:48:38.594Z"
+  }
+}

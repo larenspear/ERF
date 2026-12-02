@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:75dc7a1484e7915621e9171f78e8763c878ef9075ecaad70ebebe2e634606df3",
+  "claims": [
+    {
+      "id": "claim_522126d2339b42ce9a506d89c34808cc",
+      "statement": "Fresh starts and restarts create levels via MakeNewLevelFromScratch, while regrid uses MakeNewLevelFromCoarse for new levels and RemakeLevel for existing ones.",
+      "evidence": [
+        {
+          "resource": "repo://Source/ERF_MakeNewLevel.cpp#L100-L110",
+          "version": "repo-lines-v1:sha256:4117a205193529bf2ba406f94554a52aa431404247aa62173ad402cb368b6ef6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk0N2E3MDJlNmVkZTIwODgxOTBhMjM4NDBiMWNiYTBhNmMwNzBiMTFjYWEyZmZiMDgyZmE4MzgxYzhkMWMzOWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU4YzBhZTM2YWFiMDVmNDdjZjZlZGE1NTk2ZjI5YTNmNzc5MTZjOGE3ZWIwN2QwMzczZjY4MTI0NWM4YzJhNjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5ZTc2MzU1Y2YxMTk5NDgwYzNmOTk4MzZiMTQ4NmM4NDFkODkxZmFhZDkwNGM2MDhlMDkzMDIyZDM3NTdhZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY3ZjQxNGJiZGM3Y2VkYWI3NmQ0ZjE3ODU3ZGY1MTI5YzdmNDVkMWFjMzhkNGMyNjI2YjE5M2VjNjM4ZjIzZjkifQ"
+        },
+        {
+          "resource": "repo://Source/ERF_MakeNewLevel.cpp#L605-L612",
+          "version": "repo-lines-v1:sha256:1421027bfd73fcf2ad4766187fe871a99cc6ba3c9038f5ed3e8137f0d730d918:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGE4OTY1ZmFmNTE1Y2RjY2UwZGQ2MzNjYmM2NmQ4NmMyMzMxYzU2MWVhYjA4YmNlMTdlOTI0ODcyOWE2NDllMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmM1YTRjYzlmNzg0MDYwZWIwODBjYWUxZjk0NmEyZmExYWM5MDdkZmYzOTIzOTNkYWRlYTAyNDU1OWI3ZWVkNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWU5Y2EwZGE1ZWYwNTEzNTdkMTQ1MzNlMThlMDExM2VhMDZmMWNlMTA0N2M4YzIzMTNiODFhNmFjZmM2MGRhZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjRkNzRmN2Q5NTc1MGE4NDg4MDQxMTc2MzhjMjdhY2QyZTgwNDQ1NmYyOTJjN2NkNDc1YzU4MGQ4NTliYTNkMiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_30387fc3433b441196c6eb842c141a02",
+      "statement": "After a regrid builds or remakes a level, its base state is rebuilt (from wrfinput parameters for WRFInput runs) rather than simply interpolated.",
+      "evidence": [
+        {
+          "resource": "repo://Source/ERF_MakeNewLevel.cpp#L905-L945",
+          "version": "repo-lines-v1:sha256:62f9089396a861690f84f6020fec440e4c66b7f106816a85be400a6fe4ca374f:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAyNTM0MmMxZDU3YWJiMWVkYmZkOGU4MTZmZTFjMjUxM2M5ZmVlNjkwYTJlODY3ZDZkM2YxOTE0N2ZmNTczMWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY0NTdiMGU4MThlZjlkMzA3Mzc2NGQwNmI0NzhjYTc0MTFhYjIwNWIwNTQ0NzFlZTg1N2I1ZjdjYjUyZTY5MDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlkNjM1MjdlOTc5OTFmNDBhNGMwMDMzZGUzZWIxZWIwOTFjNTg2YjIzMzEzNGQ3MDhkNmRlYjFlZDEwMmZjYjgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f67546ed14254048b62f7aab56e697e6",
+      "statement": "Refinement is driven by ErrorEst over named erf.refinement_indicators, each of which may combine several tagging conditions.",
+      "evidence": [
+        {
+          "resource": "repo://Source/Refinement/ERF_Tagging.cpp#L80-L90",
+          "version": "repo-lines-v1:sha256:532a2a17f885ba49c6306d96d70148a61601461bf0715e0ed7c1dbd6342abde0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3OWNmODVhY2Q3ODgwZDQwM2JkNTQyNWM4MWQ5M2E4OGM5OTg4YzljNDg1NDk3ZGYyNTRkMmU2ZDMzOGRlMmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU0ZTQ1YmY4YzA0NWQxNjI0NzI3MDU5ZDRjZGVhYTRjODgwNzE0MDQzMWYwYzk5MzJjMzQ2ZjU3NTY1OTdiZDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhkNmQ0OTMyZjRmNDZjYTg4ZWFiMjk4Yjg2OTQ4MDMzYzQwNDY5MDZlY2ZlODQ1MDYwODEzZDllODkwOTUxZWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRkYjFiM2ZhMTRhYTBkYjM2ZWIzZWYzMTZkZDdjNjBhMDczNmRiNjQwOTI1ODI2NDQ5MWVjNzY5ZjIyMGU3YWYifQ"
+        },
+        {
+          "resource": "repo://Source/Refinement/ERF_Tagging.cpp#L935-L960",
+          "version": "repo-lines-v1:sha256:81abb00ff41c45debed5a65293765bc4061ee591fc09c9755fee7a61f2cebf66:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdhY2VjYmE3ZDg3NmFkN2NiYmVlNDdlYjkyNjYyZjAzMTgwNzRmZWJjYWNhOGRmZjUzN2NmYTFiNGRjYmJhMGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhkYjMzOWMxN2Q0Y2M1NGU3MGM0ZmNmZWNiNjExYmI5ZTdkMzYzZjI1YjE4ZTA5MjNhMWQzMDZjYzk1OTI0ZTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjViM2E3YWEyZDBkMmI5ZThkNGFiZDY5ODRjODhiNDBjMGI0NDg3YmUxOWVjMGQ3YmQyN2Y5NmMzY2VlZGMwN2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRiMmRhZmVlZDhjM2M5ZmQ4NTNhZWVjYjgzMDk3NmY1ODU5MGRjNTEzNzQzMTc4MTMzOTZjN2Q5ZWQ3ZTk4MTAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_52886b01ce4b465cbdef8fad17e2cd23",
+      "statement": "Static refinement boxes are read and validated by read_box_for_refinement, and boxes can move in time via update_box_for_refinement.",
+      "evidence": [
+        {
+          "resource": "repo://Source/Refinement/ERF_RefineBox.cpp#L13-L20",
+          "version": "repo-lines-v1:sha256:81b06ac58b40c0aaf45c3f1a1f4099690f2923ca6a7cbe990261d07b9137a845:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjE3NzQ2ZDhmNmE5NmVlZDFlMmM1MTY4NzlkNjViMTI0ZGU2ODNjNDU3MDk3ZDY0OWEzOGJlMzgzOGRkMmI4ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTY1NDA0MjRlNTJjM2YwODk0MDI4MDBmYzUzZGJlNTVjNjRiMjZkYWVmNDQyMjgwZDMwMDNjMzkzZGZmMzkwMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGRjOWY1N2JjZTgyMWZkZjIyMGRkY2IyOGYzOTRiOTU4NTQwOTk4YjllMGFkNjIwZDk4NmQyYTQyNDVhMjE5NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDViZWIzOWI5ZGZmYzY3YWY2NTAzOGJkMjE5N2YzMWFlNWYzYjZjNzMzMGI1MTU5NDdlNDBlYWRiNzVjNThhZiJ9"
+        },
+        {
+          "resource": "repo://Source/Refinement/ERF_RefineBox.cpp#L434-L440",
+          "version": "repo-lines-v1:sha256:252fe7889ac7deb0d28667fc1935b4780e13e1f4c179127a3293df25c2aca267:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjljZmE4YjhlM2JlODBkMDFhZDE2N2E2Y2NjNGE3MjU1ODA1ODEzM2ZiMGJkNWQ0ODUwNzRiYzE3NjQ2NDA4ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDc1YTdhOGIwMTFlNTU2MDQxNzc3NjlhNTk2YzUyMjk5NzE4ZDc0ZDk2YWRhZGI2NTdiMGE1OTQxMDE5OWNmMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWQ5NjJjZTQwNGVjM2RmMGU5YjExNzQyMzJmODY5Nzg5NDhlM2E5MTBkNDdhZTM0Y2NiMDM1NTIyMjgzNTI2OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmVmNjFiYjhlNzQ2OWZkODFlZDU0NzVhY2IwNzYyMDhkYWJlYTcwZDM0YmUwMmUzNjQxYTY2N2JlYmE1Yzk0MiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_731d5a5d59824da59a81fd30ec6f5a14",
+      "statement": "A hurricane tracker locates the initial eye and follows it to drive refinement.",
+      "evidence": [
+        {
+          "resource": "repo://Source/Refinement/ERF_RefineHurricane.cpp#L147-L155",
+          "version": "repo-lines-v1:sha256:b5da7dcc1ae06cbce75c62d395918d3ee2c5f7d2a1982fc2a127e36cec8727df:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzQyYzdhZTdiMTgyMjI0YThkNTdkYmY2OWU2ZWI0YTdlNzNhNzJmOTI5ODViNTczZWY2YTkyMjkxYmQ2Y2U3MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFhMTk3M2UzMjk0YmYzZjMxZTk3MTllOTE5ODI2OTVlMTY5OTk4NmMyNzkzMjgyM2FlYTc4ZjFkNGJkMGJkMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODI3MDEwOWU4OTZiYmI5OGE1MzEzMjhmNGZhYjBkYjYzZDY1MDRmMWI5NGM5Y2FiM2NiMTY0MTk1YWJmMWViMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWZiMGFjNDNhNDI2MzY4MDk3MTkzM2JhYWM5ZjY1ZjVlYzRhMTA4YWFlODljNjEwYThhYmFkM2JkYWU1ZGY1YiJ9"
+        },
+        {
+          "resource": "repo://Source/Refinement/ERF_RefineHurricane.cpp#L31-L40",
+          "version": "repo-lines-v1:sha256:30abbc4d95c1ccf40ba1fd03c02ac3718d83f34e1575a9c9810dd57dd2f6f37d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg5MjFjM2U2NjE3MjdmNTBkMmZkZjEyMzI0NDU1MTk2NDEzZDNjNzY5NWY2YzA5NTI2NGU0Yzk4NmNhNDRmYzYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU1YmY0ZTE0NGNjNzhlOWY2NDhiNmNhZTYyNTEwZTNkNGIxZWUyYjMxNzEwMDllMGEzMDc3OGViNWFlNTY3ZDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQxODRmYmY0MDg0YjVlOGIwZWE5Njc4MjQ1OTQzMjBjOTBkNmU3YTZiNjk1YTczMzMxNjY3Yzg3OTE5NzQwMzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUwNDE0YzUzZGE2MDA4NjQ5M2VhNmU3ZWZhYzkzZjkwZGM4ODM5ZTQxYzg1YzI0MDdiZTZmZjBjMmZkNTc4NTkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f02ba86371b540f0939764f53f2ee035",
+      "statement": "Each fine level has ERFFillPatchers for cons (cell-conservative interpolation) and for u, v, w (face-conservative linear interpolation) built from the coarse level using cf_width and cf_set_width.",
+      "evidence": [
+        {
+          "resource": "repo://Source/ERF.cpp#L6185-L6208",
+          "version": "repo-lines-v1:sha256:515bc74b33d1578cc4cd53c6a427a393cae7eddfd8501ce3e871c8c2988f0d66:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE5OTgxZTczMmM5MGE1MGQ3YTcyNzRmNmYzYWQ2YzMwMDFhODczMTBmYmY4OGE4ZTdhYzMwYmNhNjZlZTEzMTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE3NmQzNzkyMjJiNWE1Y2VhMzUwYjk4NDgyYzZlZTY5ZWNhNzU2MTIxM2FjNWQ2ZjljM2U1Y2M1ZGNjOTcyNTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYzZTg1YzliNWJhNWI0OWI1MGJiY2M2NDg5NTM4NWI0NWY3ZmQwOTZmMGQ1NWI4MjdjYTg3NWRlMWZiMWEwNjEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a22c543d072640bbb24c1838e2b5a7f8",
+      "statement": "cf_set_width must currently be zero, cf_width must be at least cf_set_width, and a positive cf_width is rejected with two-way coupling.",
+      "evidence": [
+        {
+          "resource": "repo://Source/ERF.cpp#L5972-L5977",
+          "version": "repo-lines-v1:sha256:710a0a397e576f38d132386302546cd3a1b1000d5082825f455a512958ff75b1:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTM0NmEzN2VjNDFmMjZlYmJlMGIxMDgyMGQ1Yjc2Mjc1M2EwMDEwM2U3YTE3MTI1YWMyYWUxOGNhN2I3NThlMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWNmZjcyN2RlNDg1ZTE2ZTVjYmI5NzFkNDlkNDA1M2IwYzU3ZjVmNWJmOGQxMjA4N2MxYmIxODI2MDVlYjMyZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTcxMDdhZGFkMTUwNzZkODEwODFkNDYyYjEyMmNjZWU4MDQ1MTNjMWQyZmNjZDI1NWVlYTJjYjliMjg0YTU0NiJ9"
+        },
+        {
+          "resource": "repo://Source/ERF.cpp#L6022-L6024",
+          "version": "repo-lines-v1:sha256:4ca952ee9e6a960946f6a8c66e982e8cc9d6770e505e25928431ac8e870709be:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2UwOTE4NGI4NWFjMmRlNGYyZDc2MGM2OGU3NjJlZDYzY2QzN2M0Y2Q3NTQ3MDJiZTQyZGIxMDJlMmVjZGU1OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjc2MjA2MWY4ZGU3YjlkODZjMGZmNjFhNWUzZDAxYmE0NzM5MWQ5YmIzZmM0YTk4MzYyNTk5NjZiYTc2MzEyYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGZiN2Q4MTVhMjZlMGEwYzk2YjFlY2YwY2UyNWRhZWQ1MTdmZGU0YjczOTk2ZTYyNDFmYzdmYTViMDBlZTkwNyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_b18da27af29a46a8828a9fae7e2dfbb5",
+      "statement": "AverageDownTo averages fine data onto covered coarse cells, optionally including the full state and momenta.",
+      "evidence": [
+        {
+          "resource": "repo://Source/Utils/ERF_AverageDown.cpp#L103-L110",
+          "version": "repo-lines-v1:sha256:ddf86e47ae30bc7cd7638fc1cd671877c20debdfe3d242afd44843fa2e76c9a0:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGJjMDdiNGVlOGI2MmViNzM1ZDcyZWE0YTMwYmUyYmQyZDAxMDcxOTZlNzhkNDk1NDYxOGNjNzFiM2VkZDZkMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTZiMDQ0OTE0Njk3MjJlODM2M2E5NGU0MDQ0NTM4ZTAxM2EyYTIxN2UzNmIxZTU2OGJhNjBhY2I3YjRjOGYyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjhmY2EyNDAyZTYxNDQwMzczYTVlZTVjYjQ4MzU4NzQ5MWVkOGFkNmQ0YjAwYmU1OTJlOTc3N2MwYjFmNjY4ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzhiZjFiNTkwZjU3OWI2MTE4NGIxN2FkODg2OGZiZTc4NzA4NWVkMmMyZDJjMTczMDg1OTk3YWM5ZjUyYTY5NyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_ec96dbe11a924072b7ad956dc04e94c9",
+      "statement": "With acoustic substepping and cf_flux_history enabled by default, the coarse level records coarse/fine face fluxes over each acoustic substep so the fine level's interface fluxes sum to the coarse ones and mass is conserved to round-off.",
+      "evidence": [
+        {
+          "resource": "repo://Docs/sphinx_doc/MeshRefinement.rst",
+          "version": "repo-file-v1:sha256:0ddd4aaa43eed8d4984d968a33b39d34f3d7d3141d19b5cb7bf0ea1c8e2b3f9b"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-02T20:48:38.594Z"
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:4294e9903e6134f44f70e046925a06ecd1464322b4dce21cd776a5100504fef2",
+  "claims": [
+    {
+      "id": "claim_d594500bc80343928ea78eb5458b65da",
+      "statement": "writeNow triggers output every plot_int steps when an interval is set, otherwise when the current time passes the next scheduled period time (within 0.1 dt).",
+      "evidence": [
+        {
+          "resource": "repo://Source/ERF.cpp#L6244-L6262",
+          "version": "repo-lines-v1:sha256:7203dc1c401967feda7f88b2a563a0c1f9b640873d564e6a5d81abf4c24cc5a0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhMWE0MWQ2NWNhNDI3ZmU3NTMxYzUxNjViOTg1MmZlNzRkMTZiZWM5ZjBjZDA4ZjM2MjVjYWNjYmYzZjlkOTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlmMTRkYmNlNmUxNjI3NTVjM2JjMDE2MGEwYzMyYTkyMDdiNzdiOTA0OWMyZGRjOTY4ZDE5MjA3MDMxMGJmNjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFhYTg1MmQyNjdhOWU1YzhhM2ZlOTA3YWE2ZTBlYTFkZTJkYmYzOTA4MjBlMmYxOTIxODc3N2M2OTMxNWYyZWQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_716fb146cea740d9b14e6aac30299e85",
+      "statement": "WriteAtIntermediateTime writes the two 3D plotfile streams, the two 2D streams, fire/flood engine plotfiles, subvolumes, dust output and then the checkpoint, each on its own schedule.",
+      "evidence": [
+        {
+          "resource": "repo://Source/ERF.cpp#L301-L378",
+          "version": "repo-lines-v1:sha256:9dbe350977b3100b33be4951239a5369d30480ae20dc3eecffebec046935c9c6:eyJzZWxlY3RlZExpbmVDb3VudCI6NzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhMDMxODM0ZDRkYThkNWZhZDFmYzI4YjMxNGI3YjlmMDFiNTBhMDhhYjYzZTc5YTE1ZmEyMzE4NGJlZWNlMjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE3NmQzNzkyMjJiNWE1Y2VhMzUwYjk4NDgyYzZlZTY5ZWNhNzU2MTIxM2FjNWQ2ZjljM2U1Y2M1ZGNjOTcyNTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQyYzdmNjVlNWI4YjYwYzI4NTJmNzI2ZjQ0ZjQ2ZTdjYzA0MTA0MTExYzMxNjhmOTUxNzE2MmMzZjZjN2ZjMmUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c9737868cd6949a8b2bc4f10143e4468",
+      "statement": "WriteAtFinalTime writes a final plotfile and checkpoint only if the last step did not already write them.",
+      "evidence": [
+        {
+          "resource": "repo://Source/ERF.cpp#L381-L430",
+          "version": "repo-lines-v1:sha256:5575a7b71688930ce7018dd477265624528118e475fff371c758ec3e32927a1e:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcwMjkxNWU2MmE0ZGYwMjRhMGM2N2ViMjMxMjI2MmZjYTY1NmFkNWNlZDY1OTI5MTIwMDIzMzkzNzNmZTY5MWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE3NmQzNzkyMjJiNWE1Y2VhMzUwYjk4NDgyYzZlZTY5ZWNhNzU2MTIxM2FjNWQ2ZjljM2U1Y2M1ZGNjOTcyNTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE3NmQzNzkyMjJiNWE1Y2VhMzUwYjk4NDgyYzZlZTY5ZWNhNzU2MTIxM2FjNWQ2ZjljM2U1Y2M1ZGNjOTcyNTQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_87bfc93a8bb742b3b6fb48b6753e0371",
+      "statement": "Each 3D plotfile stream's format is chosen independently with erf.plotfile_type_1 / plotfile_type_2 (AMReX or NetCDF).",
+      "evidence": [
+        {
+          "resource": "repo://Source/ERF.cpp#L5239-L5241",
+          "version": "repo-lines-v1:sha256:f8a04cc1786a023395b11afa80a14b9a816a5af290d5c8576031898e7ed4fe19:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTJiZTRjZDI3ZWQ0YTFjZmFkZDU1NmZhMmQwODdiYzJmNTE1Y2JmMzg1MDBiMzFkMTFmNmE4NmI4MGJjMWRlYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTk2NDhhN2U5ZjQ4NGRmYmVkMGFjNTllN2JhYTA1NWM4NWE4YjQ3OWI2MzgzNTE0ZmM1OGM1NGRiMDM5OTUyNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzg5MjI2MzRmNjgxODk4OGQyNzA0NDNiZmEyY2VkN2RkYTMzM2EzNGViODNlYTdjYmZhZTc1ZjAzZmEyNGYyOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzdmNmM1ODJkOTg5YmNmNzkyOWE2ZDI4ZTEwYTJhNTNmNTE2MWFhN2M3MTkxNGY4NDk1OTQ4MjY4ODRiMTBkZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_8e0c0d5a27504c7786ac222897088b7c",
+      "statement": "Checkpoints are written and read in native AMReX format by WriteCheckpointFile and ReadCheckpointFile, with explicit migration of legacy surface-temperature and precipitation-accumulation data.",
+      "evidence": [
+        {
+          "resource": "repo://Source/IO/ERF_Checkpoint.cpp#L1079-L1085",
+          "version": "repo-lines-v1:sha256:a261615f7598f1692e379d56d93934d37dcd4d6ffd3e1055a8b082a299f822d7:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTVhOWExMDgyYjdlZDk4ZjE0ODFiMGIxOWE0NDlkNTA5NzNjOTFjYzgyY2NhNDk4NzE3MjU3ODU0OGFlZWYzZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWI0YmZkMTU3NWIwOTUzNjMwODQ1NWU1MWJiYjg0MTZiMTE0NjU4ZWIyMmQ2YTgzZDkzNzY2MzBjZTU4OGEyMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTQzMzQ3YjQ0NWUzYmJhNzFkN2I1M2E4ZDUwYTk5NzQ4YjRiNDE2NTI0YjM5MDI0NDM3MDBmY2M2ZjNmOWE2MCJ9"
+        },
+        {
+          "resource": "repo://Source/IO/ERF_Checkpoint.cpp#L1374-L1375",
+          "version": "repo-lines-v1:sha256:4b697e48020f5544b2eb2b383640df6ce5adae7561c7d016727e1eb86ad4268b:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGYxNjkwZjMwN2MzNDBmMTQ2NjUxNjdhNzc0YmVmZGVlMjM2NTgyZGY1ODM5MDYyNmY3ZjMzMjZkNGI4MmNhMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTZmYjA4ZmRhMWFjYjk1N2I2MTE2YmQzNzgxMWExZmU0MWEwMTYxMWMwNjMxZWRiZjc4NmQ2ODg5YTI3YTU1YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODEwZTQxNmNhN2I1ODAxNTQwZDljMzI4MDYzZGFhOTlhNTlhMjQ3ZWFlMDBlMzBlNzI0YmU1ZGYzZjRjYjE2MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGUzNjM0OTY1N2ExZjQzOWZmMjFmZjI4YTk5ZTU4MmVjN2FhODZkOWYyZTQ0ODAzOGVjMjA4MTE4MWIwZjZmMSJ9"
+        },
+        {
+          "resource": "repo://Source/IO/ERF_Checkpoint.cpp#L69-L70",
+          "version": "repo-lines-v1:sha256:97f4cb12533aafdc4acb4899736dfc914ba0f211ee72a34c1e6a45dd64071066:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTY5YWZiZTNkMWJmMTdjNzgyZGFjOTVmMzlmMGM4YzUyNzVlN2RmYmM1ZmQ5ZWJjNGRjZDNkZDcyMTc2MzRhYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTZmYjA4ZmRhMWFjYjk1N2I2MTE2YmQzNzgxMWExZmU0MWEwMTYxMWMwNjMxZWRiZjc4NmQ2ODg5YTI3YTU1YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjA1YTkxOGM0YzdjOGFlMjU2OGY2YmE2ZTA1ODBjM2RjNmE2OTc2ZTE1N2YwY2NhM2Q0N2Q0ZDUyNWVjY2VlOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTNmZmVhNzllNTYxM2Q2NDJmZjdmOWIzNzI3YmNiZjQ4MTkwOGIzNTAzOWUyNmM3MDUxMDEzYWY1YjBmNDVkMiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_9c2650ad4da74f83bc8b8b26150291ba",
+      "statement": "Each native checkpoint and primary plotfile records provenance (simulation, execution, artifact, parent and source-checkpoint UUIDs, and the full execution lineage) as metadata that does not affect model state.",
+      "evidence": [
+        {
+          "resource": "repo://Docs/sphinx_doc/Provenance.rst",
+          "version": "repo-file-v1:sha256:8a89ff75d6d348653d526d7c4e9448fd10b5a05235158f39d7e4d7dcec42ff0a"
+        }
+      ]
+    },
+    {
+      "id": "claim_5f7ad12dfe114a229b8545230c770997",
+      "statement": "Integrated, derived and energy sums are written on erf.sum_interval or erf.sum_period.",
+      "evidence": [
+        {
+          "resource": "repo://Source/ERF.cpp#L5092-L5093",
+          "version": "repo-lines-v1:sha256:0eb79d30433207f24d315a567868506e18440876b082d87ec552c4ef7e6a08d0:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmJjNjg5ODU5MzIzZTUwZjUzYWI2NjFmNWRlMDRlNmY4YTVhYTI0MWRiMjBlYWMxMDQyNmRiODQ3NDQyY2FkYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmFmZDUyOGQyZjEyMGI0YzEwNDQ1M2M1MmMyZjU0M2UxMWFhYjgwNTliNmNiNWRlNmYwODE5NjZiYmYxNDllMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGYxMDQyODBmZmNjZThjMTM2YmVjNDA3NGZkOTc4MmEzZjU3MjA5ZTNjOTFmYTFkZmU0MDI4MTc2MTU1NGZiOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWE1NjEzMmY0MTVkMDQzOGYzMGM1NTQ3ZDhmYTkwOGY4MDJhYjU2YTkxMzliYTU1ZmZkOTMzOGQxZWQ4YmI1YyJ9"
+        },
+        {
+          "resource": "repo://Source/IO/ERF_WriteScalarProfiles.cpp#L22-L23",
+          "version": "repo-lines-v1:sha256:775ab206565ab171347b789a7e46cca6e2fcaf0e107c2877cb661323816fc299:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDE3NDUxZWFjYTViNGMzNjkyYzdmODAwZDAyYmVkMGNmNDJkNDY1ODNhM2U0NWI2NTU2NWI2Y2UwN2M1Y2ZlZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTZmYjA4ZmRhMWFjYjk1N2I2MTE2YmQzNzgxMWExZmU0MWEwMTYxMWMwNjMxZWRiZjc4NmQ2ODg5YTI3YTU1YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGEyODNkYTg2NWUyNzk0NWJiY2Q1ZjAzOTRhNTU3MzdlMWU3OGEyYzQzZTNhNDA0MjdjMGQwOTA0OTEzNTJhMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjJmMWQwODQ5YjU1NzVjODlkOWQ5M2U5Y2JkMDMzNGIzM2IwMjVhODBlOTdlOTJjYWMwYzY5Njk0ZjE2OTc2ZSJ9"
+        },
+        {
+          "resource": "repo://Source/IO/ERF_WriteScalarProfiles.cpp#L294-L295",
+          "version": "repo-lines-v1:sha256:6c342d6da81a7653f4534494e1bb5c10b960933229d23518ab2c1bf428eeb930:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzA1Nzc2ZWZlNGJhZTczZDQ0YzNhZTM0ZDBkZWQ0MWQ2NDE4ZmU4NGE4YWYyMzY1NGJkMGJmNjkyMDJmYWYxYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTZmYjA4ZmRhMWFjYjk1N2I2MTE2YmQzNzgxMWExZmU0MWEwMTYxMWMwNjMxZWRiZjc4NmQ2ODg5YTI3YTU1YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTc2ZDM3OTIyMmI1YTVjZWEzNTBiOTg0ODJjNmVlNjllY2E3NTYxMjEzYWM1ZDZmOWMzZTVjYzVkY2M5NzI1NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDA3YmI5ZmMwYTdjNGU4YTRlM2I3Y2YzZGQwNDUxODQ3MzhhZTVmM2VhOWE5Mjc5NTMzM2IzNzUwZjI2NDYzYiJ9"
+        },
+        {
+          "resource": "repo://Source/IO/ERF_WriteScalarProfiles.cpp#L436-L437",
+          "version": "repo-lines-v1:sha256:a40fea7b48c896a51bfba67f723efbf0858c4d61372d22056a9760f1ed5e8073:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmY0NmMzZDI3ZDk3NTA5YjUyMWExY2I2MWQ2ZWNlYWQ0ZGFmZjg0OWFmOGJkZjhiNjQ2N2MxNDljZjQ0NTU1NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTZmYjA4ZmRhMWFjYjk1N2I2MTE2YmQzNzgxMWExZmU0MWEwMTYxMWMwNjMxZWRiZjc4NmQ2ODg5YTI3YTU1YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTc2ZDM3OTIyMmI1YTVjZWEzNTBiOTg0ODJjNmVlNjllY2E3NTYxMjEzYWM1ZDZmOWMzZTVjYzVkY2M5NzI1NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjgyNmJjOTQwMDcwZDQxZDgwZTJiYjk1YjYwY2I5YzMwMTNjY2E0YjczNTBhMDlkZjk3ODZlMDAxZGI0NDdjNyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_7156661ccf47458e916f9d29094bfc0c",
+      "statement": "Station time-series sampling is configured by erf.station_names and buffers output for station_buffer_steps.",
+      "evidence": [
+        {
+          "resource": "repo://Source/IO/ERF_StationSampler.cpp#L228-L233",
+          "version": "repo-lines-v1:sha256:88b53c22d4879e0df6cdf93f9f106bbec2015ca2028b8d8259bcb899430827cb:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDZhMmQ3NjExZjhmNmIwYTI3ODgxMTdkMjIyNjM0M2E4NTcyYWQ1YmYzZmM3Y2E4MGY2OWEyYWQ1ODNlNzY5OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDhlMzVjNDc0OTJiNjZmZTJhZWE2OWI3ZjI2NGIzZjE5MzZlN2Q3NjkxZjY0ZGY2MTM5NmE4MzhkMzhkMjUyNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODg0MzZkOTVmYWIyY2NhM2Y5ZTA4YTNiZjE5MWM4NmRkNTFlZjM4NThmOTBjYjZlZGM4OGRjYjNjODBmNzUzZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGQ5NTQ2ZDdjZTRkYWE1MTQzMDNhNzdlODg1NzVhZDU5ZmNlOTE3NzY4OTkxZjk4NGYzNDg0YjZlMDNiZjUxYiJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-02T20:48:38.594Z"
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:fdf878fe3bab542874054627905362a9824174b8168d6965c58837ef97837328",
+  "claims": [
+    {
+      "id": "claim_a7f7d20130e748ba900a0c1bb58b5fee",
+      "statement": "init_bcs reads <prefix>.<face>.type (falling back to <face>.type) and maps symmetry, outflow, open, ho_outflow, inflow, inflow_outflow, noslipwall, slipwall and surface_layer onto ERF_BC; periodic faces come from geometry periodicity.",
+      "evidence": [
+        {
+          "resource": "repo://Source/Initialization/ERF_InitBCs.cpp#L104-L130",
+          "version": "repo-lines-v1:sha256:9a8c6e740c5a60aa4445f2fb75503cad8cb4e639b62db9c8f21022919f3ced16:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwOWM3Nzc5ODAxMWZhNDMwMzQ1NGZkODQ2M2UzNzdkZGM5NWZlMDZiMjAyYjBkYWNhNTUyM2FmZDlmMTY0ZDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5M2ZjOTc4OTQxNDA2MjMwOTZjYTlkYjcxNTQ0MjJkNDA0NGNkZGJmYzk1YWQ0MGRhYTc4NWY5YjkzNDJjZmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ3ZTllMGVlYmZlNTgzOGZiNjg2Mzc4Y2E2ZDE4NjE4NDcyMmQ0ZTdlZjcwZGU3ZWFkODljYjMyNTBjZmJiNmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQwYjYwZDQ5NzBlZTI4NGQxZGY5NDZmZDViNjczZjYyYmI3YzhlNzhhNDA1MTA4YjBhNTEyOWMxZjA0YjhiZWYifQ"
+        },
+        {
+          "resource": "repo://Source/Initialization/ERF_InitBCs.cpp#L366-L380",
+          "version": "repo-lines-v1:sha256:3e9e8752fc63017e5d07eeba4d43d2604c960020f832d91620c886fee27e543d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3NTA0ODljZWIxZWRmMjAyZDBmNGZiYTU3ZGFlOWE2YzdkMzdiZmMwOWU0NjdiMWM0ZjUwM2ZmODY2NzQ4ZmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZmZmFmZTMwMTIzMTQzN2UzZDE0NjhiYzNiYTcyMWU1YmE4NjRmNjU5ZTE5NzAwMTRkZmRiZTg3Nzg1NDIwMmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRiOTU5NmI4ZTJkN2I1ZWVmMzE5MGZhZGE4MWEwN2JiNzk5OWY5NmQ2MjkxYjI0YjI0YWZjYzk1NmYyMzdkZTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVhNjhmNmZhODA1ZjM2MDUwMmQwZmM0NzliZTI0NzEzZGYwMzBhZTMwNDMyNTMwMWI3MzQzNDUwMDBkYmIzOTQifQ"
+        },
+        {
+          "resource": "repo://Source/Initialization/ERF_InitBCs.cpp#L65-L75",
+          "version": "repo-lines-v1:sha256:50a50f7d87c04e518fde3ea6ce2a0429cac70150bf12bb0ec15569b2b590b5a2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk4ZTgyNzY1MGI0YzY4ZDNkNDZlMTE2NTA0ZGQyMjc1MDJlYmJkOTIxMGZkZmM2NzcwYzMwY2JhYjI1MWY1ZWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI4Y2EzMjA1ZDA4MDhlZmMxNDc2NWM4Y2FjYmMzMjI3MGRjODkzZGFlNWFlMjVjYjEwY2U5MTJiMmJiMmRhMTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRmOTZjYzU4OTQ4ZDk1NmIyMjFlMzkyYzQxOTU3YzU4MzFkYzBmODBmOWIwOTFjNTIwNzZiMzhlNDRiOGMzMDIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_acd76fd0b14c49729c77473b1c9e452e",
+      "statement": "When real lateral boundary conditions are used, every non-vertical face is treated as outflow, and open boundaries are rejected on zlo/zhi.",
+      "evidence": [
+        {
+          "resource": "repo://Source/Initialization/ERF_InitBCs.cpp#L110-L122",
+          "version": "repo-lines-v1:sha256:356dab530f1b43738ce284ae6605c2b1d7153b761ccca00f7a2625b62745ba72:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzYmI1YmFiN2U3ODVjYjRiY2ExZmVhNjA3ZWVhNzAxZmNjMDBkYWMxZDg0NmJjOGQzNDk2MWExYWIxOGM5ZDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc3MjEzZmQyMTc1MjYyZjRjMGRhYTgwMDVhOTE1N2M2YmM2NjA2MjNmM2YxYjI2NTdhYjkxOTYwMjg0YjBjZTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNiNGEwNmM1YWVlYjE3MmQwODI5MTE1NDQ5YTNlMzUyOTAzMWJkM2NkOTkzMzU1MjkwMWI5MDUyZTlmNmE2NTMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f2c78a28ada24fc2a4f2aed3d7626740",
+      "statement": "A surface_layer boundary is only permitted on the zlo face; other faces abort.",
+      "evidence": [
+        {
+          "resource": "repo://Source/Initialization/ERF_InitBCs.cpp#L419-L440",
+          "version": "repo-lines-v1:sha256:76062ea6fd4e30ed77e0ae532800ed42b1cb26a9f9f5c94102fd9630a92de082:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcyMGU0ZmU2MmViY2M5NTAyZmE0YTdjZDc0NzY5YTY1OWIzMmI2N2YxMTU5ZjhlMDQ0NDhkZTA5OGUwNTIzMTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg1NjkzZjBkZTIwZTI4NmJmZjExMmZiZjdiNzA4MjI3OWEzNTFiN2U5MWRhZjdiNTZhNzkzNThhMTlkNDA2ZTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQwY2RiZDQ5YmRhZmVmNTc1MDljY2E4OWMyOTRjNjgwMmY2YTI5MWJkMjQwNDJjNDc2NzgwNTVkMzMzOTA2NDMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_bdd6daac92454f088597b83c5e0ff7f0",
+      "statement": "ERFPhysBCFunct_cons fills periodic/interior ghosts with FillBoundary, then imposes lateral conditions (with perturbation extrapolation from the base state where needed) and vertical conditions using terrain heights and map factors.",
+      "evidence": [
+        {
+          "resource": "repo://Source/BoundaryConditions/ERF_PhysBCFunct.cpp#L88-L217",
+          "version": "repo-lines-v1:sha256:f42dbf4f7760d213249c35741f3d3ba57eb35dfc6a15fb8251c2ebd476e23c17:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMwLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIyYTgyZTBhZWNkZWRhNDMzZjdlNTI0N2FjNGIyZDhmMmQ5MjA4NDI0MWEyOGNiY2YxZWNjNGFmZGJmNDY1MzEzIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI2MTdmYWJkMDE4ODdjZGNhMWY5ZDQzOTRhYjgyZGEyNTNkNTRhZGM0YWRiMGFkOTg1NmQyMGVkNzJlY2IxYzhkIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIyYjcxMWIyOTlmOGM4YTUwOWU4NjQwOGQzOTk1MzcxNzRlY2RmNGM4MDFiOGY4ODQwMTQwN2U2NzIxMDRkNWNiIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI2YTEwYzc2ZTJiYTEyMTc2YmEyMzVjNzg5NjRhODYzNjE5ODdlMzE5YzY0NzAwYmE1MGY3NDUzZDZjYjg1Mjk3In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_0dfc2b46ef78443490f4a9d1a74a0c8e",
+      "statement": "At level 0, timeStep streams only the wrfbdy/erfbdy time slices needed for the current step and frees older slices except slice 0.",
+      "evidence": [
+        {
+          "resource": "repo://Source/TimeIntegration/ERF_TimeStep.cpp#L30-L95",
+          "version": "repo-lines-v1:sha256:9bdbb14aae4f0047dc31aa42d9d888e973ac5c883b1c3b16aa627d6f2f2a9861:eyJzZWxlY3RlZExpbmVDb3VudCI6NjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1MmI0NDQxMjBhMjZmZjZmZGJlOTQyOWQ4ZjY4ODc3MGI1YTU5Nzg4NWNlZjRlN2M4ODNjOTViZDljYzcyM2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImExYTc5YTM4YzJlZDkyOGQ0NGU0MTU3MmM5MDg2N2JkZjMwODZkMmQ5YTQ2ZmQ1NDk1MTk3NjFjNzNjZDRkNGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgyMDQyYTI5NjRmOTJiYzAyNTU0YjFlYTUzODkzYzczYTg0ZmNkYzIxMjU3NmE3YThhZmViYTk3MGI5MWJjNjgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c6f3172f26974fbc914447debf77ffd8",
+      "statement": "With input boundary planes, Evolve reads the plane data spanning each coarse step, and InitData_pre aborts if the input and output boundary-plane folders are the same.",
+      "evidence": [
+        {
+          "resource": "repo://Source/ERF.cpp#L2010-L2046",
+          "version": "repo-lines-v1:sha256:e72df64eac2639ee4d35f1e2cadd400de1137e1e24a0e1840f52f79b4bcdc889:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBhZGI2NTBlOTNlN2U1M2JjNGU1NDIyOGJlYmQ2ZGY4NzM3OGNjMjA4NzE2NzIyMGU2ZGZmZGE5ZjVlOTk2M2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkzN2RhMWJmNjM4ZDdhMjk5MzI5NmRkOWYwYjgxZTE3YmVhNDEzZDdlOTcyMmQ2NjM4NTUwMGY3ZTBmNWU2YTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg4OGVkOTk0ZTYyZTRlNTM2YzY0ZjA2YWFhZjdkZDc1Y2RhOTkwMmYxM2UzYWY1NjA1ZDBkN2Y1ZWUwMDg3NWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZlYzhlMDI1NmQzMzFhYjExNTg0MjY2NmFjMmQxMDI0MDc2N2Q5MmQ5NWVhNWVjNGQyNzVmYmU3N2U1NTNkOGQifQ"
+        },
+        {
+          "resource": "repo://Source/ERF.cpp#L215-L219",
+          "version": "repo-lines-v1:sha256:fbb3a25a4e135f2614395b5b90b9b35ca57a235d2439105d318f013c7665cb23:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzhlMGFjZDM1MzQyNWRiYjBlYTExZmU2NjA1NzdhYjg4YjE1OTZkY2I3MDY0Zjc2NzM1YWRiMjQ3YmM2YmQ3YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjQ1MmViNTc4YmJhYmJhYzU2MDk4ZDZjZjQ2MjE1MzhhYzFkNTZjNDJhYzRmZDlkMTEwNTk5YWQxZWExMGI5MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzI0MjJkNGI0ZTYzOTQ2MGUzOTQzZTU4YTVjN2Q4MGYxNThhNjRkNjlhMmJiZjQwZTEwNGM4N2ZmYzhhOTk0YSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_ec5dc41d3de14d8883333dc854b4287d",
+      "statement": "The surface layer flux type defaults to moeng (MOST) and may be bulk_coeff, custom or rico, while a rotated-flux option forces the ROTATE flux type.",
+      "evidence": [
+        {
+          "resource": "repo://Source/BoundaryConditions/ERF_SurfaceLayer.H#L134-L155",
+          "version": "repo-lines-v1:sha256:8c4ba3c0ac2075e7a3eba47f4fcd6b3c1e55bfc9844dba1b039195712ca6944d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkMWEzN2I4ZjljZTBkZWY0YWVmNThkOGI4YTlkNTRhNDEwZmEwNDY0MDA1MTY4NmM4YjBlMjU3YzM3OWZlNWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliNjJmNjBkODU5MGE1NzljZjQ2ZjhkNjczNzhjNGM1NzJiOTYyY2VjY2RiOTBjN2E1ZjdiNDJiOTYwNzgyYTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA3ZGNjNWY3NjFmMzFlMzIzOWQ5ZjRlMThkNzJiMzJlY2JjMmIwYTZlNWFhNzJlNDM1NDZlMzY3ZjZkZjdjMzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc0NWNiOWMzZDY3ODQyMGZmNGY5NzVmYTFkMGZkZmIwNGNjMjc0OWI1YzcyMzYyMmNmNDI0ZTEzMGVhYzNmODQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_665427586ef34303bfcbce44f52e4a46",
+      "statement": "MOST stress computations are implemented as separate functors for each combination of thermal condition (adiabatic, surface flux, surface temperature) and roughness model (constant, Charnock, modified Charnock, Donelan, wave-coupled).",
+      "evidence": [
+        {
+          "resource": "repo://Source/BoundaryConditions/ERF_MOSTStress.H#L1253-L1260",
+          "version": "repo-lines-v1:sha256:ab175d816d09409f02450fb1e2dc35c5c572417f34749d88d7cc263dd151e493:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTcyYTJiYjFjMzIzMGI5NGY1N2FiN2RkNGJhZTRjMTBlOWQyNWRjYTI4MTYyODA1ZTk2OTJkNzFhMTUzNmMxMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2FjZTMzODg1YmE0ZTZkMTk3ZDAxNTA4MWYwYWU3MDQ2ODQwNTM1NzNjN2Q5MTAxNWM5NTBhZjBkYjIzZjJkYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2EyNjkwODIyOWM5MDQxODYwZWY2NzI0MzU1ZjE0MWI4ZTIxMDljYzUxZmI2MDI3ODg5ZDQyMTJlYjMwNjVjYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzFkYWUzODhlYmU0YmI1ODVlYWIzY2JmNDdiY2I4YmZiMzgzZWM0YWUwYTZlZmJmYjUwMzA3ZDQ0Zjk1YjQ3NyJ9"
+        },
+        {
+          "resource": "repo://Source/BoundaryConditions/ERF_MOSTStress.H#L19-L30",
+          "version": "repo-lines-v1:sha256:8e859a1b72e94ebe9ff0ec3522155b327475a44b88dd8f14706f6863e05bb00e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYxYzg5YTdiY2I1MGU2NGRkOTIwMzgzMTNkYmI0ZGJlMmZmYzU1ODE1OWQxZTUxMWE1NWE2NDNlNzMyNzc5NGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxZGY4MGM0Zjk4NTNlMWFjMDlmZTkwZmY4MWY5NjdiYzBkZTNkYTg0MjRkZGM1OTg4ZGJkNjNkZDMzMGQwNTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc5ZTE0YThjMTQzOWQ1Y2JkOTE0MTYzYTZlMjU3YWVhZmIxZDI1YmZkM2MxMWEwNzgwMjc4ZTNhZWE3MTNjNzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI1NmYxYjE1NzVlYjY0MTc4ODQ4ZTAxNTdjMThlMzE3M2NmZGExY2Q2MmU2NzY4ZGM0N2FiMTI1MzQyYWI2NTkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e0f3b1971cd548d8939048735aed09cd",
+      "statement": "SurfaceLayer::update_fluxes is called during each level advance before the dycore.",
+      "evidence": [
+        {
+          "resource": "repo://Source/TimeIntegration/ERF_Advance.cpp#L195-L215",
+          "version": "repo-lines-v1:sha256:b2b249c215e95fabf83dbe726949050c87494102e2d7de6aca4ba31f7907098d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNiOWJhNTZkMWU1NDdhMGUyNTM2ZDA4ZTU2ODRjOWFmMDJlOTA0MDg1NTc1OTdiYzM4ZThmY2EyNjcwZTc0NjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiOWI2ZDhiYzQ5NTQ1N2Y5NjA1NzdkZjE4MjczOTI4NDM5YzA4Y2Y2Mjk5MTAzODM0ZTA3ODJkNGZmZjA4NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYwYzBhMzgwMDQ4YzY1ZWRkMzc3YzNjMjg3ZDU2MTA1MDRhNzEzNGE5ZWQ5ZDYxNmI4N2FkNmVjZDhlYTg4ODYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ3ZjZkNGY1YjAzMTIwY2IxNmI3ODZiMGMzNTA0ODk3NGNlYmMzMDU0ZTkzMmIxYTg5OTNlZDMyOTMxMmU0NjQifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-02T20:48:38.594Z"
+  }
+}

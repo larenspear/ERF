@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:47eb52b2cce1d4873f3e82be1e06ee0d465e4d9f8b36d9602dc7a128ff1ec34a",
+  "claims": [
+    {
+      "id": "claim_7f42904fe43f4d80a7166bf244cc8e6f",
+      "statement": "LandSurface holds one land-model object per level, installed with SetModel<Model>(), and exposes per-level data and flux pointers to the rest of ERF.",
+      "evidence": [
+        {
+          "resource": "repo://Source/LandSurfaceModel/ERF_LandSurface.H#L140-L160",
+          "version": "repo-lines-v1:sha256:cec1fdf13b381bba462360e2e75ec9ad6b233a3bb193090ddaf09b17d2085c95:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI0Zjk3NjM3MTJlMTlkMDBkNjQ5NmUwYzJhZjkxNWFlMWY3MDM5OGZhMmY3Mjg5OGRjMTJhZDQ2NjYyNzhjMWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJhYjBiYjU2M2Q3ZGRiYjk2Y2YxMDZjMWU2Njg5ZTY3YjJlZDc4ZjM2MDQ4ZTgwZTE3YjAyMGRlOTgyOWZjZmYifQ"
+        },
+        {
+          "resource": "repo://Source/LandSurfaceModel/ERF_LandSurface.H#L27-L40",
+          "version": "repo-lines-v1:sha256:9a2d99c64f80f8bc1e012633d8d08cbb787a665f0326a18df37da4355680ac3e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcyNzY5ZjY3YjEzYjVmOTgzOTk4ODZlNTg4NjJmNWViNWY0M2U1M2Q3NWU0NDZjMGVhMDQ5MzMzNzlhNDcxY2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmNzI3OWNhODU0MmZiYmMwNzgxNDBlOTNjYzNjZmMzOTA3ZDg2NWE3OTI2ZTExNDAzMGE3MjI5Mjg3ZDMwMTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFkNzU5ODc0ZTQ4OTRjNjc0MmU3ZDNhMjgyY2Q4YzY4YWNmMGY2OWRhYjFlYmRmOTlmNTY3NzExNDgwOTcxYWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE1MjZjNDNiM2UwMmE2ZGJmMGYzYjk1NzM5ZjI5NWNhMWI4MjgyZTNmYjk5M2NlMTk2ZGQyMmJlZjk2MGUzZGUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e237697b8f594fd5a58d7c2e51da2971",
+      "statement": "NullSurf is the land-model base class whose interface methods are virtual no-ops, so concrete models override only what they need.",
+      "evidence": [
+        {
+          "resource": "repo://Source/LandSurfaceModel/Null/ERF_NullSurf.H#L20-L120",
+          "version": "repo-lines-v1:sha256:d392c036247670336dcb6dbe7a71f68cd27291cab0127e936bf9064c00f67b0b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAxLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJmZWNjOTFiNDI3MGUzYWEzNjAwYTRjNTE3ZjAzYzdmNmMyMjA0ZDg0Yjc2MzJhYWVkMTA3MmNhNzBjYTdlMDk0IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJhY2UxZTZhZTc3YWE2ZTFmYTM3MzcyYWU0NzMxZWIyYTM1NWI1ZTM5Y2FmYmU2ODc4ZjkwMWJlZjU4NmIwZDRkIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJiOGJkMGNkN2VhNWIzZWYyOTA2N2VkZTE1MGUyNGZmNDBkNGMyYmFmZTJjZTllNDYxMWE1MjFmMzQyODA1MzFjIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJmYzE5NzJiMDQ2YWFjY2M2M2I4ZThkODI3NDVhZmRhZmU0OGVjOGVlZGMyMTQ1Zjg3ZTZmNzhkNmNiZGRmZjg0In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_bf940d9c8c3140519b0d2cdafa512f0f",
+      "statement": "For SLM, cumulative microphysics surface precipitation is differenced into an interval rate using the total accumulator when available and otherwise liquid rain only, never frozen species.",
+      "evidence": [
+        {
+          "resource": "repo://Source/TimeIntegration/ERF_AdvanceLSM.cpp#L5-L41",
+          "version": "repo-lines-v1:sha256:5079f3f9ec7d5ca51dd2ddbe1a530b7e434a2dc8194b2037001db3a3ec4a113c:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhkODc0M2IzZGRhZGY3ZGUzNTRlNjhmYTkzNjEwNTAwZjk2YTYwYWMzYzk1ZDA5ZTkwOGYyYWM0YzQ2MzRiMzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEyYmRlYzAyNjQ2NTA3ZjQ0ZTFlNmQ2OWEyOTYwMmQxY2JkYWQwNzBkMzZiYjI2NDdmN2U5M2NmZjg1MjRjMGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgyN2FjMzVkZmVjNDhkNjdmMDUwMDdmMDFhZGEwMjRlM2E5NTlhOGM1NWFjODExZmZmYjcwZjlkYzJiNjZiNzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg4MmExYzU1MTVlNTdiM2M4ZGEzNzM3MDJiMjVmZjRlZjQwNTFmY2U2MjBiODliZmZhODE5MWY0MDM5YThmMGYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_93abac6f937f4252a5fda8d850a10b62",
+      "statement": "advance_lsm copies the post-microphysics state into the land model, passes precipitation and TSK/land-mask inputs, and gives Noah-MP typed precipitation accumulators with conversion factors.",
+      "evidence": [
+        {
+          "resource": "repo://Source/TimeIntegration/ERF_AdvanceLSM.cpp#L44-L80",
+          "version": "repo-lines-v1:sha256:78837223efbd39195dbf86e86330caeded8117d713f580b61f7880879cff9d85:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5YzEzNTkwNjY1NjMyM2QxYzVlYTQxNjU0ZWU2NmFmYjU4NWFjZGNmYWVhY2ExMjFkNWUzMGJmMTkzZWVkZDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYxZWE2MjlkYmY0NWRiMTZmMjU2YTExMjBjYjAxZGE4ZWE4MDg0NmJmNzE0N2YyZjcyMzlmYWZmOWU5ZGYxODEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI3NTE1ZDBiYzEwOWQxMjU5YzhlMmU5MjYzNWUyZjFjMTc1OWM2M2NiOWIyNjI0MWIwMDBmZTZiMWJjMTg0ZDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJjYTQyMzk4MGU1NzcwYjFjMmUxMDJkOWU2MjBiM2UyNGJhYmYzYjA5N2FlM2IxOTM3NzljNzBhOWQ5OTZiN2YifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7fbc8c4bbc044705b680207f5ee8375e",
+      "statement": "The force-restore ground model is enabled by erf.radiation.seb_enable, is forced by net shortwave and longwave written by the radiation model, returns albedo, emissivity and skin to it, and is a no-op when inactive.",
+      "evidence": [
+        {
+          "resource": "repo://Source/LandSurfaceModel/ForceRestore/ERF_ForceRestoreLand.H#L1-L30",
+          "version": "repo-lines-v1:sha256:3410cf6a6e23147a26cce7f0a1979a94f7429c243903067d33a3dcfe07d138e2:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3MjczNWFjM2ZjZDczOTRiNGM2YzhiZTA1NDMzODgzNDkzNDFjNzVkMTdhYTE1OTI2ODMwMzlhZmIwYzFmNTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlNDQ2ZmM1MDQwNmQ4MzEyY2Y5YjAxNmYzYWEwNTg1MTZkZDc5OGViNGI0NjAzYTYyNzQwMTI0ZDllZGNiZjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEyZGU2ZWRmNjAyMWNiZjk3MDYwNDIzN2ZkNWEwNThiMTM5M2IxMDhmMTQyNDYwNWMxZTUyY2U0YzM1ZDc0NzAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_91b13e04b7bd4bea9f08b3330a73fa9a",
+      "statement": "The building surface energy balance operates on wall and roof faces between fluid and solid cells of the immersed-forcing blanking field, reading atmospheric inputs and depositing heat flux in the fluid cell.",
+      "evidence": [
+        {
+          "resource": "repo://Source/ImmersedBoundarySEB/ERF_IBFaceSet.H#L1-L25",
+          "version": "repo-lines-v1:sha256:9392c5d687d961b5f2cdca09ff9beddc0e0d2e6aa67397c79189fdf1ce2d0f48:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyNTdiNDhhZWZjMGY5MGZlMGJlNGY5MmJhYzhjOGIzYzk3YmU3YmRhZWIzNWY0ZDQ0MGRjMGI3MWI4ZDYzOTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIyNDlhZmRiNjAwMzkxOWYyNTliYTk0MzA3NzIyYzVhMWQyMjljNDAzZGQxOGQ5NGM2YjdlZTczNDZkZGVlMjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg3ODY4ODg5MGNjNTYzYTEwMDNkZGE3ZWFmMTE1MjBkODBiYWU3NzI5MmM5NjJjNWU0OWEzOTMzNDQ0NDFiYTAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ca355e7a438949c7a45c541bccbaf384",
+      "statement": "The building SEB runs at the start of the level step unless it uses two-stream radiation, in which case it runs after the radiation sweep.",
+      "evidence": [
+        {
+          "resource": "repo://Source/ERF.H#L1254-L1256",
+          "version": "repo-lines-v1:sha256:e89698446ba41273885c7aef7b6a943b41e13912cf367a1b34c76384a9ce3124:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjg5N2M0NDA2ZjRhOWI2MGU3OWZmZTBhNTA1ZjJiNGJhODliMWM5M2Y0ZTE3OTE3NTJhOWZlYjJjNTUxZjNmMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWUwMTczNmQwZGViZDUyOWQ3MTI5MzQwYWRhMDIwYWVjY2RlNmVhY2M4NTViNjk4MDZlYWQ0MTc4MjQyMzcxYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODI1Yzc3OTBiZTM3ODU2ZTIzMDVlYTUzYTEwZGFjMDkyYTY2MzEwYzE2ZGY4YzFlMzE3MDY2NjM3ZmFlZTkyNiJ9"
+        },
+        {
+          "resource": "repo://Source/TimeIntegration/ERF_Advance.cpp#L38-L45",
+          "version": "repo-lines-v1:sha256:e6ae175e92e63e68d96474bf9545e82b6b3307248420cdb43c8fc2134817501e:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWUzZDNjYTA0MDVhYTE0NDFhYTcwMTk1NjUwNDQyYmY4NDYzNjYxOTI2N2YyNzA3ZTA0ODJkZTM2MDJiMDA1NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTkwOWM3MmI4NzVlYjAzN2ExOGMzYmY5Y2EzZDQyMzQ3NTM5MWY5YTY2ZDJiOWY0NjFiYjBiNmI0ZmFjZjgzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzk4YjBmODM4OGY5ZTdiMzI4MTI5YTliYTAzMTY4Y2ZkYTU3ZDM3MjQ0OTYwODcyODFkODg4OTc4MTI5MDA4NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWIzYjRkZDQ2YzNhODRmNjBjYzljNWZjN2ZhNTgyNThiZTEzNGE0MGQ4NzQ2ZTFiYTI1NWIxMmU4NjhhM2VkZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_8253ad4991b44c1395d726a28da4ce0a",
+      "statement": "Noah-MP requires a NetCDF build with parallel I/O and reads namelist.erf, NoahmpTable.TBL and a wrfinput-format land setup file per level from the run directory, independent of the atmospheric init_type.",
+      "evidence": [
+        {
+          "resource": "repo://Docs/sphinx_doc/CouplingToNoahMP.rst",
+          "version": "repo-file-v1:sha256:dd66958ffabba511f1fef9be9ba5662333733658218172e53f8bd8ebf7812778"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-02T20:48:38.594Z"
+  }
+}

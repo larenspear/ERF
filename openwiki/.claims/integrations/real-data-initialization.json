@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:da7f07a6d281721ffb88284a62d785b8325e77420c66c11330488a7828e52535",
+  "claims": [
+    {
+      "id": "claim_b090994d964a42c1aa8bebd47a94d072",
+      "statement": "init_only selects the initial and base state by init_type: input sounding, WRFInput (from the level's file or rebuilt from the coarser level), NCFile, Metgrid, or a hydrostatic background for Uniform, ConstantDensity, ConstantDensityLinearTheta, Isentropic, HindCast and MoistBaseState; any other value aborts.",
+      "evidence": [
+        {
+          "resource": "repo://Source/ERF.cpp#L4852-L4991",
+          "version": "repo-lines-v1:sha256:cd74735d507cef1c9d1d86b579642c896900fb3eac59e6db3546ec7973f10d3b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQwLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIyMTc5ZGFiNDA1NzRhMmQ1YmI3MDk4YWFhNDRhYTdjMWNhOWZiZmE3MWIyNjBlYzhiNGE4M2Y2ZGI0MGE1NWUwIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI2NjkzNjZkMjYzMjhhMjliMWEyNzVmYTIxZTgyNzIyY2MwZDNiMTQ4YzMyZGE0NjhjNzIwZjhkZjU1Njc3OTZmIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJjYzkyOTA0YmZiZTRlMjg5N2FmYzYzMDE1ODQ1YWZiNWMzMTVjODMwNTBkYWEyY2RlMGZlYjIyMzNkZTQ2YmI4IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI3Y2QyNTFmMzUwNWU5ZjU0ZjBkZmM1ZjY3NjNhYmQ1MWZkYzc2NTU3Y2NlOGNkN2RmYjUxYjc2NWJmNGM0MWJmIn0"
+        }
+      ]
+    },
+    {
+      "id": "claim_332886b47fba4082a6945f654251bbde",
+      "statement": "A refined WRFInput level without its own file rebuilds its base state with the same analytic-profile plus hydrostatic rebalance construction as level 0 instead of interpolating it, while the state and 2D fields are interpolated from the coarser level.",
+      "evidence": [
+        {
+          "resource": "repo://Source/ERF.cpp#L4895-L4935",
+          "version": "repo-lines-v1:sha256:7d8959e7af358ff3d79a06e25a6506522affc6e96b4a476bc9cf647bb568d2c4:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhjNjcxNmY0NzM0M2VmMWRjZGU2NmEyODZhZjg2MDEzOWI2MWNmODkwNzJjZDg1Y2E1ZmI0YWFmMDA4MmMzYTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmZDNhYzU0YWYyMzE2YmM3MGQ0NTRlODA5ZWM4NjUxMmI1MjFjYWUyYmQ5OTE4OTEzNGY3NjI5M2ZjNDhhYTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVjYTM1YTNmMDg0MDkzZGRiNjE0MjdmOTZjZDdjOTAzNDhmODlkYmEyOWMyYzliZjk5NGY1YTBiNzg3NTgwZWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkyZWQzMTQ5MzA3ZWFiNjExY2NhZDA5ZjA1OTQ4YTQ3ZGM1ODBkN2FlZjA0Zjc1NWU2YjQ0NmIxOWE5OTBkMTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_45e6bf363e8a4a8a9b54d679552c9dae",
+      "statement": "Problem-specific perturbations are applied through init_custom after the background state for every init_type except NCFile.",
+      "evidence": [
+        {
+          "resource": "repo://Source/ERF.cpp#L4994-L5003",
+          "version": "repo-lines-v1:sha256:a0c9644fe46ae9315eb8933703268e857220920222c83df59c4e3cb0a1762826:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhkNDFkYjUzM2U1NjdiYjUzMmJlYTFjZGQ2ZjNiZDJiOTY5ZTUxZWI5ODAxNjUzZWU0ODVkODVkODQzMzVmMWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdhYTgzZDY5Y2Q0MWYwMmQ0NDcyMjQ0ODYyMmU1MWU1MjdhMGVlM2M2ZjAwNTE2NWQxODgzMjU0MTQzMWZiYTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgwODdhYmNlMjMzMGIxZGQwODdhYWJiZDI4ZmM0MThkNzY5OGMwZDgyNWMzOThlYmJkZmExNjNiOWMzNzRlOTAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_146f67c7e51c4db39d890cb30d24e944",
+      "statement": "wrfinput reads limit the number of concurrently reading ranks with erf.wrfinput_max_readers, default 256.",
+      "evidence": [
+        {
+          "resource": "repo://Source/Initialization/ERF_InitFromWRFInput.cpp#L714-L718",
+          "version": "repo-lines-v1:sha256:f600f596bfe036b41a69805100ded588aa1febc0575140987879a585a8114751:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWIyZDYwZjIyNGIzMTExNzM5MGQ2N2ZhYjQ5MTQwMzRjOWU0NWI4MGYwY2NkY2E3NzlkODNmZTY1OGQzNTYwYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWEwNjIxNGY0ZDIyNDQwMTg2NGQ0NWNmZTk5OTQzN2M3NzY1ZGQyNjY5MDhhODNhYmExOTkyOTAxMTQyNmIzMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTg2YmE2OGQ2MjhhMWQxNDE5MDNmY2QwN2IyMDVjZTRiOTBhNmI1ODUyNzgwZmRkZjVmM2I4OTY1MzQ0NzIyMSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_8a136bc5abf64ceab3fba384c6e8281c",
+      "statement": "Delayed nests from later-starting init files trigger a regrid from level 0 when their start time is reached, independent of regrid_int.",
+      "evidence": [
+        {
+          "resource": "repo://Source/TimeIntegration/ERF_TimeStep.cpp#L173-L175",
+          "version": "repo-lines-v1:sha256:07b25f25af33810e2be15b1f6d60a507acde175dab6b405d4b1224dd596881f2:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjYwYjEwNjUxM2I0ODNkN2RlZGQ5MWVlYzc1MTA0MjM3NDRiNDRjN2RlNmJlZWRjYjkwMTU4ZWE3NWZkZmZjMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWU4MDI3NDI0Y2MwODVhMTU3ODJmZWU0MzhkYTNmMmNmMTJkZTk2M2MyNjgxN2JkZTdjYjhhZjJiYTFiYzE2ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmE0NmY2Nzg1NWY5NjUwNmU3ZjVkZDE1YmI3ODc4NzcxY2U4MGZjY2RlYWY3MDE2NjQ1NDMxYTY3MmJjYjRmZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWVmM2MyMDAyYjZjYzBlNThhZWMxZTM1MWYyYTg1NDEzOTU5MjA1MWI1MmVlMWNhYmVhYjQ1ZDEzYmVkN2JmZSJ9"
+        },
+        {
+          "resource": "repo://Source/TimeIntegration/ERF_TimeStep.cpp#L222-L230",
+          "version": "repo-lines-v1:sha256:543d8a525f82e4b3be5f7ced031be04b66a3caf6e52b09c4930d78981d6df19e:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDZiNjQ1YTA3YTE2MGE0M2RhZGU4ODE2MjZlOTEwOTNiZjc0M2E2MzRkNjVkMzU4NDFmNjZjMjY3ZWMzZTRkNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzM3MWJhYWUxYjk5Yjg5MWYyNDM4NzlhMGFjYjU2NThjZmFhY2JjOTE1MTBkZTI3YzVkYjVhNGRkYWYwODNjZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzBjMTE0ZTZlMjgxODAxNGI3ZTU1ZGNkNDBiYTM4NDkyMjM0ZTMzMmYxNzJlZGRiMDM0ZjJmMTExOGU0ZjUxYyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_6325d7e644ce41b4bba0c2e2f996e1df",
+      "statement": "Hindcast lateral forcing requires erf.hindcast_boundary_data_dir and a non-negative erf.hindcast_data_interval_in_hrs, with lateral and top sponge parameters controlling relaxation.",
+      "evidence": [
+        {
+          "resource": "repo://Source/DataStructs/ERF_DataStruct.H#L2384-L2410",
+          "version": "repo-lines-v1:sha256:59a9e7597081a2b1f6ecfda9e7a1e51a9e2388f8798702be71920f4bb37fc925:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFlMTkzMTNmZDRmODljM2EwMDY5NGJlMDU5MGNiZWU4YjM5NGUzMGU0ZDFiOTA2NWJlYTMyM2UyYjg2Zjg2ZmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MjJjNDJjZDE5YzZkMDNkODA4YzQ1MjcyMDU1MjgyNWI3ZWExYzViNDkxYjIxODUxMWNhYzc0MTVjZjlkOWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNjM2FjYTIxZWE0YTJjZjhiYmYxOTg0NTlmMmQ2ZDYwOTcxYjkyNGMwZDY0YTI0ODYwN2MwYTM1ZjM5Y2VkYjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYwZjE0NDQxMjI4N2IxODU4OWZjOGIyZWU4Y2Q5YTQyMjZjMDQ2MDA0YTMyNmRjNzJiZDdlNTgzMGFiNGFmZTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8a79c6a1e0c7418e8c9a49dcbd64fc4d",
+      "statement": "Observation nudging relaxes velocity and potential temperature toward station profile time series with weights that decay horizontally and vertically, only nudging the part outside mean plus or minus alpha sigma, and skipping cells inside immersed terrain or buildings.",
+      "evidence": [
+        {
+          "resource": "repo://Source/ObsNudging/ERF_ObsNudging.H#L1-L40",
+          "version": "repo-lines-v1:sha256:aabf19d4f6809ed3fb0a57c7d1ca2a92080930b50fc2fee037bf6b69a4721255:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAyZjAyNGZjODYzNTQyMWU3NGMzM2Q0ZWMwNmFlMWIzMGI4MzdhNTIyYWMyZTUxNDE3ZWFiNjRiNDg0ZmI5MzMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhjN2YxNGE3NjNmOWY0NzhlMWY4ODc3ZjFkZTU0ZmQ0NWMzMjFjYjViMzI1MDY4YzJjNGY1MzE0NmYxODEwMzcifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-02T20:48:38.594Z"
+  }
+}

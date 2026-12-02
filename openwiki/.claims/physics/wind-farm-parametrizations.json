@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:58ff7dd7b64343b692863bc320b58b666ae44af59bcfbed16532a797be78f5bd",
+  "claims": [
+    {
+      "id": "claim_5c861c6c439a40b3af1ccbe8b8099f19",
+      "statement": "WindFarm derives from NullWindFarm and installs a Fitch, EWP, SimpleAD or GeneralAD model according to windfarm_type.",
+      "evidence": [
+        {
+          "resource": "repo://Source/WindFarmParametrization/ERF_WindFarm.H#L14-L50",
+          "version": "repo-lines-v1:sha256:c7ef609b79f3a8b39d532bb0e5551c694f57f32ca8a2238a47efe8b4edf7cb87:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5Y2JiYzY1NDY5ZGIxY2EyODQyZWZkOTdkZjdlZTJjZTZjYzE1NzE0ODJkMDFhMThiNzkwYTEwYzdjNTEwZjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImExOWRiOWZlMDVmZGM0NTg5ZDU2Y2QyN2QyNDIyYzQxMTM2ZmNhOTMwZTg5NjZjYjE1MmQ3Yjc0YzU1YjkyYTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI5MzVjYmY0YzM3ODZhNGI1NjU4NDExODI0OWRhYjljMTJhNTliNTQ0OThhODM1NDVhMTNkZDM1MTIwYjRhZjAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7bf8c2c6beeb469ea8d65a03d44d8a77",
+      "statement": "The wind farm object is only created when erf.windfarm_type is not None, so a wind-farm build can run cases without turbines.",
+      "evidence": [
+        {
+          "resource": "repo://Source/ERF_Constructors.cpp#L495-L498",
+          "version": "repo-lines-v1:sha256:501677d2eba9896d26da7a8948253a0f3662edd2add4fa7664146dcb2ed17ccb:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODVmNmIzNDI3Y2I3NzgwZjdkZGJmNWI0N2YwOGMwYzU4ODVkZDNjM2Y1NjQ1ZDRlYTQ5Yzc1NDQxZGU1MWVmYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjZkMTViMWUwMTBmNzgwYjBjOWJhYjc5N2NmNWQ5NDMxMzkyMWZhMzJiNWZkY2NiMGQ3MjA1YTEzNDNlZWU3YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjZhYTI1MzRlOTJkYzRjYjlkZmUxM2JhNDYyZTg2YzYzNDVhMWFlYTMyMTg2NzVmNWYxN2RlODI1NGY3NjNmNyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_1ea0eb4430574e53966015ac9dd7339c",
+      "statement": "init_windfarm reads turbine locations in lat/lon or x/y plus the spec table, and for GeneralAD also blade, airfoil and extra spec tables, then fills turbine markers.",
+      "evidence": [
+        {
+          "resource": "repo://Source/Initialization/ERF_InitWindFarm.cpp#L17-L50",
+          "version": "repo-lines-v1:sha256:ec8ba6f7795366857f2de5cc09f3fdbe355bce7a591218ee720a77fe137eb946:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhZTZhNGMxZjM0MTZjZDk2N2QyNGMxNWM3OWUwY2ZmYWNkOTU3ZjJmYTdiMDNiMjA1Yzk4MzFkOTI5ZmIxNDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk1NzAzNTMyMmEzYWJmNzYzOTVhZjg1NmM4MTllZDkxMWJjZWIzY2QyNDIzODhmNTE4OThhMzcwZGE1MDE2ZjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE5ZTc2MzU1Y2YxMTk5NDgwYzNmOTk4MzZiMTQ4NmM4NDFkODkxZmFhZDkwNGM2MDhlMDkzMDIyZDM3NTdhZWUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_dae0fb3a818e41a7881318c8a5982ec8",
+      "statement": "Turbine markers (Nturb and SMark) are refilled whenever a level is built or remade, using mesoscale markers for Fitch/EWP and disk/sampling markers for actuator disks, and the wind farm variables are zeroed.",
+      "evidence": [
+        {
+          "resource": "repo://Source/Initialization/ERF_InitWindFarm.cpp#L53-L80",
+          "version": "repo-lines-v1:sha256:1a834c0dff2cf4f86a60a0513db96777065575eb9280d67e02c9f132f10aeb65:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3OWE2MDRiMWU2NzY3YTFmN2I4YTVkOTAyYTA3ZjEzYzBjMjFiZjNmOGZmYjE5ZGZkYzQ2NjJmZmE0NWFjZDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY2ZjE1ZDI4ZWQzYzRhMjc5N2M0OGNlZGY4Y2E1OTYxMzdkM2I5YTk1NWRlYThmNzI4YTZmZThmMmJlNzc4YjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU5NDVlMzExNDE0OGRjMTgzOTk4OWYwOTAzNTJiM2M4MmY4Yjc2Yjc3ODNjYWM3M2U4NzIzYzU5MTVjZTkyZTIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c3f3f85adec741b492ae8ea9bcfc83a6",
+      "statement": "Wind farm models apply their tendencies operator-split by adding tendency times dt directly to the old face velocities (and, for Fitch, to rho*TKE) before the dycore.",
+      "evidence": [
+        {
+          "resource": "repo://Source/WindFarmParametrization/Fitch/ERF_AdvanceFitch.cpp#L73-L103",
+          "version": "repo-lines-v1:sha256:7d6eea62796144a7c3af6d02c46d5c0ec16a7be4d6ca752e80c54380058d22c2:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUyY2VhZmM3M2I1N2JiM2YyY2QyMGU5MzRjOWJhODJhYTc0Y2QwNmIyMGIwMDkzYTE5NGViZjM5MGY4NmZlNjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE3NmQzNzkyMjJiNWE1Y2VhMzUwYjk4NDgyYzZlZTY5ZWNhNzU2MTIxM2FjNWQ2ZjljM2U1Y2M1ZGNjOTcyNTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE3NmQzNzkyMjJiNWE1Y2VhMzUwYjk4NDgyYzZlZTY5ZWNhNzU2MTIxM2FjNWQ2ZjljM2U1Y2M1ZGNjOTcyNTQifQ"
+        },
+        {
+          "resource": "repo://Source/WindFarmParametrization/SimpleActuatorDisk/ERF_AdvanceSimpleAD.cpp#L60-L87",
+          "version": "repo-lines-v1:sha256:35ed56452aaa19190ca03627932345a440db222d1d1dc1585c8aaed24faca9bf:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI3MWJkMDVhNTFlZTc4YjYxZDNlZjg3ZjM4Y2E0ZmI3NzNkOWViZWExMmZmOTk5NWZlZTRjOGE2MmNjYjg5MzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNkMGQ5NDA5ZDZmZTZkMzgxZTcyMWU2Njg3MWI1YWFmMjMyZDU3NDdiZTFkMTNhMWUzZWEwNTEyNGMzOGUxMTcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8f3fd63cc63448b595fd5928974ca2e7",
+      "statement": "advance_windfarm is called in ERF::Advance before radiation and the dycore.",
+      "evidence": [
+        {
+          "resource": "repo://Source/TimeIntegration/ERF_Advance.cpp#L212-L218",
+          "version": "repo-lines-v1:sha256:0ccb015df309cff52fea6c537fa9645ed6adcc90748058089b89e68442b5acf9:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDQxMzYyYTEyNDY5OGZhYmQ3ZWQ1ZjU1NzI0MzJlNzQ2OGQ1MmJiYjM5ZGE3MmUxNjlhNjcwYTRmZjZiYzJjMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWM4MmU0MjBiNmM1MjFhYzcxYjIwMWNmNDAyZjZjODBhZDM1NWEzYWYxNDYwYjEyOWY3MWI3ZmZmMjU5YmRjMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzgyMTlmODZhMDU3OGI0YTY3MTc4ZmU4ZTBmYmYxMDMzMWRmMTdkMzY3Y2E2ZjViNGUzYzYwNGUzYWI4YmQwMyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_8f36e99f481244abb906c8282b294a4e",
+      "statement": "The moving-bodies actuator core spreads point forces onto face momentum sources with a normalized, cut-off 3-D Gaussian kernel using discrete face-volume normalization.",
+      "evidence": [
+        {
+          "resource": "repo://Source/MovingBodies/Core/ERF_ActuatorSpreading.H#L1-L20",
+          "version": "repo-lines-v1:sha256:4f27a44137ca74e5f4d0270b6f116f2916fe88ee1d40015b9cee7384f45ac592:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlOTg2NjI2ZDlmMzk2MWQ4ZTQxNTVkZTFkYzJjZjg4M2Y0ODM0ZWZmNmU5OWYxYWVmZTQ3YmExZWNkMTgzYzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyM2NiNGMxM2Q2Nzc1OWQ1NGY3NjcxZDQ0MDM0OTcyZDA5MDNhMzlkMDhhZmFlNzNiYjk4MWViOWFiMGRjZjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNkZmM0N2I0YmQ5MDE4Y2Q2OWM3MDIyY2RjYjJkMWJhNTZlMWVlZTg3MzhhNGJiYzQ5ZWY0NzQwMWYzYzRjZDAifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-02T20:48:38.594Z"
+  }
+}

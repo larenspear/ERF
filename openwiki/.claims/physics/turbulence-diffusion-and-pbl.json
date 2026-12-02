@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:c92d2d2420fc70ffa5ebf673c1c516ecc2628ac4c5af4f4cc5f89092ea2dc47a",
+  "claims": [
+    {
+      "id": "claim_397fd9f0b5c246619f15c4b0abb06c2c",
+      "statement": "Turbulence options per level are LES (None, Smagorinsky, Smagorinsky2D, Deardorff), RANS (None, kEqn) and PBL schemes (MYJ, MYNN25, MYNNEDMF, YSU, MRF, native SHOC).",
+      "evidence": [
+        {
+          "resource": "repo://Source/DataStructs/ERF_TurbStruct.H#L14-L34",
+          "version": "repo-lines-v1:sha256:0cd1e5707cfba50c4e6cd12efe17b17990a16221cb9248925201085dd3b441b3:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM5MzkwZDRlMzBhZDZkN2YzNzY4MmM1ODk5NGU1NjQ5N2NiZWIwMzU3NmNhMjQ1NzVmYWQwOGZmOGI5ODQzMWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRmZDBhOTdiNGYyODc5MjBmYzgzMmNiNDliZTc3ZWYxODBkOGUwZmQzY2QzNDk5NjQ0MTIzNDg4ZDkyZjI1M2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImExNjU3ZjdhM2MxMTdjMWU2NzcwNGI0MGI3MDVmNzFkMWFhOTQyYWVjOTQzZWUyOTNhNzlhZWQ1ZmNkYTg3MjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFjZDFjODg5MTUwNDY0YzgwMjFkMTljYTdiNDBjMDg3MTgxMDBlODNjZjJiNjQzN2MyNjIzMTkyYjgyMDgxYTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2f125c31e8694017a8f992aa403a1089",
+      "statement": "Smagorinsky2D is implemented as Smagorinsky with a smag2d flag set.",
+      "evidence": [
+        {
+          "resource": "repo://Source/DataStructs/ERF_TurbStruct.H#L152-L156",
+          "version": "repo-lines-v1:sha256:b8b768ba5cf7c1f0fe516db2bf4fb25db283fc55f03b52311f127068c6b83105:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDA0ZmY1ODBiN2I1YWM1ODA5YzE5OTc5NGYwMmJhMzE4ZTE0YmNkNDI2MmYyOGVjNTgxZWIxMDA0NDhjZDJjYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzQ1NjRiNWM2ZThmOTc2MDc1M2Y0OWY2NGUzMWVjZmQyNzYxMjQwODRmOTQ3MTQxNDcxMTFiOWZiNmQzYjgxNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTliZmI5NDc0MmVjZDcyMTk0ODBiYWRkZDMwYWVjZGYyMjk4ODUyODM5YmRlMmQ3ZjM1YWRhNDQ1ODEwMzI3NiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_6d7fbbb1a1d64a2e96a3226d2a80f318",
+      "statement": "pbl_type = SHOC now selects native SHOC with a warning, and EAMXX_SHOC aborts because the EAMxx SHOC was removed.",
+      "evidence": [
+        {
+          "resource": "repo://Source/DataStructs/ERF_TurbStruct.H#L165-L180",
+          "version": "repo-lines-v1:sha256:3a5e769106ad5f94f79a8223222449ece76ae1d5920f0c3e905439508d2b2b14:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY3OTY0ZDNkMzY2NDc1MmY5YWE4NjUzNDQ2NDdkZDlhMzYxMzY0MmI3ZGQ4NTY5ZGY3NTM4ODhmYmEzNDI0NjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMwZmJmZjVmOTcyOGNiMWQ0NTUzOGE0YTZlOWYxZDllOGRhYWNiZmIyN2YxMmViNGVlMGJlNTc5NDg3OWQ1ZmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBlY2M3ZTNmYjE4MDk3M2RlMzMzMDVlZmNjNTM2MzljMmRmNzRmYjZlYmFjMGI1YzE2MmUyYjBhOWU0ZmRhNjYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b05e09abd7ca401aa7d03f1742dfc607",
+      "statement": "ComputeTurbulentViscosity dispatches PBL eddy diffusivities to the MYJ, MYNN25, MYNN-EDMF, MRF or YSU routines and aborts for a PBL type without a diffusivity routine.",
+      "evidence": [
+        {
+          "resource": "repo://Source/Diffusion/ERF_ComputeTurbulentViscosity.cpp#L1040-L1085",
+          "version": "repo-lines-v1:sha256:506f99f67717d5b65f7c1d473259da40317889fc7b5a2ed36ff1328b16dba390:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFiMTEzMGYzYjUxYzIxMjNjZjkzM2U2MDY3YmMyOGNlMjE4N2FkOWU4NTJkMTNkZDA4Y2Q5NzA2MTNjODljMDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA3ZDE4OWRjNGZiZWMwM2ZiZDNmMjlmYmQ5ODUzY2MxM2UwODAwODI3NGY2ZWZkOTg3YmY1OTUwMzk5YTdhYWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUwMjcxMGE0ZDExMTFjZmQ1NzE3ZmMxMjE2NzE3NGU3OTg5OTQ2ZGQ1MmE1ZDU0ZTI5MjczMDBhNGRjZmRiODYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a6a635810da945f4adb73c5f09e88672",
+      "statement": "Eddy viscosities are computed once per level step inside advance_dycore before the RK stages.",
+      "evidence": [
+        {
+          "resource": "repo://Source/TimeIntegration/ERF_AdvanceDycore.cpp#L695-L705",
+          "version": "repo-lines-v1:sha256:e0ae7d034e4ec54ffd9c1a54f1bb0982d008ce6fe38a840e5e9981534b6143cf:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzOWFkNDE3NzJmNDYyYTcyODBjYWRjOTFmYzU3ODk3ZmIyZjNjZmI4NDUxMmZhZWUwYTRiOGRiNWY0Y2E3MGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg2MGJkODkzODdkMDQ4ZGRiOGQwODUxYmZjMjBjZTQ4OGEzNWVmNjZkNTY0NGNhNzk3NDZjMGE1MmI4Y2QyNjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIzYmMyZGM0MWE1MTM0M2U4OGRkMjViYjEzZGM2Yzc2YzJkNzg1YmNmY2MxNmUzMDc3ZWE0N2Q1MGI4NTA5MDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgyMTBkZDczZjE2NDQ2NTc1MGRkMTRiODE2ZDgzNmIzYjBiNDk0NTU5YWZlZjlkNWMwYjRlYTZiMmNmNDk4ZjkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_91778691c305489abf07388b88b3aea9",
+      "statement": "molec_diff_type None, Constant (constant dynamic coefficients) or ConstantAlpha (constant kinematic coefficients) selects molecular diffusion.",
+      "evidence": [
+        {
+          "resource": "repo://Source/DataStructs/ERF_DiffStruct.H#L30-L72",
+          "version": "repo-lines-v1:sha256:8217300c8f14b7ca98f21773ce4c0154855b6689e59c6ef8684fc1ae945f3b1a:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNkMWUxZTI2MGJkYTc3MmZhYTk4MTU1ZDM4MDhmMDk1YzhiZDJhN2U5YTUzNmNiNzdiOWE0N2M3MTQ0NjE2NzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlMjJmNzdjNjM2Yzc1ZmI3YTg0N2JjNjg3M2RhOWY3NWFhMjdhY2Y5ZTEyNmU1NjM0NTUwNzg0NTBmYjc2OTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUwN2RkNmUyOTY0YWRhMzk4YjMwYzM4ZjU5MzA0ODJmNjg3MDJiMjdkMDFjYmZlMzk1MTZmZjFlMGNmODlhNGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI0YWI3ZDMwNjdjODBjZjJiY2RlYmVlOGYwNzQwY2U2MTFjYmFkZGFhNjQzYWRmNGU1Yzc3MDZmMjgwYzViMDMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b155b20dc1ef4403ac0790c95b4eb260",
+      "statement": "Eddy diffusivities are stored separately for horizontal and vertical directions and include PBL countergradient terms normalized by PBL height and k-equation RANS diagnostics.",
+      "evidence": [
+        {
+          "resource": "repo://Source/ERF_IndexDefines.H#L262-L300",
+          "version": "repo-lines-v1:sha256:a032cc3a7f3b6018b457c64b29204e41bc0e9a16ce5ea681e667ef750b59411b:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA1N2I1NjNjYjNjODYxMDU3OTcwMWRmOWFlYTRjYjlmMDYzYmEzMWQxMWQyODA4MzRlY2FkZGM2YmM4MDZiZTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMxOWRkZWFjODhjYWYwNGI2MWEwMjgwMWZlMGY2OTNkYjliNDRjYzBkNDNhZjMyY2EyODJjMGI4NDc2MmYwZTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA1YTJkZDE0MDgwMzFiOThlODI1NWQyNTg2ZjIwMWVhOGQ0NzljNDViZTY0NDMzNzAwMTkxMmViMzE3ZWNhMjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY2OTZiOGFhZWJlM2IxZWZmN2VlYThkYjA5ZTU3NWVjOWI5ZjcxMTVjZmMwZmMyMGNlODQ0NTQ1ZmMxZjFkODkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4b5e0d2728fc4d9b9d1d3b49dea07ed2",
+      "statement": "Native SHOC is based on the E3SM/EAMxx SHOC algorithms but is not a bit-for-bit port, and is adapted to ERF data structures and surface-flux coupling.",
+      "evidence": [
+        {
+          "resource": "repo://Source/PBL/Shoc/README.md",
+          "version": "repo-file-v1:sha256:3263b3b305e49997966f44761161bf1c0e4793d6decdfb1dab6dc92bc3ed6111"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-02T20:48:38.594Z"
+  }
+}

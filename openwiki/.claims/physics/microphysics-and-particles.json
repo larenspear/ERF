@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:0b75975c0008128d6897420f64391b7dcd86c25f6b2f721a0c53d1b19e13fcac",
+  "claims": [
+    {
+      "id": "claim_581e6738130942cc87f25f9f2e47dbf0",
+      "statement": "Microphysics::modelType classifies all moisture models as Eulerian except SuperDroplets, which is Lagrangian; unknown types abort.",
+      "evidence": [
+        {
+          "resource": "repo://Source/Microphysics/ERF_Microphysics.H#L145-L166",
+          "version": "repo-lines-v1:sha256:16fc8f9d9d00a743a464857bc79eaa49705b767037983c4c14368e118c89821e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNjM2YzNGMzYWJhOWFiM2FmYzBlNjdmMTBhMWUyZjA5MGYyZGViMGZlYmMxMjlhNGVmODE0ZDIxNTg2OThlOGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU1MzFiNTM2MjdkN2NmMWMyNDhjYzllMDA3NWM4MjM2MGU0MDliNGQ4YTMwNTYwZTg3MWY0NjE1YmMwODUzNmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk1MmM1YmRiOTE0NTQzN2Y3OTQ2YzVmYmQwNDhlMTIwMjRjY2I5MjBiM2Q3ZjgxY2Y5M2U2M2EzNzNjNGY0YjAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b07f19d3508947f99da39aa540f2660c",
+      "statement": "EulerianMicrophysics installs one concrete model per level (SAM, Kessler, Morrison, WSM6, WDM6, SatAdj, MoistNoCondensation, SBMNullMoist or NullMoist) based on the moisture type.",
+      "evidence": [
+        {
+          "resource": "repo://Source/Microphysics/ERF_EulerianMicrophysics.H#L27-L58",
+          "version": "repo-lines-v1:sha256:bb2bbc74e34b148f50f24e94f1341268640bb060e202a155c503d796eb4fa496:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgwMTAwYmY4YzJkNDU5YTIwZDBlMGZjMWQ4YTllNTE3M2U2YzYyMzk4MmYyOTg5MjhlMjExN2U0ODBmZWZiY2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg2OTgyNTE3OTI0ZmU4ZDNlMTU2NjcxMTViMWY1YTIwMThlMGQ1NWNlNWEwMDFiMWUyZDVlMzFiOGIyNDEyMmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI2YWIyMzE1ZWQxYTVhYWEyN2MwOTFiZGIzMTY2Yjg5NzIyYWNkMDI2NmI2NDhjY2RiNzAzODA3ZmY0Yjc0MDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY0N2U0MTlmY2M2OGI1YTUwMWJlYWJhODZmOGQyMGFiODBmZjBiZjRkNGExYmQ1MTM0ZGMzZGU4MDEwNDAzZWQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b6e2ea96cdb84f0785321005fb0add8c",
+      "statement": "initializeMicrophysics sets the number of moist and non-moist q-state components from the scheme and asserts they fit within NMOIST_max and NVAR_max.",
+      "evidence": [
+        {
+          "resource": "repo://Source/ERF.cpp#L4581-L4615",
+          "version": "repo-lines-v1:sha256:91c981ad912cb228ba446447574f8862eebb93f7f5c4ed946d12e8b5717dda31:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI1OTU0ZjFkOTljYjY1MjllNTdkOGRkMTUxYTk3MzIxMDk4Yzg1NmMwZTgxNzlhMzFkZTdkOWEwZGM4MTA2OGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjljNWUzYmZhMjNkNDdkODExOTVjMTIxMGIyZDFhNDBmNGEyMmU0MDY2NTc5YTczZmYwYzNmMmZhYTZjMjExZjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFhNTg3ODVkOTA3MmFhNTBkYzFmZWViNDIxOWRhNWVhYWYwNDZkZDYyZjhiMjM5ZjQwYjkxYzQ3YzNjYmIyNTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE3NmQzNzkyMjJiNWE1Y2VhMzUwYjk4NDgyYzZlZTY5ZWNhNzU2MTIxM2FjNWQ2ZjljM2U1Y2M1ZGNjOTcyNTQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_eef16e8a8a87469f82775505851f2656",
+      "statement": "advance_microphysics copies the state into the scheme, sets a fine patch's sedimentation inflow from its parent, advances the scheme, registers sedimentation fluxes for two-way AMR coupling, and writes the updated state back.",
+      "evidence": [
+        {
+          "resource": "repo://Source/TimeIntegration/ERF_AdvanceMicrophysics.cpp#L145-L191",
+          "version": "repo-lines-v1:sha256:1cd290a7e1b1c7e5e288f9844e6a0c2480b07976e101c012fefce8884c42781b:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYzOTE4YmIyMTk5ZTA4MWI4ZTE5ODMwYjk0ZDc4ZjZiNDNhYjBiNzEzODYyMDM4ZGQwODljNTFkNjIyMDNjZTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgwNWM3MDRhNzM1OWM2YTNmOTYzNzkwNzNjNTJkNjQ3ZGVhNTBmMjQzNTg3OTY3OTk5ODQ0Zjg1YjYzMTI1MjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVlNTEyOTYxYzhlZGJkZDc2OTQ4YTYwNjc3OWE5NzAyYzQyMGZjODg2MTdmMGMzODY4NWRlZjYzNTliNmU0NTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdhYjdjMzVkNTU2ZjdhMjgwMjQ4YzQyOTFkNmM4OTJkNDBlNGE2ZWE4ZWE0ZWQ3NjFjMGQwNGJkN2M0MmU2N2IifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c916ff3f0f1d4ae09bd02ed0a9dc4091",
+      "statement": "After a fine-level microphysics update, covered coarse cells are synchronized with the new moist state so subsequent fine FillPatch does not interpolate stale coarse values.",
+      "evidence": [
+        {
+          "resource": "repo://Source/TimeIntegration/ERF_AdvanceMicrophysics.cpp#L200-L215",
+          "version": "repo-lines-v1:sha256:2b22d35cbcbc9de831415ceda0013f8dacc185c674d43cce2e8bc5bd9b4bab76:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc3MTFlMzVlYTFhMjU1ZWQ0OTJlZDRlYWQ0ZjEwYjVlYThhM2YwNDliMTk3NmFkM2ZmYzNkZGM0ZmZiYmNkMzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJiOWYwMTY5Y2U2OGYwYjRjYWY2YmY3NjM2MDMzZjI3ZDA5ZTEzNjE3MGRhNGYzODQ5MDM0OWFiMDgxODBmMzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZmMjkyMDQxNjZiN2VhNmM3M2IwZTgzYTBhMDE2YjE2ZTYwNzE3YWQyOTExZWQwNjMwNzEwYTg1ZDA0YTUzNzYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8828bc370911418cb1b8ae7e04fcb163",
+      "statement": "Surface precipitation is exposed through typed accumulation slots with native-to-kg/m^2 conversion factors so consumers do not double-count frozen and total precipitation.",
+      "evidence": [
+        {
+          "resource": "repo://Source/Microphysics/ERF_SurfacePrecipitation.H#L1-L20",
+          "version": "repo-lines-v1:sha256:7c5acef360307ab641343c9ad319844e2257ba4420bbc199bd018042bf608686:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkwNmZmZTMxZTAzM2UzNGRiMzE1NGY1ODQ3MTQxOThkNWRhNzQ0MGE2N2FjZWEwY2Q1YWE1NjE4ZjBlZjc0ZDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmOGI3NDJiZWNiZmI4YzNjYjY0NDI1YWNhNDA0ODNlZDVmNzQxMjRkYmVhMDJmN2EzNWM3YTU4ZmU1ZjI3ZGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdhZmU0OTU4OWYxZDhlZmI5NjA3Yzk3YTJhNjBmNDUzZjAyYzBjZjUzODViYTMxMzZkOTkzYjNlZGM4ZmJmZmYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4a43fbf26b934eefa8c3fef890cd445c",
+      "statement": "SuperDropletPC derives from ERFPC, ERF's base AMReX particle container.",
+      "evidence": [
+        {
+          "resource": "repo://Source/Particles/ERFPC.H#L103-L110",
+          "version": "repo-lines-v1:sha256:b65cbafac8318c79fda9a97ab0aeb8272e6543b7558476f948ddf79043b8214b:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzhmNDdjNjgwZjFlMzhkMjM0YmY2ZDFjMDcyNTk2ZmU4MzEzYzZiZDJlMzU0NDIwOTJlYWE3NDI4YTU2ODlhYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjNmNGYxNmU2YmE2NjJlNDU3MTMxMTRhNTAzZjJkMTQ5NzI5MzcxOGU4NmI5OTVjOWJmZDk5YzFhYzdjN2QzZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzIxY2Q3ZGYxOTUwYWQ4ZGZkY2U0YWYwZjhlNDI4ZjMyMTAxZDY1YjE5YzU3Mzk3ZjRiZGFmMzA2NmNhOGM0NyJ9"
+        },
+        {
+          "resource": "repo://Source/Particles/ERF_SuperDropletPC.H#L14-L20",
+          "version": "repo-lines-v1:sha256:1a480dee5d24586295d2cec78de52d8e5b0eeb449b1bc642301d31ea6d63e2f7:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjk2YzMyOWQxZjhiMTJiNTAzZjE1OGEzNWE5NDkzYzUxZDU0ZGJiZmIzMzM0N2Q1MzBkOWJiMWI5MjI5NDdhNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTZmYjA4ZmRhMWFjYjk1N2I2MTE2YmQzNzgxMWExZmU0MWEwMTYxMWMwNjMxZWRiZjc4NmQ2ODg5YTI3YTU1YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTE4NzYyYjMzMzFkNWYwYzM4ZWY1NTUzZTMwODM3Mjg3YWM0NDE5MzRiZGUzMDQ3MDM3MzMwZjc1MGE0Y2YxMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGNkMWY0OGVhMzExN2M3NzBhZjFhMjBkODg3N2Q5NDQ2ZjQ2Njc3NmNlOGVkMDQ1MGY0NzAxNzAyZmQzNGEwMSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_e3c6dd4120c044c08656f8f5749b0e86",
+      "statement": "The SBM option currently predicts and advects a bin-resolved liquid-water distribution on one or two AMR levels without aerosol or cloud microphysical processes.",
+      "evidence": [
+        {
+          "resource": "repo://Docs/sphinx_doc/SpectralBinMicrophysics.rst",
+          "version": "repo-file-v1:sha256:32a9f11cb1a073e32c60f0af4904383556c3b3c78a5f603ce31d4e5f595e9ba3"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-02T20:48:38.594Z"
+  }
+}

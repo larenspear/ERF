@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:3d0b3b715b481ef7e7938e2ca0be659433a8a1cb5ba767036520c1fe45dabe80",
+  "claims": [
+    {
+      "id": "claim_db2b3967ef6548b9b21aad5385e9e5ea",
+      "statement": "ProblemBase declares overridable problem hooks for hydrostatic base states, initial cell and velocity perturbations, time-dependent rho*theta and rho*qt sources, subsidence and geostrophic profiles.",
+      "evidence": [
+        {
+          "resource": "repo://Source/ERF_ProbCommon.H#L39-L300",
+          "version": "repo-lines-v1:sha256:413d5912f9d93513dcbf6ec56da35db08e11e1ae82b8a2400a4007b8ca5877d3:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYyLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJhNTgxNGEzZGQyMzhkMmVlOTgzYzg3ZjAwMTYwMjEwNjA0NzE0MDZiOGIzMjQ2YjdmMjg0NTBkN2MzZDUxYzJmIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJlZDU0NDNjOWQ3Y2Y1YmEwNzQyZmZhZDNlNzBiMDY5ZTE2NTQ0ZmU1MmI3ZGI3MTFiMzhmMTJmOWUzZmY1ZTMyIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIwNWIwZGVkY2NlYzcyMmI4Y2UzNjk1NGRmNzUzZGQyNDkzMjdiMjFlYjI1YjI3MzhiM2RkMmY4NGY5ODM0Y2I3IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJjYjMyZjA0MDkxZWNmOTcxMjNlYjE5MjQzZTU4ODg0NDY1MDMzN2Q2MGViNWIyOGU2MTFiMTUxODc0M2NlMjM4In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_5f7aa95a86f94232a44bfd5df3d452b8",
+      "statement": "The Problem class derives from ProblemBase and is assembled by including Prob/ header fragments inside its class body.",
+      "evidence": [
+        {
+          "resource": "repo://Exec/ERF_Prob.H",
+          "version": "repo-file-v1:sha256:693f5f16766165e98d76c2ad2cced3cc63df64269fb0d01e9d6d7ee06c2f2e3e"
+        }
+      ]
+    },
+    {
+      "id": "claim_293a24103af440e7a3cbbe1f3c598c22",
+      "statement": "amrex_probinit returns a Problem whose constructor reads prob.rho_0, prob.p_inf and prob.T_0, deriving rho_0 from p_inf and T_0 when only p_inf is given.",
+      "evidence": [
+        {
+          "resource": "repo://Exec/ERF_Prob.cpp#L24-L52",
+          "version": "repo-lines-v1:sha256:758bef5dd8ed21db8f9da08204976992019ec52721e26b4fc0e6a77dd8c8e009:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhMzQ5YmJkMWEyMTEwNGYwNTFlMzRiMmM4YTllNzBjYzdmYmI1MGJjMTlhNjc3ODFmMmExNDBjMzg2ZDk0MzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZlZDcyOTMxN2Y5N2FmMGEwMjUzNjQ2MTY2YTVmZGRiNWRlODZhNWNlOTkzYzY5MDM5MGZlNjM3Yzk4MjIwMjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA1N2ZkNWM2YTJhOGFhNjA5YjIxYTEwZWU0OGViOGQ1ODYxZmQ4MDMwOGFhNmQ0MWFlOWYzMjMyM2E2NjhjMzUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1277e95c3934498393301c81dcf17390",
+      "statement": "Problem::init_custom_pert lower-cases erf.prob_name and textually includes the matching Source/Prob initialization fragment for that problem.",
+      "evidence": [
+        {
+          "resource": "repo://Exec/ERF_Prob.cpp#L100-L140",
+          "version": "repo-lines-v1:sha256:f6be6a0342df96d27a6fdc8b02d6dd82fe11a0e728d38a1ba4b2a004e42e0add:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM4MWEyMjlkODhhMmQ4MjhmMjk2MjNlNjM4ZTE0YzBiYjcxZGQ3MTEwNjhiMThkNjZkNzYwYzZkN2U4Y2Q5MmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNkMDFkMjNmZjE5NjE4Nzc3MTEzYTA2MmQwZjM0ZDc1N2EzOTk1ODA5NWZjNTcyNjhmYTZiMzdkZGIyMjMwOWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE3NmQzNzkyMjJiNWE1Y2VhMzUwYjk4NDgyYzZlZTY5ZWNhNzU2MTIxM2FjNWQ2ZjljM2U1Y2M1ZGNjOTcyNTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY1MWU5NTg1YmM2YTI3MDE3YmFhNGJkNGFlN2QyNmI3OWE2OWI0MmE2ZTdmMTJmY2ViMDg0YWI4ZDc0NDcwOTgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3d2d1915469b416780aa828ec88e4fb5",
+      "statement": "Because Prob fragments are pasted into member functions they cannot carry their own includes, so ERF_Prob.cpp includes the constants and helpers they need.",
+      "evidence": [
+        {
+          "resource": "repo://Exec/ERF_Prob.cpp#L1-L22",
+          "version": "repo-lines-v1:sha256:f8e73c48f88db2b7b794025dc8b39e0bd39d92f8eca7f3f2ad3faa4feb15ff71:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI1ZTk1NzllM2IzYmYxM2UxZTJmMTQ5YzgxODExYmE5Zjc2NDAzNTBhYTQxMmU4M2RlYjllMDQ5MjE3NmQxMWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBlODYxNDI0N2YxMDU4NjVhZjE5ZjM0OTRmM2YxODkxOWIzM2JiZjIzNTkyNTQyZDgzYWQ2NGRjN2FhYmIyMGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI4NjY0MWU2OTc4NTY4YTU1NzZmMDc2OTMwZGE0NTU1M2M5NDU3MDUwMjEwOTIyNjFlMjZhMzk3OWQ1NThlNDAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_456ab7f7a60449f8bf5ae27de3f18cbc",
+      "statement": "ERF_ProblemDispatch maps the cloud chamber and userdefined problem names to dedicated custom velocity initializers.",
+      "evidence": [
+        {
+          "resource": "repo://Source/Prob/ERF_ProblemDispatch.H",
+          "version": "repo-file-v1:sha256:bb7fd9022feacc25c72c51bb6d29d45756d628c2cb3865d8868d215b927f18f9"
+        }
+      ]
+    },
+    {
+      "id": "claim_3fa8adfa61714c6bb81badc784a514c0",
+      "statement": "Regression tests copy their own input files from Tests/test_files/<test> and compare against gold files in the gold-file directory named after the test.",
+      "evidence": [
+        {
+          "resource": "repo://Tests/ERFTestHelpers.cmake#L86-L100",
+          "version": "repo-lines-v1:sha256:d29920b660ee63f3347183c15e1fd3f40fc79a3b15f42d5b9bf53cf488cd94b7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhiZjFkNmJkZWZlM2Y1NWEyZjBkY2VmNmE2MDcxODk5MDZhMTBiYWQxNjA0NDUzNzY2MTFiZDJkMWUzZjJmMmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc4OTBjMjE5MjI2NGJkZjZkNWViOTlhNTA5YTc3MTQ5YTdjNjNiMDJkNWI3NjZiNmFiM2MxYTA3MGM3YzZiYmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc4OTc2YTk2YTU3YTllOTEzOWY5YjIyZDAwNWY2MzIyMWJjZWNkMDRiNTdjMjkyMDE5ZDk5NDU0MmE2MTk1MzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU3NzBiZjNmMmIyMzczOGVkZTZjODdmYTQxNzRhYjJiOTY3ODYzYmFhY2EyYjAwZWYwNjgxMGU1MzI1Nzk4YTAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7a39a8f378d644d5bef1b12fdba123c4",
+      "statement": "prob.* inputs are problem-specific, can mean different things in different problems, and are silently ignored by problems that do not read them.",
+      "evidence": [
+        {
+          "resource": "repo://Docs/sphinx_doc/ProblemInputs.rst",
+          "version": "repo-file-v1:sha256:4316f750328869d4987f8fd992e2a13467806673722c683ed457ef3b6470e531"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-02T20:48:38.594Z"
+  }
+}

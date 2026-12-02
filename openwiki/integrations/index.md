@@ -1,0 +1,4 @@
+# Files
+
+- [External couplings and engine plugins](coupling-plugins.md) - How ERF couples to external models. Covers the registry-based plugin pattern for fire and flood engines, dust models and structure models (registration macros, out-of-tree build hooks, anchor levels, coupling modes), the shared SurfaceCoupling layer, the REMORA ocean and WW3 wave driver interfaces where ERF runs as a library, and the parent-project build and test harness.
+- [Initialization and real-data workflows](real-data-initialization.md) - How ERF builds its initial state and base state. Covers the init_type branches of init_only (input sounding, WRFInput, Metgrid, NCFile, uniform/isentropic/moist hydrostatic states, HindCast), problem perturbations, nested wrfinput files and delayed nests, wrfbdy/erfbdy/wrflowinp boundary streaming, hindcast forcing, ensemble perturbations, and observation nudging.

@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:cae2c189cd518140907e849a5e705c033f687793bc411eea8e0548416ad6ae68",
+  "claims": [
+    {
+      "id": "claim_cd5683e2876749038b592b4e10c6a30a",
+      "statement": "The conserved cell-centered state orders components as rho, rho*theta, rho*KE, then NSCALARS passive scalars (base scalar, optional dust and smoke), then the microphysics RhoQ components starting at RhoScalar_comp + NSCALARS.",
+      "evidence": [
+        {
+          "resource": "repo://Source/ERF_IndexDefines.H#L15-L82",
+          "version": "repo-lines-v1:sha256:796ee1f535ef328399979882e1b7b2a31400175d79bed72ff059b529ab9f325e:eyJzZWxlY3RlZExpbmVDb3VudCI6NjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAwNjNkNGUyYzFkZDNmNzJmNTY5NjI5Yzc0Y2ViMzhlMDQwNjBiMzk5OTQzNzlhODdkNTlhMzNkNzIyMzk1NTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxMDhkMjhmMWIwYmI5MmNlYWVmNWFhZmY4ZDA2ZmFlMjE3NmNlMzI5MWM3YzEwYzBjNGYxNmYwYTM0ODRlNWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRlMjE5Zjk3NTgzNDczNWNmNWU4NjA4ZWQzMDFjMjRhY2FkYTg2YzgwMWI3OTRkYTMzNmZlODAyNjNkNDc3NGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY3Mjg4MjZmOGFiYTg5NWQ5YThjNWY1MzJmMDg0ZDg4NGFjNzRkMDQ0MTBhZWIzNjdhNzBjYWQzMWJiZmYzZDEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6141b83994814301ba5a6124b048bc32",
+      "statement": "Level-0 conserved component count is NDRY + NSCALARS + the microphysics Qstate size, finer levels copy it from the coarser level, and velocities are defined on x-, y- and z-faces (C-grid) with the state carrying one more ghost cell than the velocities.",
+      "evidence": [
+        {
+          "resource": "repo://Source/ERF_MakeNewArrays.cpp#L204-L256",
+          "version": "repo-lines-v1:sha256:68a8919771b1d2e78d132fec35ceec8165e752ea922ae4a91687cb7bb117c95e:eyJzZWxlY3RlZExpbmVDb3VudCI6NTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBhN2IxZWM3ZDk3NzE3MjgzYzE4Yzk1MmU1ODMxZmFiZmFlM2M4ZDkxMWUzM2U0NDMzZDk0ZmRiMDE0YmYyYjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ3YWZiOTI3MzAwOTcwNmFiZjU4MjlmN2YxNTg4ZDM2M2NhZWM3OWJhOWU1MTEwOWQyMTQ3NWNmOTZmNjI5MDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJjZGNjYTUxM2U0Y2Y2ZDIxMjQzNTYyYzMxYTBhMDFjNGNhNTI2MmU1ZGZhYTdjYTQ1Y2RlMWYwNTFmMGIwMmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRkMjA0NzhkOWRmMTIzY2Y4NzgyNDIwNTkzNjI1ZmE3MTFjMjJkMGQ4ZWEzY2RhMzY0OWQ1ZWE0NTVjOGMzOGYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_056b574b05944561af0449f8e70e619e",
+      "statement": "ComputeGhostCells returns at least 2 ghost cells, 3 with numerical diffusion, always 4 with EB terrain, and otherwise the widest selected advection stencil (4 for WENO7).",
+      "evidence": [
+        {
+          "resource": "repo://Source/ERF.H#L2886-L2920",
+          "version": "repo-lines-v1:sha256:590b230c1bdef66dcab8b8d3dcbcf02eb8d243cc8493acb74603c430e6519772:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2OGRiZGMxYTA4ODI3YTVhMmUzOTVkYzBjYWU5ZTQyODQ0ZjI4ZTY3YTA5OWZjZTMwMTRiMzFhOGIzMjgxZTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNmMmQ2NzBhNDc0YjI0MjBkNTM2NzJiMDRiY2U3N2E4ZDEwMzI3MGE4ZDlhNmM4YTNjYWViYTA1MGJmZmM2ZjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJkZTRjNDg1YjFkOTlmMjE5YjIzOTIzMjMxZWZjYWNjYmVlMjdjMjY1OTViNzU0ZTJkZmUyNTkyYjkwMDEyNzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFiMTRiYjkyMWExNjIyMzYwN2Q5NGYwNDdlYmM0NTk0NDI4MzJmZTUxNDI5NTdjNWY2MmQ1NTNjNGRmOTg3NTYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5edf3d1c09014cc194b97490e06c87bb",
+      "statement": "All passive scalars share a single boundary-condition slot; cons_bc_comp maps a conserved component to its BCVars slot by collapsing the scalar block and shifting later components down by NSCALARS-1.",
+      "evidence": [
+        {
+          "resource": "repo://Source/ERF_IndexDefines.H#L114-L162",
+          "version": "repo-lines-v1:sha256:3ef0229b05ba0d89595fde277636a5a19112c532b7918c227cb45d84f9cc78ef:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJlMTc2ZGMxMzlhYzdjM2JhZDkwNzFjNjdlMDc4ODVmZjIzNDI0NmIxMGM4MmIyNGI3ZTFkZTE2NzdkOGIxNGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFmMTkzMjgwYzc1ZjhkNjNjZWQ1ZGE1ZjhjYWNlODdiYTlmNDg3OTg3NTMxYmQ5NzM0YTQ2OTYwZWIwM2M5YzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI3NThiMzYzOWUwZjM4NTcxMzE2YzQ3MzdiNzBmZTRmZGFlMTljM2MxNDQ1YzM2NDg4MTM1NzU0YWNiNzIwMTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_97548ead711c4dffb4cd18012e089f51",
+      "statement": "The per-level base state holds hydrostatic density, pressure, Exner function, potential temperature and water vapor (BaseState r0, p0, pi0, th0, qv0).",
+      "evidence": [
+        {
+          "resource": "repo://Source/ERF.H#L2267-L2268",
+          "version": "repo-lines-v1:sha256:993340f917acfe1545d535d505659ff7620e65db6793cf93397b821e6366bb3a:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDI0MTA3YzU2ZjNkZWE1ZWJkYjkxZjc2NTk0ZWVhMWFiMGU0OGE2ZGQzZjMxMzRiNWQ3Yjc1MTEwYTQ1ZmVmNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGFmOGVmMDE0OWFmYzJkOWYxODAxYWIyM2M1MjdkMjBiOTUwM2EwZjMxNDVkODM2ODk1MjRlNjY1OTk3MzIxMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDRiM2Y2OTZiYjg0ZmU5ZjI1YTQ4NjE5YzM2ODJjYjM1ODAyNDczODhiODVkZmY2MTIzMjc4ZmIxZDY1ZmNkNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjI2MjJkNzA0ZjdjZDA2YmE4NDAyYzU1NWI1OTY4Nzk1MDFhOGFlODE1YmM1NGI2MTk4ZTUyZjk0ZDUzMzdkYyJ9"
+        },
+        {
+          "resource": "repo://Source/ERF_IndexDefines.H#L107-L116",
+          "version": "repo-lines-v1:sha256:f0989a4bf70191c8edc555ec503acce505444e98a0b9b81d4b176f947cdc8fa6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUyYjQ4ZjA5Y2ZiZDNjZWI3MTg5YjdkODJhZjY2YWQyOWIwYzQ0NzU5ODI0MTllYmM0NzBjYWI5MjQ4ZjFlNGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMyNTI3YzFlMDg3MzIwOWQ1ZmE1NmY1NmY4MmE3ZWU4ODg3OTI3YTNhNWFmZjlmY2VkMDY1YWJjODlhYzM5NDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc5YzlkMmRiYTIzZTY0OWEyZWYxOTQyNGM4ZDAyZmNiZjk0NzVhNjM3MDZjZWViMGYzYzczMGFhNWY3NzExYjIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_faaace5d189b4f869f48a0fd91366cfa",
+      "statement": "At the start of each level advance ERF swaps vars_old and vars_new so the previous new state becomes the old state.",
+      "evidence": [
+        {
+          "resource": "repo://Source/TimeIntegration/ERF_Advance.cpp#L22-L30",
+          "version": "repo-lines-v1:sha256:a2a51e278163de50de6b159ee971acf496cf356367de2c6603aeccaf06eb02e1:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGU4MjFhMDdiOGJiMmE2OGZkNGFiZmQzYmZmODlhYzUyOTcyYTFiNTM1MGE1YzAxNTUxMDI0ODk1OWM2NmY1YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGZhMzE3YjliMzcxZGM2NWNmNjJkNDYwZTdmOTU5OWFkZWY2ZWI3MTEyYjIwOWIxMmJhMGMyODI5NmZkNzY0ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjg0ODgyMjc1MTZhYjJlOGE1YjMwZmE4NGRjMDQ3MmQ2MmI2NmY4N2E1NWZiODI3NmY1ZGY2ZWNjMzEzMDg4NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzZlMjdhZDVhNGNlNmM3NTQ0YWIxYTI0MjhhMzljYmExOGY5M2Y2YWQ4MTBjNzg2ZDg5YTliNDMyYWFmNGYxOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_b5ea496630ea461a89c700a5d6ef1661",
+      "statement": "detJ_cc and the face area arrays ax, ay, az are allocated on every level regardless of terrain or EB and initialized to one.",
+      "evidence": [
+        {
+          "resource": "repo://Source/ERF_MakeNewArrays.cpp#L183-L192",
+          "version": "repo-lines-v1:sha256:4f90d260a66c4479eda36ffec15d161c2e39e6337168780ea12af03378ccd5de:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlMDkzNDAwM2FjYmI1MWYzMTRlMDBiNzE4ZWQyYzczNjI1NTY0YzRlYThhZmVjMTg0ZjBiYTI4YmM1YTU2YzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRhODA5OTU4NmQyMGVjNjMxNmQ1OWE0MTdiYTE3MDFkYWMzNDI4ZjZiNzU4ZDI1NDlmYzM1YmNkYzU2ZGRhNjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJiZTU1MzEzMjVjZTg4NWFkNjY0ZjAxM2MxZDE2MjI2YzgwMzRlNDQyNTIyNDFlMzM5MmFjZDM3MmVlODcwMmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJhZDQzZDNjNWNhMGVmMDA1Nzg5OGM2MzQxNzEwYjU3NzNjMzY4NmFjODViZTJjODkyMWQxNjUwYmE4MDAwYWIifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-02T20:48:38.594Z"
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:0b59790139e638b32f5d377180481604873c8d5d6b0ac151ab248533608e4b48",
+  "claims": [
+    {
+      "id": "claim_fcd1a618eb5c4605b43da4a13910e7cb",
+      "statement": "Fire engines are not listed by ERF; each engine registers itself from its own .cpp with ERF_REGISTER_FIRE_ENGINE during static initialization, is selected by erf.fire.engine, and must be linked as an object file so the registration is not dropped.",
+      "evidence": [
+        {
+          "resource": "repo://Source/FireCoupling/ERF_FireEngineRegistry.H#L13-L32",
+          "version": "repo-lines-v1:sha256:5dcb615cc9265b8dbf0c9e86af7eec0256017f1058a8d736b82b546ab229fd2b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5NzljZTViY2I0NmYxZjcxY2EyYmVjMzg1M2UwYTk4ZmY1ZDQ1ODc5NzYxYjI2YjNhNmQwODc2YWZkZjI1NmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJmNjRhZjQ5YWZmOTBjNTYxZTE3YzdmNmNlYzUyYzIwYzZjNDNkZmI4YTkyZTBjYzNiNDFlNDdkODZjOTUyMzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY4NTkyN2Q5NDU4MGRlYTM2NTY5MTRkOTg0ZGNhZDM4MmE5ZjMzZDg1N2MwZDQ4ODAyYjc1ZjY3MTNlYmI3NzQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f6286763a17745c28c91d3be8f27e96a",
+      "statement": "Fire and flood engine registries are instances of the shared SurfaceEngineRegistry template, which aborts on empty or duplicate engine names.",
+      "evidence": [
+        {
+          "resource": "repo://Source/SurfaceCoupling/ERF_SurfaceEngineRegistry.H#L12-L40",
+          "version": "repo-lines-v1:sha256:a8a84d9697644503a8aabf465aa0924fa27359e988644427048b8858dcfd4d89:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjViNzM4ZTc1MmViZjIxNzliMzdhZTE5MzBmNGY1NWZjMDRkMjVmYjBmYTNkMjUyZTg1YmRkMTdmMjZiMWI4NmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYzYWJjMjA5Nzg2NzFhMTMxOTU0NTEwMDBiM2EwZTI1NGQ2N2JlYzg5NDNiMGVmMjJkZTczN2M5YjVlNGI5YmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhjZWI2NGEwM2ZhZTVhOWViMjg2Njk3ODkxMzhhMWM3ZjMyZWYwMGVmZTA4NDE4MzhmMzgyNDY0YTc1ODNiODcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d9c4603c11894fc9b67d167a558f07aa",
+      "statement": "CMake compiles out-of-tree fire engines from ERF_FIRE_ENGINE_DIRS, requiring each directory to provide ERFFireEngine.cmake defining erf_fire_engine_add(target), and fails if the dirs are set without ERF_ENABLE_FIRE.",
+      "evidence": [
+        {
+          "resource": "repo://CMake/BuildERFExe.cmake#L328-L349",
+          "version": "repo-lines-v1:sha256:2eb9a0222689a13583a9ce0d7ccabb2e79b55b9c195cfdf360d9eedbdc9ddec6:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU0ZGNkYWQ0ZWMzZjg4NzFlYjE2NjY2ODM4YTM0YzZlNjcyNGNmZjU3N2UzNGQ0MWEwMjU4MjUzYWM1ZTY0Y2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE0ZmFjYmVmNTQzZDk3ZTBkYThlYjU5NDM5ZDc1M2MyNzIzOWU2OGIxNWVmMzEzNmVkOWZlZTYzMmRjNjlkMjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJjYzYyZTMxYjE0NWRiNzc5N2VkOGM3YjJlYzlhZmU0NGI4MGQwNzU2YTlhZmVlYjM5ZDBiOTlhOTljYzYzMGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg3YWQ4MWUyN2JkYTU3YzJmMDkwMzBkN2E3OGMxYTIxZjYxOGU1NmU3ODllODliNWExY2M4MTRiMzNhZDljYzQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_25e9518398994ae9817f37860979d86b",
+      "statement": "GNU Make compiles fire and flood engines from FIRE_HOME and FLOOD_HOME directories that must each contain a Make.package, and errors if those are set without USE_FIRE/USE_FLOOD.",
+      "evidence": [
+        {
+          "resource": "repo://Exec/Make.ERF#L388-L417",
+          "version": "repo-lines-v1:sha256:50ebc88e84a2cef934867eb9157fa78b7069dd098c6e6c12a1659e7943251d1f:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3NzczNTM1Yzc2MmNiNWZiYTgwZDNhYzVkOGUxMTM3MmE3NDkwZGQ2M2JiMTg5MTllNDgxOGJiM2RlNTA1YjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUyZGE5YTVmOTk3NGZlOTRlYzc4NWQ3NTFlZjBjMmRkNDY0NGM2ZmExYjNhZjYyNDYwZDc2NDAxZjgxZWY3M2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjExZmViMTczNGY0ZDMyMjljMDVlOTE3MzI3MGQ5MmUyMTEzZTU2NTlhMGJlN2RjMTFmMzFmMWEyODUzMjI2YTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcwMzhlNDUxZDFlMzgwNGY4Yjc3OWFmYzQzMzQ0YWI5OTM0OTQ1YWFiZjRmZTViZGVjZjk2ZDM3ODllMDJmZDMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f7cd7ae728764fe0aa21e1f5c5e9c132",
+      "statement": "Fire coupling places the fire grid on erf.fire.anchor_level (-1 meaning finest) and supports passive, lagged (default) and synchronous coupling, with only lagged and synchronous injecting heat into the atmosphere.",
+      "evidence": [
+        {
+          "resource": "repo://Source/FireCoupling/ERF_FireCouplingParams.H#L26-L61",
+          "version": "repo-lines-v1:sha256:18c2b0b4ad65aee62290ec1e8a9f6b7c1eb0a8b1f5b159545793b859bac670cf:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA0M2FkNmFmZjU2M2MzYjgwNGYzNDFlODAyMGFlOTYwNzE5OWQ5YWQ1ZTg0YzViZTY4OGM2ZjgwNTAxZjIyOTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdhYjIxMmY3ODE0MTNhM2QyZWUyNjI4OTk0OWIwMzBlMGIzMjNmYWVkOThjZDQ5NzViMjUyZWMyZWQ2ZjNjMzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRiMTkzOTczZWM0YTVlMjM4ZDM5NTYyOWEyMGQxOTE3ZTUxZjI1MTBjNzQ4Yjg0YWVlODhmZGY2M2Y0MTdhMWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYxMzVjNGQyODQ1NzBiZTZiZWJjMmE5ZDQ3N2NhMTI4ZjRlYzFlMmIzNjI2YzM2MzVlZDliZDRlYjI2MzAwZGEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ae79c747e3334cefbbafe91bf9477b42",
+      "statement": "The FireCoupler owns all atmosphere-side work (grid placement, forcing fields, flux averaging, one-step lag, injection and smoke), and the engine sees only the FireEngine interface with device-arena MultiFabs.",
+      "evidence": [
+        {
+          "resource": "repo://Source/FireCoupling/ERF_FireEngine.H#L13-L50",
+          "version": "repo-lines-v1:sha256:de3344915d462fd608bfd38dba22ed93c0a28c8f4e90f45d24f5077eb622deac:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1NzI4YzljYTE5MDEwOWU1ZDMxOGIwZTMyN2Q0YWM1MDk3Yzg3ZmUyYjhhM2ZlMzhjNjNiMjIwNzNmZGVlNTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM5NDZlMmE5ZTFhZDM5MzU5NDhkZjFmM2NhNDJjZGU1Y2I4Y2I3ODhjYTU0NDQ4MjVjMDJmM2I5OTdmY2I1YjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI0OWRmYTNjMjllNTQ2NzdkMjRjZDUwY2JmNTIyMThkMWJiOTUwNmNhNGVhODllZjc5Yjg1NmY3NWRhYjY4OTcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_334cf0dc67f7457bae6968bd81eea775",
+      "statement": "EvolveOneStep lets an external driver advance ERF by one coarse step: ComputeDt, timeStep(0), post_timestep and WriteAtIntermediateTime.",
+      "evidence": [
+        {
+          "resource": "repo://Source/Coupling/ERF_to_REMORA.cpp#L268-L302",
+          "version": "repo-lines-v1:sha256:aa2f4480140b2a6aca48a848d2e22f658785aeb0cd34b3c559d501e4dd4f0385:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyNjhjMzhkNWIwNGNmOTgwOWNmMDM4YTU5YmU3OWU0MWQwOWVkY2Y3YWM3ZGYwNzNmOTUzNmQ0NzlkZTYzZmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg3MjZlMWIyZDVjYTY2ZmIzMzcxNmE4YWQ3YTFjMjU0M2IzYWIyNjNhNDQwMzdiNjUwZTdhMjc3N2M1NDUzYWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVjZDhkMjM0NmI3NWYyNTI0ZTg4MGYwMWUzNjY1OGU2ZDAzZDdkZjczNDRmYzUzZjA1MGVjZWUwZjFhMDZhMzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE3NmQzNzkyMjJiNWE1Y2VhMzUwYjk4NDgyYzZlZTY5ZWNhNzU2MTIxM2FjNWQ2ZjljM2U1Y2M1ZGNjOTcyNTQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e749663cef3543bc989c3c45ab08b372",
+      "statement": "WW3 wave coupling is done externally through COASTER using ERF's driver interface (EnableDriverWaveCoupling, GetWaveForcingWind, SetWaveFields); the in-tree WW3 coupling and submodule were removed.",
+      "evidence": [
+        {
+          "resource": "repo://Docs/sphinx_doc/CouplingToWW3.rst",
+          "version": "repo-file-v1:sha256:310b5cde92e0b6d1cb759d7b656a2176ec0ee56136402d98bad094c93678eb32"
+        }
+      ]
+    },
+    {
+      "id": "claim_da87e0909c774f11ab40480838b69461",
+      "statement": "Tests/ParentProject builds ERF via add_subdirectory from a parent CMake project, compiles an example structure model from outside the ERF tree via ERF_STRUCTURE_MODEL_DIRS, and registers tests with ERFTestHelpers.cmake.",
+      "evidence": [
+        {
+          "resource": "repo://Tests/ParentProject/README.md",
+          "version": "repo-file-v1:sha256:053fd366372b9eac158381ee4b7053ca1c80f6cfd9edfb862f59dc3169b2bff1"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-02T20:48:38.594Z"
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:fd28af87c052fdface1317bcf44b8050f3dcf428f12931bde135beef84ae1af8",
+  "claims": [
+    {
+      "id": "claim_00d4934da1704a2490427bcb2d2ba552",
+      "statement": "At most one of the OpenMP, CUDA, HIP and SYCL backends may be enabled; both CMake and GNU Make reject a multi-backend selection.",
+      "evidence": [
+        {
+          "resource": "repo://CMakeLists.txt#L180-L193",
+          "version": "repo-lines-v1:sha256:5cecbdb388d8dcdf45bb08fbc172598b25ba7e0931c3841863e0b85817546726:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBhMjJhYjkwZDhlYTNlYWE5ZjA0OGNiYTNhZDU2NDVlYzEwOTE3MmM0MWY5NGEwMjM3YmIyOTk3MjFjMmExMTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyMTkyZmI1NzkxNmY4YTJkNDVkMTZjZGFkNGRkMTQ4MWMzZGU1MGVmOTA2YWE5NzUxZWQ0YzNkNjBhZjdiNzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM0YjRlZGNiODc2NGFiYTQwNTdiY2VhZTA2OTk5YTg3ZGE1NTBmYzJiYjk0OWNkZGI4OTNkZGJjYTA2ZDYyYjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ0MThmYjZjYWM5ZTRlNjQzMWQ4OThjNDIyNTVkZjhmZDM4NGJiNWFmZDdhNzkyNzY5M2Q2YTk1MzZmZmEwOTcifQ"
+        },
+        {
+          "resource": "repo://Exec/Make.ERF#L87-L94",
+          "version": "repo-lines-v1:sha256:e881893ab8cc2e70e3bbf9ccae331bbb6925664083dbd4fdbb037ecda8661836:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGM4NGVlNzRhZmYwZjQ5ZjIyNTZhMGQxY2Q0NWM5NWRhNmI5MDg5NDdiODY5Njg3ZGUwNjViYjlhNzY3Y2M3YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTJkYTlhNWY5OTc0ZmU5NGVjNzg1ZDc1MWVmMGMyZGQ0NjQ0YzZmYTFiM2FmNjI0NjBkNzY0MDFmODFlZjczYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTJmNzgzNDRlNWRlYzU0MGVmYmUxOGE4MzZkMzllZjI5YzJmMTQzZTY2NzkzNGJlZTUyNzVhNjdjNTU3MzUwOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmYwNGEwYTdiZWJhNGEzNTdkMTM5MTcxZjUzNDczNmM3N2U1NmRhN2QyNGNlYTAwNzE2NjVkYzdjNWU4Y2NiNiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_250f89b1fa934bf485338fe97d47f607",
+      "statement": "Enabling RRTMGP turns on Kokkos; Kokkos is built from Submodules/kokkos unless Kokkos_ROOT or Kokkos_DIR is passed explicitly, and an installed Kokkos with mismatched GPU backends aborts configuration.",
+      "evidence": [
+        {
+          "resource": "repo://CMakeLists.txt#L422-L455",
+          "version": "repo-lines-v1:sha256:3411c4174f655325f2dc611433d8aef1cfc0756af96aee0d361e123d40b1e406:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIwYTM4MDYwZTZhNjEzM2ZhMjRlYWZjNWZhODRlMjhhOWRiMWU2ZjAwOWY0ODg1YWE1ZmZmNGI3MDZiNTRiYzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxZjMyMDAzMjNiZjNjMzQzODBiOWIyYWNiYWYzY2YyODQwZWMwYjk3MzQ2YjE1OGU0ODdmZmMxYTFhMDc1NDYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQwZDNjNmJiNGY3NzA2MTMwYWNkZDM5MjMzZjlkNzkzMTUwMzdjMWFhMmU1ZjhlNjU2YTc5OGI1ODViY2U5NTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM5MDA4OTc1NmNhMWI1NDZhMGJhZDliODA2YzgwZjVmY2E1ODM1ZDkzZGM5M2I5ZWI4OGM1MDU4OTdmOWM4ZjEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2bc7f3638790439b994fa4958a148401",
+      "statement": "CMake builds ERF as an OBJECT library erf_srclib aliased as ERF::erf, then builds the single erf_exec executable from Exec/ERF_Prob.cpp unless ERF_BUILD_LIBRARY_ONLY is set.",
+      "evidence": [
+        {
+          "resource": "repo://Exec/CMakeLists.txt",
+          "version": "repo-file-v1:sha256:f96ad9bcb1dfb44cb65e58d7c131e257886ca688e7380faa6530617077df98d9"
+        }
+      ]
+    },
+    {
+      "id": "claim_395872df334f44d9a9bd227435a897b9",
+      "statement": "The CMake project enables Fortran only when Noah-MP or a Fortran microphysics bridge (Morrison, WSM6, WDM6) is requested.",
+      "evidence": [
+        {
+          "resource": "repo://CMakeLists.txt#L20-L28",
+          "version": "repo-lines-v1:sha256:780b2cca6869c49956ff20d7aaae5c5f08191dbcb9286e64a68ca0816402f17e:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmZmZTY2MTg3MjVhNTU1YjY0MDFlMWQ5N2UzZTczY2VkYjlhY2MwMDVhMDcyOWJlMjQxNmQwNmUyNTRlNmQ4NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWQyNWQyYTdmYzkzMDgxZmM4MGUwNmVmODc4MjNhODQ1ZDU0ZWNmYzdhZjkxYmJmMDQ5ZTAzNThmMDIyMTE1MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzBmMGIxOTA2MTU5YTY2M2ExMzY0NDAxN2I3MzMwNDcwNmI4OTlhYzcyODJmNjkyODdmNzVhOThjY2IzZjM5ZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_b26f396eeb1a4ba7934c6e92a40834fa",
+      "statement": "The WSM6 and WDM6 Fortran bridges require double precision.",
+      "evidence": [
+        {
+          "resource": "repo://CMakeLists.txt#L208-L220",
+          "version": "repo-lines-v1:sha256:449fef1e70f183c3e55c9f2412b20da8cb775354c0e4ed26c953b2d5a0175f66:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiOWY2NDlkYzliNWZmZGU4OGE2OTUwNjVhYzE2MmQ4ZjQ0MjY2YmM5YWIxN2RiOTNiN2RlNWI2NGZlNWNkNzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNiMWQ1ZTMzZjZkZmIxZGRjNWQxYTMxNjc4NjdmYzk0MGZiNTViNWEwYmM3N2EwMzliZTk2M2QyNTc5MGY0OGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEwM2FjZDQ5ZjkwZWMyMTUzZWRjZjIxOTI1MmQxZmYwNDY2Zjk0OTk2NTVkOWNjMTRmZTgxYmYwNGMyODE3NWQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7c67aab6b2df4895b90f76d8d19f9fea",
+      "statement": "GNU Make builds default AMREX_HOME to Submodules/AMReX, always enable EB, and include the problem directory's Make.package from ERF_PROBLEM_DIR (default the current directory).",
+      "evidence": [
+        {
+          "resource": "repo://Exec/Make.ERF#L1-L3",
+          "version": "repo-lines-v1:sha256:894178777bc0400f3ae89b07f556d824468f579b63db882b2b3e34f734897898:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmU4MzRhYTY3YWFmOTgwNWY2NTBkNGYwZTRjZWM0NjUzMDExMmRkZDQ3ZTVhZjdjMGI3ZTk1MjEyMWE0MjI5OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzk3YTAwYjk1ZDk5Y2U2NWY4ZDUwYjk5N2E4MzYyZjEzOWQ5M2E1ZDdkYWQzNDY5YjY5ZDc1MGRlNTUwMjYwNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjJmMzc2MThkNGM2OTY4NWFkOTZjMWM3OGJlMDBjY2NlYTI4NGUwNzkxNWMyNTkxMWY5MGZlMDAzZjIxMjU1MSJ9"
+        },
+        {
+          "resource": "repo://Exec/Make.ERF#L130-L134",
+          "version": "repo-lines-v1:sha256:7740cce58438765cd3cc0d3ab2a88876de51495717e4660805415c6d11425265:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTJkYTlhNWY5OTc0ZmU5NGVjNzg1ZDc1MWVmMGMyZGQ0NjQ0YzZmYTFiM2FmNjI0NjBkNzY0MDFmODFlZjczYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzlhNWJjMDE0ZmI3ZDEwOWZkMDU2MDAyMjM1YjkyMzQwMmI1ZjJmYWY4ZGQ3OWIxOTZhMTQ2MmFjYWM5YWU0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmU0ZTNkYzYxMDdhOTU0ZTQ2NjIyMjg4MWNiOWQ3MTliYjE2Y2NhZGMxNjc5ZGM2OTgzYjVhZjE1ZWFmZmI2OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDQ3ZDE1MDgyODg2NmYxZDJlNWRkYjIwODcwZDlhZDBiZTFhNGUzMzRjMDE3ZDMyOTNjM2U4MDRhN2E2NTQxZiJ9"
+        },
+        {
+          "resource": "repo://Exec/Make.ERF#L270-L276",
+          "version": "repo-lines-v1:sha256:64079d0cf706c918422bb925ced46090f71cacff7807c34113d9efa3c3881f23:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTA1YTU3YTE1NjczM2M1NDhmODQxZTIzYTQ0YzMxZDRjMWY4ODRhODRjM2QzY2Q5NWU0YzFlNjQyNWRiNDUwMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzVhZTdmZDYyN2NkNDRjZWM2MjA3MDcxOTU0NThkYjllM2RkMTRiOWQ2ODA0MzRhZjZkZjI2Zjk0ODBlOTcwYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTMzYjYzM2ViODIzZWJkZjExOTk0ZmYyOTM0OGY1YjdkM2RkZGJkZWI2ODA5OWQ2ODQ4NWJhM2FmMTZlYzQ2NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGIzOTVmOTgxMjViNTZlMTViYjdlYTg5MmUzMmY0YzU2OGVjZjEzZGVmMTM1OTlhNjA2M2QwOGE3MmYzYTIyZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_aad634744f554ea69f923b02f946b20e",
+      "statement": "Make.ERF rejects retired EKAT build variables and the removed EAMxx SHOC options with hints to their replacements.",
+      "evidence": [
+        {
+          "resource": "repo://Exec/Make.ERF#L10-L35",
+          "version": "repo-lines-v1:sha256:60258c12f9c2543112e6f078867139e69ff4108e94eff5f317856fb10ba9ec4f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlYjYyZmYyM2JlODgzZmU0ZmM4YTUyYmFlZDgxZDlmMmY2MjMyNzUyNTI1YWQzYjRlYTI2NDAwMzdiNTA4NjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5OGMzYmEzZjBkYzg3Y2Y5YWQxOTg1OGVmMGJjMDE5ZTg0YjJlY2M2ZmE2Y2E5Yjc3ZWIxNWJjMGQ5ODdjMTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlmZDAxMWMyYTVjZTIzMTRiZjMyZDQwOGQ3YzMwOTA5MDI3NmRkNmExODkxNzIzMWI1YjE5MmEzYTg0ZWU1OTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI2MmZhNzhmZmNiYjJhMjMxMmMyODBmOTY5YWViYjE0ZTU4MGM3MDdlMDY1ZmJkN2I4YjNiM2I1ZmQyYWM4ZWIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a966b731c20e47dc9835b02b523296a2",
+      "statement": "ERF ships an in-tree Spack repository (packages erf and an amrex override) that can be registered from a checkout or directly from the GitHub repository via spack-repo-index.yaml.",
+      "evidence": [
+        {
+          "resource": "repo://Build/spack/README.md",
+          "version": "repo-file-v1:sha256:5b87ebb406a81baec901e9233867cef077ef163654829519109a8f0cc1600718"
+        },
+        {
+          "resource": "repo://spack-repo-index.yaml",
+          "version": "repo-file-v1:sha256:e9c11c10cf8d216e81aa1afaf3cea04a3eaf475a8c6c12b662999af9fc66adc9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-02T20:48:38.594Z"
+  }
+}

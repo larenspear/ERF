@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:8cd0623f743e418e077eddd1f7f25fbb4970a751000f39298a5f000b617338a1",
+  "claims": [
+    {
+      "id": "claim_e477b982e7a64c9887606ab8211966e1",
+      "statement": "Evolve loops over coarse steps until max_step or stop_time, calling ComputeDt, timeStep(0), post_timestep and WriteAtIntermediateTime each step, and WriteAtFinalTime after the loop.",
+      "evidence": [
+        {
+          "resource": "repo://Source/ERF.cpp#L203-L290",
+          "version": "repo-lines-v1:sha256:c9010d2b4f40f6e6ae860ffa2d8911722621c52ab60ed2127afcebbf19df858b:eyJzZWxlY3RlZExpbmVDb3VudCI6ODgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxMWRmNzNlOTU1MWZiMjZkYzYwYzI1MTdmNTUzZTRmNDY3YWQ3OGQyMWRhZThiMjgxZmYyNDBiYzBiNDIyOTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI0NTI2MDk3MzU0ZjBlNzk5NDVlZWMwNzcyZGJlNDIzZWE0MDc1MzEzZTFmMTIyMTVmMTc2M2ZkZWE1ZmY4Y2EiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlhMTA3MDFlYjA0NmFjYTk2YTkzMTZhMjVkMTNmNzdjY2Y5YTc5MDA3NDhlMGRkZTFlNzgyMmYyOTk2ZDYwZjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg2Yzc1MTdiOWRlZWYyOWJlZWRjNjYzYWE5YmJhYzhhYmM3ODc4OTNkOTUxOGMzYTZhOWUxZGIxOWNiYzg5MWUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f7aece774ea04b7f986dc31a0cb3c11d",
+      "statement": "timeStep advances a level with Advance and then recursively calls itself nsubsteps[lev+1] times for the next finer level, setting the fine level's t_new to the coarse t_new afterwards.",
+      "evidence": [
+        {
+          "resource": "repo://Source/TimeIntegration/ERF_TimeStep.cpp#L285-L345",
+          "version": "repo-lines-v1:sha256:9a0cbc477f4f4cec527fc8e447b8414c2d0ab2e56db1307595c2843a1a00898a:eyJzZWxlY3RlZExpbmVDb3VudCI6NjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRhMjUwNTgwNWUzY2M1ZTI4NThjNWZlMzg2ODRhNzNmNWI3MjRmMWVlNGNiYjMyOGYwOTJiZGZiYWJhZTBiODYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNjNmVmYjVhYzdlYTRkOTAxNzU2NzFhZDgxMmU1YTBlNWJmMjEwMWFiN2Q3ODViMDE5ZDE3ODY1NzkyOGUxZGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkwNTE2ZmVmYjRiODE0ZDA3MjBiODEwYmE4MjI2ZDYwMjlkNzBiNDVhZDJmYzU0YzdjOGM5MTIwZTE3NDQ4ZmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlmODFkMzc5OWNjOTgzMTAyYmQxZmIxZGJmZDA2ZDVhZGYxNTYzYmUzYTQzOTIyOGVjNjRkMjI0ZTIyNzY0YzcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_379fd246488447519b2cde444b1b2f72",
+      "statement": "Regridding in timeStep happens every regrid_int steps, or at level 0 when a delayed nest from an init file reaches its start time, and regrids from that level upward.",
+      "evidence": [
+        {
+          "resource": "repo://Source/TimeIntegration/ERF_TimeStep.cpp#L160-L275",
+          "version": "repo-lines-v1:sha256:7ac5368c442d9b36dfc050c4790a4730bce6519dd560d30c1a791cfcd1e9d1bf:eyJzZWxlY3RlZExpbmVDb3VudCI6MTE2LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJhOGIzNDkyZTM3MGVmYTI0NWNmZGRiMzZiYzNhMjY1YzVjNGYwYzA2YTEzY2FkYjdmY2Y0OTE3ZjViMTU3MzRjIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI5ZDk0ZTBiYjQxODdmYTc4YTc4ODc3MGViNjA4MDAyMTU0MmUwN2E1OWU0NmVhZjAzNTFjNDc3MzNjNTZiNTEwIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI0NjYxMWQ5NGVlNzQzZDhkMGJmMWUwYjYyZmM5ZDYyOWM4YjZkYjE1MTc0ZWQ5Y2NiODA2MmExYWQ4YjE3MjA4IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlOTZkYWZhZjBmZTRjNDVkMjhlNWQ2ZWQ1NzAzNGM0OWZlMjhiY2RhZDZlNjYxZTkwYjQwMzZlOWQ4MTg3MDEyIn0"
+        }
+      ]
+    },
+    {
+      "id": "claim_2f1a6b94e0f4431aa943251c0af6f4ea",
+      "statement": "By default each finer level subcycles with nsubsteps equal to the refinement ratio; erf.dt_ref_ratio overrides it, and fixed_dt / fixed_fast_dt are divided down by nsubsteps.",
+      "evidence": [
+        {
+          "resource": "repo://Source/ERF.cpp#L5122-L5156",
+          "version": "repo-lines-v1:sha256:8192ada5004e9f99e2fcf874bbf2f4e3d07326f12beac4bd298d8bf945100081:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc2ZDg2NTUzNTUzNThiMWE2MGIyMWVjM2U1YTQyNThhODRlNzZjZjVhYjk1M2JhZjliNzFkNjcwYmZiY2EyNWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIyN2I1M2FkMTRhMDk0NDFhYjZmMDliMjdjY2Y5MzA0ZDNkYWUyMGM4OTljMzFlYzc0YjY2NDc5NGNiYmFlZGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM3YmU4YzI1YTUyZjAyN2UwOWU5ZTgwYTU0ZmM1YmIzOTE5OGZjYWRmMTZjMWJiYTY3M2ViNDA2YmE1YTFkMWYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_256aeceed09d435293643ffb1a8412d3",
+      "statement": "ComputeDt limits each level's growth by change_max, shrinks the first step by init_shrink, clamps the step to land on stop_time, and sets finer-level dt as dt[lev-1]/nsubsteps[lev].",
+      "evidence": [
+        {
+          "resource": "repo://Source/TimeIntegration/ERF_ComputeTimestep.cpp#L124-L156",
+          "version": "repo-lines-v1:sha256:959b1c4807b813be2e6e57eb178c645c547786087e13e61be99861e3126f5498:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVmNWVmNjg4YzI1ZTYxOTg4ZWRhNDJlZjY2YTY5NmMwNWEzODA2YzUxZjM3YjIxNTIyY2M3Y2Q0OTA0NjFhNDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUyMmM1ZTI2YTI5MTZlZmMxNDFiN2I4NDc2NTM0NWM4NGMzZGViMDFkNzNhNWFjZWQ4MmY4ZGUyYzNjZThjOWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIxMGI5MzIwOGRlYjI5NTgwZDA1ZWY5YjkyZWQ3MTQxNjA4MmNlYmY5MzI1MDczMGU2OTU1ODdkZmQ0YzUwNTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ee10989bf936465093d8d6b0f0d8b2f2",
+      "statement": "Within Advance, the surface layer fluxes, wind-farm sources and radiation are computed from the old state before the dycore, and microphysics then the land surface model are applied to the new state after the dycore.",
+      "evidence": [
+        {
+          "resource": "repo://Source/TimeIntegration/ERF_Advance.cpp#L204-L215",
+          "version": "repo-lines-v1:sha256:dcc87a65e9e864ae3ebfaf28725aa266c568628b666616b06c65b6ca2b1a7e8f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc0MWFmM2FmYWVlY2M3MmQ0OTE1OTdmZmJiNThiM2FkOTQ4MGM5MjIzNjM2MDg4Njc1ZmMwNGIzYWNmZmFlNTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiOWI2ZDhiYzQ5NTQ1N2Y5NjA1NzdkZjE4MjczOTI4NDM5YzA4Y2Y2Mjk5MTAzODM0ZTA3ODJkNGZmZjA4NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA0ZmIzMDc0NGFiYTc3ZTliMmRiMjE0ODhlZDIwYzFkZmFkMDdiZTcxZjBhMTY5OGYxOWQwNjkzYTYwNjJkMGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ3ZjZkNGY1YjAzMTIwY2IxNmI3ODZiMGMzNTA0ODk3NGNlYmMzMDU0ZTkzMmIxYTg5OTNlZDMyOTMxMmU0NjQifQ"
+        },
+        {
+          "resource": "repo://Source/TimeIntegration/ERF_Advance.cpp#L241-L241",
+          "version": "repo-lines-v1:sha256:454fdc6f13a56e82ea68ca8ec9d6089d8332ef5e3762b8d788e50c3468b05ca1:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDU0ZmRjNmYxM2E1NmU4MmVhNjhjYThlYzlkNjA4OWQ4MzMyZWY1ZTM3NjJiOGQ3ODhlNTBjMzQ2OGIwNWNhMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDU0ZmRjNmYxM2E1NmU4MmVhNjhjYThlYzlkNjA4OWQ4MzMyZWY1ZTM3NjJiOGQ3ODhlNTBjMzQ2OGIwNWNhMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmY3NjI4YzJiN2I1NmEwNmYxZDViNGM4MDk2NTEwMmI1OTg1ZDA0Mjk4Yzc4ZjU4NzYyYjY1N2MxMzI0MGZmNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjczYWU5MTQ0ODI2ZTRjNDhjYTgwZWExZjU3ZTcwNjQzOTRiODFlNzIzMzZiYjNiZDllMjM4NmJlMmZmNTQ3YSJ9"
+        },
+        {
+          "resource": "repo://Source/TimeIntegration/ERF_Advance.cpp#L367-L367",
+          "version": "repo-lines-v1:sha256:455c5ac5200ac4189669fdca6cfdf1f55b08a23b3f98bb551952332f64fa8153:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDU1YzVhYzUyMDBhYzQxODk2NjlmZGNhNmNmZGYxZjU1YjA4YTIzYjNmOThiYjU1MTk1MjMzMmY2NGZhODE1MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDU1YzVhYzUyMDBhYzQxODk2NjlmZGNhNmNmZGYxZjU1YjA4YTIzYjNmOThiYjU1MTk1MjMzMmY2NGZhODE1MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTljNjdhMzgzMTg0MmNlMTljODAyOTk2OWMxMDVlY2E2NWUzMTJhYTI3Zjk2NzMyMmU0NzI0OTU1YmQ4NmZkZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTFiZThmNGQ1ODE1Njk0MTFjZmY1ZmM1M2M0ZWZkZDJiYTE2MmIwYTk4NGIxMmZiODkzZmQwMjNmNjg1ZDg1MCJ9"
+        },
+        {
+          "resource": "repo://Source/TimeIntegration/ERF_Advance.cpp#L421-L434",
+          "version": "repo-lines-v1:sha256:1b29d3333b3cda83613777206ed1e4a985a41f2ee7dd163a89a595c85e294dae:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMyNTRhMGQxMDljZTU5ZjJiNjE1ZTMxMDhmZGM5ZDUxZWJkYTJkYjcxZjVkNWI1OTg4MzMyMGI0ZThkMTg2ZTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUwNGYwODc4ZWU2MDc0YjI1OTcyYzQ1ZTJlMmVlYjAwMDBmMTcyYzA4NDQ1NjFlYTJhNmJjZjlhZjFhNTljYjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRhOWY4NmQyOGU3ODRmOWZkMzFmYjcyZDE1ZjYwY2JjZWFhZmRkNjY5Y2JkNWI2ZGE3ODg4YTAyMzMyMWViYjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkzNGEzYTc1MGE1ZTkyMTZhNzU4OGI1NTAxYWI1NGY4YzIzMDhmZTMyYmNiMmFhNTRiMjJiNzU5NTFhMGJhNmQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_10d62015d73d48cbb240f21ed788a22a",
+      "statement": "With two-way coupling, post_timestep refluxes cell-centered variables from the fine/coarse flux registers (starting at rho on pseudo-incompressible levels and rho*theta otherwise) and then averages the fine solution down.",
+      "evidence": [
+        {
+          "resource": "repo://Source/ERF.cpp#L1705-L1770",
+          "version": "repo-lines-v1:sha256:f4af77e02f244714141befec42b573bb24f78957282b115e73d478e578383a66:eyJzZWxlY3RlZExpbmVDb3VudCI6NjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEwODM5MzIyOTZkYWIwNDM2MjYzY2IyZDNhNGZjMmY4MjE0OTQyMDhlZDc0YjVhNzY0NDRkZTg0ODY1NzMxZmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA3ZmYxYTY3ZWJmMzI3OTBiYjhiM2IyOWU1ZjczZmUxY2NmYWI1OTg4NmI3MGQwMWEyYjZmMTQ3YTgzOTU3ZGYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA1YjlmM2M4NDhmZDMwNDlmZTllM2U2ZjUwZTRhYjA1OWVjZmNiYzU4MzVkZjEwM2U2NWZhN2ZlZmViZTM2NmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc2ZmYwNTNiMzhhMDYxNDU4ZDcxMmZhY2I3YjcyNDdlZmQ2MTJhNzI4NGE3NWY2NmVkZGU5YWVjNzk0M2E3M2QifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1bd299dd0a0241d5a70262d6518bdf1f",
+      "statement": "Momentum refluxing of the coarse/fine pressure impulse is on by default but only applies with two-way coupling, fully compressible levels, flat meshes and no EB.",
+      "evidence": [
+        {
+          "resource": "repo://Source/TimeIntegration/ERF_MomentumReflux.cpp#L78-L100",
+          "version": "repo-lines-v1:sha256:bd0455dc052a3b7c0947279a0eecd4cd8869a0c78cd97770fe4fef31bd47fba3:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM0MTQzNzYwNmI1ZjlmM2NhMzgyNThhZDRjNTRmOTE4OTU1M2UzOWQxYTczNTZjMzk1OGMzOTMzMGZiZjYzMWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjViMjcxODhmNjM0ZjAxZjU0MjFlYWQzM2Q3ZjJjMmUyODg3NmFmMGQxZGZiZmYzY2Y5MTczODhmZDVjNmQ2Y2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA4Njc1MjU1ZmI4YjYxZmFhZDk0OGJiYmQzYmM2MGRkODUwNjhmMDNjNmI2ZjIwNjkwMzEwNjQzOWQwMmIzYzkifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-02T20:48:38.594Z"
+  }
+}

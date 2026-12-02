@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:b3163a9db16c1ef6339f777a233f0bec39ed6058b49d28321af927191b17fedb",
+  "claims": [
+    {
+      "id": "claim_c78548e885134fdd9858247cc4720955",
+      "statement": "fill_terrain_surface sets a flat surface at the lowest z level unless the mesh is terrain-fitted and the problem specifies terrain, in which case the problem's init_terrain_surface fills the k=0 node heights.",
+      "evidence": [
+        {
+          "resource": "repo://Source/ERF_MakeNewArrays.cpp#L949-L975",
+          "version": "repo-lines-v1:sha256:f7deb44894d3b18e233c5b2496619faa557a5642a22f80f610c88a11f8d6fb2c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY1ZmQ2OTU5MTAwOWEyNTllNWNkODkyMjYxNzcyZDQ5ZjhjOWQxMDhhZDJiNjQ1ZGRmOTM1NjFiM2QwOGU5NDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQzZWY0Y2RhODM0ZTc2YjY0YWNlN2U5ZmIwN2M1Yjc0YTExNDU3YTUxNDE0ZDk5ZDQ3ZjM1NjlhZTk5ZmY2YTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzZTkzM2YxZWZmZmY1MmEzYmI0ZGM2MmZlNDNmMzI4MTFhM2MzMDgzNTc2YjdlNGU0Mzg4NjliMTk1YjQzNWUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2e43c85994e340db91116b46a16b37e9",
+      "statement": "The terrain surface is read with priority from a NetCDF terrain file, then a text or USGS terrain file, before falling back to problem-defined analytic terrain.",
+      "evidence": [
+        {
+          "resource": "repo://Source/ERF_ProbCommon.H#L354-L375",
+          "version": "repo-lines-v1:sha256:941119f87b99651761993bfc26bf60eea1f9117244bf5fedd70ea45f97168b10:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjljY2FiMzk1N2E4Yjc5NmVhNDkyZjBhNzJlOGE0NGY4ZTU2MTQ5NzA1YWFlYmY0Y2Q1M2JmMDkxZDJiNDZmYzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE5NWRiZjkxZjZkNmMzZGM4NGViNDQ5MDdhZmUzN2JkZWM3ZTNhYTFjZDBhMDcwNDIyNDk1MzZkZjI1NDQxNWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ0ODM0NjYwNmIxZjk3NTc1MGU1NDE3ZmYyOGU0MzY5M2FhZTA4NDY0ZTIyMWU0M2RjZGM2MmExZWRiMTZiZGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUyZjlmMDI2ZTFmNDViYWYwODc4MjUxNjFiZjA5YWFhY2JmM2VlMGY4YmRlNGM0ZmE2YjI4Y2UzZmQ3N2NiZjYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b968fcd56b86430a989a07b18a992701",
+      "statement": "erf.terrain_smoothing selects BTF (0, default), STF (1) or Sullivan (2) terrain-following coordinates, and smoothing 1 or 2 on fine levels requires erf.amr_terrain_refinement.",
+      "evidence": [
+        {
+          "resource": "repo://Source/Utils/ERF_TerrainMetrics.cpp#L1070-L1072",
+          "version": "repo-lines-v1:sha256:452e1e157da5bbe20e490cc02b1c6d1043fed35244402ea709c3dd0a23d08b2d:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTU1YTJkNDYyOTJlMWNlMDZlMTg3MjM0MDlkMGIzZmNlMWM5MmE3NGU1NzA4MzhlMDA5NDlkMjg5Y2M5NGEwNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjcxOWM5N2RmZWQ5ZGJjMGQ5OWQ0YjYyMjQ5NzViMzdkY2NmZTI0NzM0ZDA3YzI1YWZhNDdlZjE4NDRhNmNmNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmJiYTc3OTAwYTU1OGJjMDg3OGI4YWQzZjFmN2RmZTEyYjliNWIwNzljYzE1OWJiZmY2ZDVhZTk4ZjM3YTEyZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGFmYTg3MDc4MzI1M2E5MDhmYzg3YmNiYTllMGQ5YjBiYjUxMmU5NTJhMGJkODdmNWI0MzIxMDFiNjY3NWZjYiJ9"
+        },
+        {
+          "resource": "repo://Source/Utils/ERF_TerrainMetrics.cpp#L723-L770",
+          "version": "repo-lines-v1:sha256:8593d15e51388a017179e862213a031623c518b1f9e57ccdd681cffddfa23f1d:eyJzZWxlY3RlZExpbmVDb3VudCI6NDgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1YmRiODFiYzU2YTM0ZDdmMDAxYTFiMjNlMWQwZGMzMzM4MDAyNDg3OGI5ZDRkMzUzOGQxMWZkMGZhZDBlMGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5Y2E4OTFiZmY3YWMxZjdjZWFhZTQwZWYwNTEwNjZiZTllZmU0N2I0ZTQyODFlODZjMzE5YmUyYzU1ZWJjZTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQzZWRkOWVmYzg3OTI1NmMyMTNjM2NhODYwNWZmYzhjYjllZWJhNmQxZDM1ZmNhODY1MTg1MGFmYjNhOGI1NTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg3YTAxM2NhZjBjMDkwZDM5NmZkNmJkYmQ5NDU3YWU2ZjRmMTY5OGVjNjFjMGUxYTIzYjBkZDU3YzkwZWIwMjMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e17833450447453f81acb1d49b788f22",
+      "statement": "MovingFittedMesh terrain requires amr.max_level = 0, and immersed-forcing buildings are not supported with EB terrain.",
+      "evidence": [
+        {
+          "resource": "repo://Source/DataStructs/ERF_DataStruct.H#L1115-L1125",
+          "version": "repo-lines-v1:sha256:744cc57e9b8b64c3a6f59abc1f1a52922223035f2898d18e7be84d512141dd3d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMzOTMwMjRlZGI0N2ZjMDMyODNmZjY2ZDIzNGY2ZmY2M2E5Yjc1NzlhYzA0ZjE4N2QwNGJlZWVlYzE5NDI1OTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQzZjIxZDhmYzY5YTRmZmY3ZmE5MDBiZTM5MzQyYTg1OTFmZGQwZDE1MTRjZTgzNmRhM2MwYTRjYTI5NWY3NzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEzM2E3Zjg0Yjc0MjA4YjgwMDExYjY5ZGViOWYxZTY1MTc2NGVlOTY1MDI0Y2I4YWVjYWI0YmZjZWZlN2JjMDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRiYzkyNGRkZDQ0N2MwZmJkNzQ5NTZjNGY1YjRhZmFkNTRkMTI0ZWY2NGRmNWQ5ZDMwN2IzMWM1Y2QzNTE4ZWYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4fac84906f654452b3e6e1dd79a94c58",
+      "statement": "Immersed forcing drag defaults to Cd_momentum 50 and Cd_scalar 5 without substepping when any level is anelastic, and to 500 and 50 with forcing in the acoustic substep otherwise.",
+      "evidence": [
+        {
+          "resource": "repo://Source/DataStructs/ERF_DataStruct.H#L1298-L1311",
+          "version": "repo-lines-v1:sha256:fb5e011bbdcb6df5be6117ee1bbeae4eea4ea38cea3670935db623bda0f0f5b7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg4N2I5NjVlNjFlY2UyZTE3YTBmOGJiZDE4MTFlMDk0YmRhZWU0NzUwZjMwYTg5YTk3MTVkYTE2ZGY1MjQ0ZTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNiNjUyZTBlN2VjM2M3M2M4YmRhZjlkOTFmMjZlYzQxZDg2ZTZjOWIzYTNlZTk5MTMxODhhYjZhZGY0YTg4YzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRkMDc5Y2Q3ZTFmNTNiNThlY2RjYmFmYjU4OGViNmY1MzA2NGE4ZTE0MGFhZDZmOTU4YjViZjI3ODY5NDdhMjMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c3d7969a0687406e82c3d3ee90f40e19",
+      "statement": "EB geometry defaults to eb2.geometry = terrain and can include STL buildings from erf.buildings_stl_file, optionally without terrain (buildings_only).",
+      "evidence": [
+        {
+          "resource": "repo://Source/EB/ERF_EBInit.cpp#L22-L80",
+          "version": "repo-lines-v1:sha256:fedc8be1bd7024c7f398a7348c18548ab571058548be8c1e0dd46dd556722424:eyJzZWxlY3RlZExpbmVDb3VudCI6NTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRlODIxYTA3YjhiYjJhNjhmZDRhYmZkM2JmZjg5YWM1Mjk3MmExYjUzNTBhNWMwMTU1MTAyNDg5NTljNjZmNWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBjNjQ3OWNjMjMwNDQwZmQ0MWU4MjI0MjE4Njc5Njk4NTU5ZDI4OTNiZDY3YjQzODBhZmFiODExYjM4YTU1YWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA2Yzg2NjNkZmM2NWM4YmU4YzlkMGMwMzRlNWRlZmJiOGM1M2EzOTExNTRiOWU3ZWE5YWY1NGUyNWQyZGJlMjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhkZjg5NjJhZWFmOGUwYmExOGFmMGI0ODNlMDJmNzhkMGM3ZThmY2Y3NjgzZjdlYWYzMzQxZTcwNTk4OTFlOGIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_25e8614ea5fc4011aba7f7761689d1d6",
+      "statement": "Thin immersed bodies are specified through erf.zero_xflux_faces, zero_yflux_faces and zero_zflux_faces, which set have_zero_flux_faces.",
+      "evidence": [
+        {
+          "resource": "repo://Source/DataStructs/ERF_AdvStruct.H#L230-L233",
+          "version": "repo-lines-v1:sha256:5b066e27ff2acd0bee283729ee26ee026c32d57cd02e8ae571fdd40ffb57b421:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTBiODU2MDIyNGZhMjRiMmI0MDk1MmFhNzgxMDI2YzBlNzk1NzBlYjRmMTk0ZWE2NTRjOWIzZDk2YjFiMDVhYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg0ZWJlNWRkZmQ4ZGU2OTZkNGY4MTA1NTk3YjkwMjEwZDFkNjAxZGRhODJlNjU5MGRlOTEwMzk0MTQ3ZDM5ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGE5Zjg2ZDI4ZTc4NGY5ZmQzMWZiNzJkMTVmNjBjYmNlYWFmZGQ2NjljYmQ1YjZkYTc4ODhhMDIzMzIxZWJiOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWUyYjllMjFmZGM4NmZjMmMyZWU0NDcyMTg1ZDY3NjQ2N2JkZDFjYmYyZTI0YjRkYzY0NGFiMWFiYjMzMjU0NyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_ed13412f61234b7d9dc593a3c06ed902",
+      "statement": "With immersed forcing, cell- and face-centered terrain_blanking fields are allocated per level to weight the forcing by fluid volume fraction.",
+      "evidence": [
+        {
+          "resource": "repo://Source/ERF_MakeNewArrays.cpp#L150-L170",
+          "version": "repo-lines-v1:sha256:c04ff61b114c72de4e3ee78e7c110c4d6878d3054c4f560b4a911c113d73f00c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdiZjY3YWRmYTMxNGIzYmRlNThmZWE0MDk4MzBjZWQyNTRjMTZkNzU3ZThhYzM4NmU3ZWNiYmFmNzhjZjI2ZTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdkYTY1NjI1MDdkMmY0NjVjZDBkMDM5YWUxYjBhZWNhNzVhYzA0ZTYwYTMwZTUxYjU5MjYwMGQxNTBlOTgyYzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEwZDk1NDBkN2UzNzc4YzVjNTcyNDE3ZmQ5OWYyZWIzY2JmZjk2ODAxOGNhNDkxMDI2MzA4OTAxMDA0OTEwNzgifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-02T20:48:38.594Z"
+  }
+}

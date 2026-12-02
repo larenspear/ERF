@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:14e889308eaff8333d0b5119b578f016d72bd3c2ec97b3f347b95c9f5bfc5197",
+  "claims": [
+    {
+      "id": "claim_a3a41548db6c4a42b035f96abfd27c0d",
+      "statement": "A run constructs a single ERF object in main(), then calls InitData() and Evolve(); --validate-input, --help and --describe are handled before AMReX initialization.",
+      "evidence": [
+        {
+          "resource": "repo://Source/main.cpp#L232-L345",
+          "version": "repo-lines-v1:sha256:57d497d6f0bdc638472442d4c3bd84642ddbfcee1c199508d66196ab0d3f434e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTE0LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI3YjlmNzMxOGQxYjA2ZGE2ZjNkMWY3ZjJkNDA0YTVkNzFjOGVhYmIxNjMxMDhkNjlkMjQzMDY0MmE1YmVhMjc0IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJhNjBjNzUzZTk5ZWJmMmM5MjJiMzBkZmRhZDc5MDM5MmI1MjhjOTA5MzZmMGU4MmM3NzYxZWNjNDBhMjgwOGE5IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIxOGY4ZGE2ZDIyMGFhMTNjMTBkMTY4NjQxNWU3YjE2NmU3YmMzYzZmMDMxYzc4MWVhOTQ3MTYwZGExOGNlNDE4IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI5OTliZGVmZWVhY2E2MzQwZTAyOTBkYzg2ZTg4OWM4OWQ1ZTE4OWFhNWJhNDRiNTg1YjNiNzA3MzRmNGE2MmQ4In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_0c5e9908768b4a57b393ceac9222e698",
+      "statement": "CMake builds one erf_exec executable from Exec/ERF_Prob.cpp, and the problem it runs is chosen at run time by erf.prob_name.",
+      "evidence": [
+        {
+          "resource": "repo://Exec/CMakeLists.txt",
+          "version": "repo-file-v1:sha256:f96ad9bcb1dfb44cb65e58d7c131e257886ca688e7380faa6530617077df98d9"
+        },
+        {
+          "resource": "repo://Exec/ERF_Prob.cpp#L100-L120",
+          "version": "repo-lines-v1:sha256:04e901457357e013271c84fe31cca59baa3b686e090317212d4bbd22c00834d1:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM4MWEyMjlkODhhMmQ4MjhmMjk2MjNlNjM4ZTE0YzBiYjcxZGQ3MTEwNjhiMThkNjZkNzYwYzZkN2U4Y2Q5MmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE3NmQzNzkyMjJiNWE1Y2VhMzUwYjk4NDgyYzZlZTY5ZWNhNzU2MTIxM2FjNWQ2ZjljM2U1Y2M1ZGNjOTcyNTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM4MTJjNDM4ZjQ1OTk0ZGUzNTM5MDI5NDMwYWQzYmQ1YTVhZGVkNWU4MDEwYmQwMTMyMzlhMzRjNzY2NWNlYzUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5254e2ed9a774008925b2fd422c070a6",
+      "statement": "By default ERF never splits grids in the vertical direction (amr.no_box_split_dir = 2) because implicit vertical solves require whole columns.",
+      "evidence": [
+        {
+          "resource": "repo://Source/main.cpp#L31-L55",
+          "version": "repo-lines-v1:sha256:632d5994f999688ed31b6e0dd7b81c203e67bcf344a35ea9d9cd300d13827762:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4NGY3N2EzMDE5YjY4N2Q4MzM4NTk0NzQ3YWQyMDliN2E1YzA0MGIzNWNiYjVkMWJmYWVhZDJmMTM1NzY3ZGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhMjU5OGI1M2UzYjJmNzEyMDVlOGIzNTUzNGFiM2E3MzgwZmY3ZmM0NTI0NzZlMmU3OTI5YzBlNzcxYTEwOWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY4YjBkMDdlNmE0ZDkyYmI0MDJjYTc3NDRhMmYwZWE2ZmFkMWM1MmIzOGRhYmVjNmEzZmNjNDYwNmM2ODkwZTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE0NTgxMjk0YWNjMWFjNGY1MDVlMzBiMmFhMTYzZGYwZWM0NTBkYmM3NmZjMWVmYTBhNzBkMzNhOWE2MTIwNzQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f83e48dc6e8e4eeaac718cfef6c96ab7",
+      "statement": "Regression tests compare plotfiles against Tests/ERFGoldFiles with 2e-10 default fcompare tolerances.",
+      "evidence": [
+        {
+          "resource": "repo://Tests/CMakeLists.txt#L26-L28",
+          "version": "repo-lines-v1:sha256:a99a369eefb0bca582efbf4d242f153b41284369683696a049bfa71816821ec2:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWJkMWQzNGU2M2ZjZmQ5N2VjMmRlZDQ4ODU2ODA5NzI5YzA4OWEwZDFjNTVlYzhkMGY3NmZiMmY0M2JkMzk3NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDk2NzFmODM1NWYwN2UyNDEzYWM0YzI2OWYzYTQwNGJiMDBlM2RjN2YwOTE4NTI0NjVjZmI4ODUyNGNmZDZmZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWViNDc1ZTc4YTFhZjg1ZmQwYjA4OGQ4YTFmNWNmNWM3ZjY0MDM3MGU1N2I5OWIyZDYyYzI0ZmNiYTBmMmFhOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGI0OGIzMTAzNWZjMzQxYTdhZDQxODlmMmZiYTFlNTZhMTA0MWRjNDM3ZDE4MGRlOTkzYzI5ZDI3MmUzMmJhNyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_a133e4671a764053aac21b53a8640821",
+      "statement": "Contributions are pull requests from forks into the development branch, squash-merged, with tagged releases on the first workday of each month.",
+      "evidence": [
+        {
+          "resource": "repo://CONTRIBUTING.md",
+          "version": "repo-file-v1:sha256:147dc815153fc10d8913f4bb3cabf92cdaa5858eeb750e0e12b6b5bd93b85367"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-02T20:48:38.594Z"
+  }
+}

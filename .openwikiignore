@@ -1,0 +1,12 @@
+# Third-party code and vendored dependencies
+Submodules/
+external/
+# Developer scratch copies of Exec problems
+.Exec_dev/
+# Paper sources and large reference data
+paper/
+Tests/**/*.nc
+Tests/**/*.bin
+**/*.png
+**/*.jpg
+**/*.pdf

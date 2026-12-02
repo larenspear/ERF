@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:ab195a5e5ecca3b5aa92586da21344fff5c638e7d9f397af30727786253f0a43",
+  "claims": [
+    {
+      "id": "claim_6cdee457c45849c98746b623bcd47a6b",
+      "statement": "The ci-required job in the Linux GCC workflow passes only when the GCC library matrix result is success or skipped, giving a single aggregate status.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/gcc.yml#L355-L369",
+          "version": "repo-lines-v1:sha256:f8a7f3417a8b6c3eb9a489d25e86cdfaa748d520ed2502bd72a301087f0fed1d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlMTk3NjY3YjI0ZDU4MWFiOGQ0YTQ4ZmFjNjQ1NWYxMWYwZWVmOTNiYmRkYzZhYjk3ZjIxYTZiMjI5YmY1MzYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc1OTUzNmY5ZmI0YjBkYTVlNDE1ZDAyZWU2NzRjOTIxM2NlMzUzYzRhNjUwYTBiODM2ODIyMjIxZWFiN2QxYWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYwZDNlZmQwYTMwMzIyMTJiZDk0YTkxODM2MGY0Y2U4NGIyMjBmZTYxMjg4N2RkNWVmY2RlNjZiMDc4MGNiOTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c1c53b42155f4adc8c56e73e5ba80ed3",
+      "statement": "The ERF CI (MPICH) workflow runs only on pushes to development and manual dispatch, skips doc/spack/paper-only changes via path filters, and lets development pushes finish instead of cancelling in progress.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml#L1-L30",
+          "version": "repo-lines-v1:sha256:0a72fcdd76ea82add542cbc5b8d1ce84e3fa8f84a9d37ac460de56678f50d607:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2ZGRiNmQyYTUyNGMwNmM0M2ZmZjliY2VmYjA0M2QzYjlhODBlZjk1MTVmODI1YzE3ODgxZTA5NmQ0NTA0YTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjExNmUxMzM1ODdiZjRhMDNiMjI5ODA3ZDliNGEyN2RlMWM5ZWE0MmQ1NjAzZDQ1OWM1OWQ1MjAwYWI3YTIxMDgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_67d4d37f437740dd91e83b3adc4ecbec",
+      "statement": "A GNU Make build of Exec, including an out-of-tree structure model, runs in the Linux GCC workflow on non-PR events only.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/gcc.yml#L263-L310",
+          "version": "repo-lines-v1:sha256:7178e8753b804ee2fcf322c367921fcd4ea81534a4160df220681b8057d292d5:eyJzZWxlY3RlZExpbmVDb3VudCI6NDgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZiNDgxMzVlYjI4MWI3ODRlMTdkOTJkNTNkMGNjNTQ4NGQzNDc3MGY3MmMyM2VjNWJmNGMxM2IzYTUwNTY5ZmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZjNTY3NTZkYTJlZTJjMDhlMDFjMzk0YzlmODE2NGUyNDgzNjBhODY5MTYwMDBjMDM2OTllNzJjMDM3MjY1NTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU5ZTFmYjIxOTU0MjFlYTBjMzJmZTY0NjdkMWQ3NWJjMWNkMWMzOWJjNDFmZTQ1ZWM2MzQ0OWIxOTFkZGUzMWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNmYWE3MDdiYzQ0M2NjNzQzMGQ2NjdmM2MxYmYzMGNjYTg0MGY4ZTNhZGUyODg1ZTQxNzYxNjJlNDdkMWM3ZGMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1e41d9a39753450f9811d28a0e96171a",
+      "statement": "Build workflows restore and save a ccache trunk on GHCR via a composite action (Docker on Linux, ORAS elsewhere), with registry failures treated as warnings and saves only from non-PR runs on the default branch.",
+      "evidence": [
+        {
+          "resource": "repo://.github/actions/ccache-trunk/action.yml#L1-L30",
+          "version": "repo-lines-v1:sha256:348a9d30970f97adf08b3e99d359d09805cb15fad3137820c215e182e62b21e7:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwZjdlNGZhOTc0OGY0OGE4MDJjMzJkZjg2MjY2OWRjNTQ3MDhjMWIwYTBmZjJmNTM5YjdmZjM5NGRiMjg4NGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBlMTM2ZDViYzRiOTIyNDczMGNmYzhjN2VmYmYwNDZmNTdmMmJkOThmZjk3YWUzZTk1NmY0NTZiYWNhMjdkZTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFjNjkzOThkNTExYmZhZDk0YjcxNTM2Zjk4ZTJjMmMzNWUyMjQyMjk3OWU4YWNlM2EzNjVkZWQ1ZGFmZDBkODcifQ"
+        },
+        {
+          "resource": "repo://.github/workflows/gcc.yml#L147-L151",
+          "version": "repo-lines-v1:sha256:654303acc10291b628b7cd00c15bc3a5dba129b9ba12698254c5e5f49e86c889:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGJiNTQ3MTcyNGYxMWU4ZWNiY2ExNmNkOTA0OWQxMWJkZTlmOGZmNjdiMGNjMThmN2ZkMjhkODE1M2VkZWRiZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTQwOGQ5NTg1MmI4MjgwYWQ3MWQwZDE5ZWU0YWFhMjA2MzVhYWFlMjcxMmY3OWQ1MWUxNzRlYzFkNzRiYjJmNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzdlODRlZGNlMmQxNmY4YTYxODgyMmNkNjZjNDEzYmNjNTc4MWI1YmFkYzQyZGM4OTk2YTMwYWUwNjJiYmJlNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWI1MmJjNjBiNjI0MjA1ZThiYjdkNmQ1ZTk4MWMyYTMxMmE5YmRmNzk2MjMzZjIxZTBlYzUxYWQ2YTJmODdhOSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_539f3ecf27ea43369521fbba0307931b",
+      "statement": "PostPR and PRSync are no-op workflows whose purpose is to trigger CancelStaleCI via workflow_run, because fork pull_request events only get a read-only token.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/post-pr.yml#L1-L10",
+          "version": "repo-lines-v1:sha256:589813da0fa8e46aa8e70c24e461c606ea8fa872d645e660dc458400cb88b553:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIzNGE4ZjA1NzU3ZTdkOTc2NGM2NDkwNWYwZDEwYmM0ZDBmZjY5NWI3MDc3YzUyZGRkNjdjZjJhODhlYWRmZDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYzZTFkZjJiNDdkMWYyZGE4NWIxODgwMzhjNGEzY2RkYjhmNTZlNTJkMmYyYjZjYzAzNjBlMWY5MjZlZWY4NjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ0NGY3MGM1Y2JlZDUwY2E0ZGEwZDJlYzQ1NzE5ZWJlOGFiNTY5MDM4NmFhYmE2MWQ2MzQzMDJmNmFlZDY3M2YifQ"
+        },
+        {
+          "resource": "repo://.github/workflows/pr-sync.yml#L1-L22",
+          "version": "repo-lines-v1:sha256:d53fa86301fd7fc29d13897d631b2a414e7e9b862255f581f4afb985282b2dee:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ3OWEzNmEwMTFlN2I2ZmFjMjA0YjI5ZjcyZmExMWRhYWQ1NGY5YzNmOWUxMjM4YTdkOTEzZTY3YmQ5NTEzMDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImViNTQ5NDZiOTExNmMxMzc5NGRjODBiZDQ1YjljZWIxNzQyYTg4MDU1NmIyNGNjOTcwZjJkNTVkNGMwNTE5ZjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b9188af83bce43e6a0822b2a07f29d8c",
+      "statement": "LLNL LC GitLab pipelines define build-and-test jobs for dane, matrix, tioga and tuolumne, each toggleable with an ON_<MACHINE> variable.",
+      "evidence": [
+        {
+          "resource": "repo://.gitlab/LC/pipelines.yml",
+          "version": "repo-file-v1:sha256:7d0e4fab5c0f097130b94cf8da256b0eee57db6afbacae9c9bc139f93b18ea48"
+        }
+      ]
+    },
+    {
+      "id": "claim_82d9a98d278b4087a43c48d198868ac2",
+      "statement": "Dependabot updates the AMReX submodule monthly and GitHub Actions weekly.",
+      "evidence": [
+        {
+          "resource": "repo://.github/dependabot.yml",
+          "version": "repo-file-v1:sha256:87e24f76923c87fb02fb9eb9a33b60fa6d0df58e6f659ac72d97c680c5eeb1a4"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-02T21:21:41.479Z"
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:1d75717b36c4e4184f4322e232a0f963d1ef95a415f1d145e7efb72c5338127c",
+  "claims": [
+    {
+      "id": "claim_9279e8ed5d794506b9afa36a35a6fd6a",
+      "statement": "RRTMGP radiation has two backends selected by erf.rrtmgp_backend: an AMReX port that needs neither Kokkos nor the RRTMGP library (available in any NetCDF build) and the Kokkos-based RRTMGP library (only with ERF_USE_RRTMGP); 'both' runs both and keeps the Kokkos result.",
+      "evidence": [
+        {
+          "resource": "repo://Source/Radiation/RRTMGP/ERF_RRTMGP_Backend.H#L1-L36",
+          "version": "repo-lines-v1:sha256:ce3d6bb1e7497d62948edc7320daaffba236e1ab6a580637aa6e3aa0c587a514:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk4MzA0ODYzOWExOWEwMWU4ZDc5NWQwNzQyNWFjMGFiYzA1NmY2ZjJkNDU4MGRkYzRiYzJmMmUzNGY3ZmEwNzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjllOTEyY2RlMjAxMTVmOTI5ZTUxNWZiZDg0M2VjNTgzNDk5YWViNTY1MjNlOGY0MGM4YjRhMDgwYjkwMzU0ZGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFlMmFhYTdlMGNiZjQ5MzgxY2M4ODYxMjFjYWFlMWFiNWJhYjU1NWY1NzAxOGNkODQ4YTBiYjZkMGZiN2Q4ZDQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b2d317fa9e5f4e7a96c870fe8f63e0c7",
+      "statement": "RRTMGP and Simple radiation implement the IRadiation interface with Init, Run (producing heating rates, fluxes and land-surface radiation outputs) and WriteDataLog.",
+      "evidence": [
+        {
+          "resource": "repo://Source/Radiation/ERF_RadiationInterface.H#L43-L100",
+          "version": "repo-lines-v1:sha256:a19332b69dbfc36cd63a29a6da15ecf37dc195af02f5519a5eab1399b00f546d:eyJzZWxlY3RlZExpbmVDb3VudCI6NTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI1Njc2Y2U3YzdjZTliOTQyZjc1OTUxYjA4OGJmZjFkY2VjOWRjYmY2YjE2NGI3NmZmZjVjMDUzOTk2ZDdmYjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVlOGMwNjNjYjI2Zjg0MDAwODUyYzc2NDBmZTExMjAzY2Y0NWYwNDkwZTYyZGNjNTRmODEzMTk5ODEyODdmODUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjExYmQwODA0NDhlMzU4NGE5ODM2OWQ2YzE5M2JlYjUxM2VkNThkMWM4MTZkYmE4OWNkZmViMmQ5NmFjYmRmYzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY4MjFkZDhmYmZiZDU1Y2RkZmY1YWI2MjUwOWUxMmZjNTgxZGU0NDc1MmJjZmRkZjZmNzQ4MThlNzk4ODkwNmEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b7459fd0944444daa65b8b2082fe23b0",
+      "statement": "Only RRTMGP and Simple radiation go through the polymorphic radiation interface; TwoStream is handled separately.",
+      "evidence": [
+        {
+          "resource": "repo://Source/DataStructs/ERF_DataStruct.H#L3505-L3507",
+          "version": "repo-lines-v1:sha256:d4b2e7f1ebac09f204d2da70f7eb375aa6aab537d967c1ed7786220399c6df34:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWQ2OGI2MGZkYjRiOWUzMzQzMTFlN2RjMTFjOTgxNDAwMmFhNjg2ZjFkM2E3YWU0YjBkNDFjMzY0M2ZmYjY4YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGFhNzc2N2E0NDRkMzlkMjc1OTEzZmJjODdlMzFiMDZiOWM3NGU1YTkxYmZjMjg5YjZiNDE5MGUwOGJkN2FmMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjNkNjJhZDZjNzRmY2NhZjVkOGYzODU5NTUyMzgxNzdkYzA3YjdlMmViOWI3ZTA3YmEzMzM2Yjc4ZWVkMzBjYyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_146f9080a0394aa386db83a93783bbad",
+      "statement": "The two-stream model owns fallback surface properties and, with seb_enable, attaches the force-restore ground whose albedo, emissivity and skin it reads and to which it writes net absorbed shortwave and longwave.",
+      "evidence": [
+        {
+          "resource": "repo://Source/Radiation/TwoStream/ERF_TwoStreamRadiation.H#L1-L20",
+          "version": "repo-lines-v1:sha256:f06e557d7e3fb62e2e6b7c4105187e260b39ed0539831c1ff63eb687931be2ae:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQwYzQ3ZjBkNjNiMzNjMWU0OWUyOTBmZjRjZTRlNmMzNmZjOTNhMGFjYjY4MzU4NzQzMDY3NjhiYzNmOGVhYmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2NzkzZTIyZDQ5ZjAxMmU0OGQ0NmYxYzYxMmEwNTZhYzU3N2NjNjU2ZGUxNzBiNjBmOGNlZjcwMGM0ZmU1OGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM3NGJlZDlmYTg4NmIwZWJjN2Q0ZGFlNzUwMGI1ZmU1NTdhMWY5NGExMDBmMDFmMzA2NGRmNmJhNTFkMjU3NmEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_715021a40ad94a05ab51d3af59e979df",
+      "statement": "erf.rad_freq_in_steps sets the radiation update interval for interface models, while the two-stream model ignores it and runs every step.",
+      "evidence": [
+        {
+          "resource": "repo://Source/DataStructs/ERF_RadStruct.H#L1202-L1205",
+          "version": "repo-lines-v1:sha256:4dffae3eb913aee575af5a413595f5cc7c05c6e8da8b0006fb50dccca7cfeba9:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTYyYjliMWI5NDU2OTllMzQxYWFhYjdkODY1MzZjNjNkYTYwNTMwNmFmNDhmMWEwNmYxYzhkOGRhMWU1NzYxNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWI2MmY2MGQ4NTkwYTU3OWNmNDZmOGQ2NzM3OGM0YzU3MmI5NjJjZWNjZGI5MGM3YTVmN2I0MmI5NjA3ODJhNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDYzMzE4M2MwNTY5MjU4ODMzOTk3NjM1OTk3YzJlOGIyY2ExNTI2ZDYxNWY4NDVhNGUwNjVhN2UzN2U2ZWJlMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2M5OTY2MWM1ZTU3ZjZkOTYwZDYwMmVkY2YxYTNkOWQ4NjhlMzkxNzhhYjI0YmQ3ZGEwZjgwN2E3YTY5OTkxNSJ9"
+        },
+        {
+          "resource": "repo://Source/DataStructs/ERF_RadStruct.H#L95-L95",
+          "version": "repo-lines-v1:sha256:1b74a2d845331b7811038df34b54586106c818d879abb657410e103744d381fe:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWI3NGEyZDg0NTMzMWI3ODExMDM4ZGYzNGI1NDU4NjEwNmM4MThkODc5YWJiNjU3NDEwZTEwMzc0NGQzODFmZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWI3NGEyZDg0NTMzMWI3ODExMDM4ZGYzNGI1NDU4NjEwNmM4MThkODc5YWJiNjU3NDEwZTEwMzc0NGQzODFmZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGNlNWJmNWRlODAzYzMwYjI0YjNjZGQ0MDAzNWUwZTU2ZWI0YWZlNWM5YzBjNGVmNWNiZTBlNjIxOTU5NjE2OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWVkZGMyOTQzNjM4ODRlOTI2ZDU4NmZkMzU1OTU1NmEwNGQzMjkwMTY5ZWIwNmNkOTZhYmM3ZTYxODFlMTg3NiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_0864d3df55f14d19949009c98af1f5fa",
+      "statement": "Levels that cannot run complete columns, or that were just built by interpolation from a coarser level, interpolate radiation fields from their parent instead of computing them, for one step in the latter case.",
+      "evidence": [
+        {
+          "resource": "repo://Source/ERF.cpp#L475-L492",
+          "version": "repo-lines-v1:sha256:4f2162cfc78633f7bcd8252291d3a2498a141cba2c49652e35999229170db7aa:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRiMjg4MGRkMjg5YWY2NWE2OGJkODRhYWU1OTg1NDM0YzFmMmZjZWM3ZmMyMTA4ODJmNjZjMWM4NWJiMjM0N2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjExMjZhMWM0N2QyNjk0MzczZWEwMDc4ZTEyMGUwOTc0YjQwYTNjODNlODMwMmRmZGNhZDRlNWFmNjgwNGViOTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdlMDZmMTc0OWUzMTI5ZjViYzE4OTM4MTc4NDZmMGU0NWZkMmQ4MTBmODE5YzVhYmQ4ZmIyZWJmMzdmNmNmMmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIxZmU1NjQ2OTE5NTEzNGY4YTE1N2E0MDRmNTJmYTIyOTdjMzI3MjMzYWRiMDAxNGEyOGQ1ODQ0NzYzNGY4ZjQifQ"
+        },
+        {
+          "resource": "repo://Source/TimeIntegration/ERF_AdvanceRadiation.cpp#L455-L470",
+          "version": "repo-lines-v1:sha256:caa0fd002b24b8558ab299368a3eec94fe8c45642937e08880f498ca9d96e0f6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ0Y2Y4YTU3N2JhYjA1ZmM5NjliMDE0MWNlN2JhYTc3OTM5MzYzMzYxZGVjY2YxNGFhZjUwMzFhZTMyZWM1ODkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJlNmRiZTY0Zjc1Y2FkZGY4NTE4YTM0MGI2ZTMwMDQyZTQ3YTRkYzRkOTYxNWY2MTY5ZDU5Y2EwYjlkNjVkYTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhkNmE3YzliN2JkYzQ5YTRjY2Y2YWU3MjQyOTQyMGMxOTg3YjQxYzY2Mzc1MzFjZWMwMmY4ZDVjYjA4ZjRhMmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI0ZGM4ZjdlZDIyYzcyMDFlOGVmMmM4OTljN2Q2ZmJhYmU3ZWRkNTIyYzBlNzc3NWM3Y2MyOThkNzFjMDZkMzcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0383c79c231c4cbbbdf3bb6ce4945190",
+      "statement": "Radiative heating rates computed from the old state are added to rho*theta only on slow steps.",
+      "evidence": [
+        {
+          "resource": "repo://Source/SourceTerms/ERF_MakeSources.cpp#L275-L300",
+          "version": "repo-lines-v1:sha256:9bc4e6acd4958a0dedf18815b8569e3b1586bbba29dcdf926287824b491b8acf:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNlNjk5ZTZhYWM0ZmEwNzZlZjk5YzFlZGUzYzkxMDU5MGU4ODY0YWVlNjUxN2I3NWQwMzExMjc0NDlhMjk5ZGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY0N2VlNzUzMjUxZTRhY2I2M2M1NGEyMTBiN2ZlMzc4MTUxYmYzZGJiYjQ3NjBmNGUzNTVlZDFhODUzNTJmMDUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ1MDc5YmIxNzI0OTBhYzZkOThhZTIxZGFhYTA2NDAzZTBkNjhiNjRkYjhkZjI2NjhmMjY5MTA2NDk4ODI0MWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRlYmU0ZmEzNTQyZTYwYWU5ODEwMGMyMGJjMDAzODdmNjdhYTYyODhjZGI3YzRmYzE3ZGIxYmIyMmE2YzU5ZTkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_99b19649b5e742f1a3e35ac1375f2201",
+      "statement": "Topographic shading corrects only the surface radiation supplied to land models, retaining the raw forcing so refined levels never interpolate a corrected parent flux.",
+      "evidence": [
+        {
+          "resource": "repo://Source/Radiation/ERF_TopographicShading.H#L1-L10",
+          "version": "repo-lines-v1:sha256:6ef26c78b746361d6f735805144b8a53f00706e94687b899eb96accdceafa779:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMwOGY1N2JmNmMwMjhhNzYzNTNkM2ZkODU4NmY3ZDA1YWIwNTk2YjNlZGM0MjIxNWEwOGI4MGQ0ZTkwYjdhYjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyYjIxMWQzY2Y4ZThiYTUyNTlmODIxZjNmMmU3YjliYmU4N2RmNmQ1MTk3NzBjOWRmYjc5NjIwNDQ4MjU5NmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFiMWI0NDFiZTZjNDAwYWMxNDdlMmYxYzllOTllNDViYzA4MWFkYTY3MDJiNWJjYjc1ODUzNmMwNzg0MmIxYmQifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-02T20:48:38.594Z"
+  }
+}

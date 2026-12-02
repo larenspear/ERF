@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:a220904447b44870213436be8f87068dca58a08aa600912ea7da009ae6b53195",
+  "claims": [
+    {
+      "id": "claim_89913afd13aa40f1b4dcb665f15b2cf1",
+      "statement": "advance_dycore defines its slow-RHS, substep and no-substep lambdas by including headers inside the function, installs them into the level's MRISplitIntegrator, sets the slow/fast ratio (fixed_mri_dt_ratio or dt_mri_ratio), and calls advance.",
+      "evidence": [
+        {
+          "resource": "repo://Source/TimeIntegration/ERF_AdvanceDycore.cpp#L833-L852",
+          "version": "repo-lines-v1:sha256:02f5d19bd7494aaa20a733a879a273459d946b9063a5211088888da6cd20b3b0:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEyMjQ5NjIyOTExNTA1NTc4YTE4NjhmYWZjOTNjZmIyMDY3OWJmY2U5MmFmMWQ5NzcwMmYzOTQyYjAxNDYzMWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA0OGE4N2E5Yjg1NjlkZTU1ODQwZGM2N2VmNTRlNzM1ODM0MmZhMWMyNzU0NjRhZTJkYzE2YTg4Y2NmNTIzYTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5OWJkZWZlZWFjYTYzNDBlMDI5MGRjODZlODg5Yzg5ZDVlMTg5YWE1YmE0NGI1ODViM2I3MDczNGY0YTYyZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUzNDMzZTA5MmIyNTFlMmIzNmI5ZGViNTQyYjUwNDcyYjFlOWUyNWI4ZmM4NWU2MDM1MWU4M2U2MzJiMTBjZDgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e4b7af5d0b3e4bf2bb50da91695c7574",
+      "statement": "For compressible levels the MRI integrator runs three RK stages of dt/3, dt/2 and dt from S^n; with substepping stage 1 uses one substep if force_stage1_single_substep is set (else ratio/3), stage 2 ratio/2 and stage 3 the full ratio, with slow_rhs_pre before and slow_rhs_post after the fast updates.",
+      "evidence": [
+        {
+          "resource": "repo://Source/TimeIntegration/ERF_MRI.H#L311-L390",
+          "version": "repo-lines-v1:sha256:08792b314a7b0358bdf132572c099bc405ff50c00a93154aa54079f5bf066ff2:eyJzZWxlY3RlZExpbmVDb3VudCI6ODAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzYzg1MTg1MjQwZjY3MjJhOGZjNzdjNjY0MDcyZGRlNjVkYzg4ZTY1NmIwY2U1YzM5OGQ4ZWMwYTgxMjYyMzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliNDAxZDYwZDVhY2QxMDQ2MDdlMzhlMGYzY2E4MDE5NTBlNGFmNmQ2OTBhMTQ1MTdkNTcyNmUwMjY4Yzk4YjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ2MTE1MzEwNTM3M2IyZWE3MzU2NzQ0MzZlMmQ2YWI4MDI0MzdlMWY5MzcwYmQ4MzY0MzQ5OWUyMzZmNzkxYTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM1ZDZmNWMzMzEzY2I1NmJkOTQ3YWRjY2I4ZjdmYTg2NjQxZmM5YTE0ZmJkMjE0MGJmMmQ5ZGIzNjEyZDExMTcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_11fef23a50154c088a7df4f2348ae274",
+      "statement": "Anelastic and pseudo-incompressible levels use a two-stage integrator without acoustic substeps: SSP-RK2 with both stages over a full dt, or MidPoint with a half-dt first stage.",
+      "evidence": [
+        {
+          "resource": "repo://Source/TimeIntegration/ERF_MRI.H#L391-L428",
+          "version": "repo-lines-v1:sha256:e3f917ed302726832e5f4cd4fe8a22a8c02c9d6a9f6c5824a630001254b42eff:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYxMTI5NDBjYjdjMjJlY2VlMzhiNjVmNmYwNDljM2M4MjNjN2UxMzU1N2E4NWU2ZTI0N2QyMTY4OGI3MzE0YzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU0ODY4NWNkYWQyMzRjYWQ1MjkxZjg1NWJlODRjNzhiMzJmODMzYjRiY2FmMjA0MGIxMDY2OGZlMTRhMGMwNjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJiOWE4OGNlZTJlY2VhMWU0NzhlMzE0MzBhMWU1OTAyNjRiNTkwYTA5M2NmZTQwZDRjOGM1MzkyYjg3YzcxY2YifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2fb51fab41aa494e9c92c8d2b529c6b6",
+      "statement": "Substepping is disabled unless timestepping_type is RK3_ImplicitSubstep, and the anelastic two-stage path is used whenever compressibility_type is not FullyCompressible.",
+      "evidence": [
+        {
+          "resource": "repo://Source/ERF_MakeNewArrays.cpp#L1500-L1507",
+          "version": "repo-lines-v1:sha256:ab9a76561e8449e1a206499da8eb361fa15236da2ca23079dbe0149de29a8481:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2Q5NDJmMGMxNzgzZjQ4YTZkM2VmNDQxYWVkMDc1M2I1ZDNhMWNjNjk0MDg4N2U2ZDhiNWVkMTMzZWYyM2VlMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGZhMDQyYzIxYzRlNTU5YzkwNWVhYTdkYWFjMzc2ZWEzYzAzMDdjZmU2YzU5Y2IzMTQ2MWViNTcwNjQ1OGRjMCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_f964a0e73641422a827a59a32592f745",
+      "statement": "The default timestepping_type is RK3_ImplicitSubstep for FullyCompressible levels and MidPoint otherwise.",
+      "evidence": [
+        {
+          "resource": "repo://Source/DataStructs/ERF_DataStruct.H#L1317-L1321",
+          "version": "repo-lines-v1:sha256:b2a518fe2356b41865dc80eb17a793d180cd4215df845b6ac9da42a3a30faf85:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjI3M2ZiOGE2ODg5OWIyNDUwMjFkM2U2ZTlmMTJjMTA1YzI1MDNkMjNkMTUxMGJmMDRhNGI5ZmEzZjE1MGFiMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTZiMDQ0OTE0Njk3MjJlODM2M2E5NGU0MDQ0NTM4ZTAxM2EyYTIxN2UzNmIxZTU2OGJhNjBhY2I3YjRjOGYyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTMwZjBlODRmYTdjMzE4ZmIwNzFkMTRkNTc0OGI5NWE2OWRhNGViMWM2OWNmNDI3Mzg0OTBhZDFkN2IwYmIzMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWU4ZTYxZWZhMTM2ZTcwMmVjZTZiZWExY2U2NjQ1ODFjYzVlYTdkMjYwNWY0NWU3OGNlMjRjYzdkZGE4NjA4NCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_ba1475a3517d4326b6c81fd4eb83866d",
+      "statement": "The acoustic substep off-centering beta_s defaults to 0.1 for implicit substepping and is -1 (fully explicit) otherwise.",
+      "evidence": [
+        {
+          "resource": "repo://Source/DataStructs/ERF_DataStruct.H#L3076-L3076",
+          "version": "repo-lines-v1:sha256:8a38775ef2f0b437685ff55b5f625de258ab14ba40361a3e3d1667ea9e6809f4:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGEzODc3NWVmMmYwYjQzNzY4NWZmNTViNWY2MjVkZTI1OGFiMTRiYTQwMzYxYTNlM2QxNjY3ZWE5ZTY4MDlmNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGEzODc3NWVmMmYwYjQzNzY4NWZmNTViNWY2MjVkZTI1OGFiMTRiYTQwMzYxYTNlM2QxNjY3ZWE5ZTY4MDlmNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzRlNTY4NWFhYjVmNzAwY2M1ODI1NTI2NWJhZTdkZWY2MzcxMDMyNWE0ZDVkM2FjYjA5ZmVlMjcyZjM2NmFlZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjBkNjQ2MDhlM2UyM2YzZjkzNGU2NzFmZGFlMTJjZTIyZTVhMTc2Yzg5NTkxNDhhOWIwOWFhZTQwYjM2OTZlMyJ9"
+        },
+        {
+          "resource": "repo://Source/TimeIntegration/ERF_TI_substep_fun.H#L22-L40",
+          "version": "repo-lines-v1:sha256:c83eeeb377d5c6fe05bf3a2de7be6bda3adb73840455756d562cac672f5ef7da:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ0NmVjYjY5ZjUwOWZjNWY1MWY2ZjU1YjZkMTY4NzI3YjBlYTBlOTdmMjI0NjM3ZTg0ZjNlZTcxMmEyMDIyYzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJjMmUyMDc4NTE1NDAxNzYyZWNmNzQ5M2M1MzQzNTE1NzNiNjQyZjUxMmNmNmUzZWE0OGM5NDgxZjg4NTgyMDMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_83bbe70b1bc0419b9550f336bdf65a55",
+      "statement": "Each acoustic substep dispatches to erf_substep_MT for moving terrain, erf_substep_T for terrain-fitted VariableDz meshes, and erf_substep_NS otherwise.",
+      "evidence": [
+        {
+          "resource": "repo://Source/TimeIntegration/ERF_TI_substep_fun.H#L214-L256",
+          "version": "repo-lines-v1:sha256:e2bd623ed4e470f6a2660eae4c97ea6fe72d5d26e5675404a7266c99c85dd4cd:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU3MzU0NjAzMzBiZTRjNjgxMjIyMjJlZjc1OWI2MDlkZjE2NDkyNWE4OWRlOTEyZDA0NmRjY2EyMzJhMTg5OWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjliNjZiMWVkYzk2ZTVlZjAyOGE4NDk5MzkxNWUwZmQ2MWU1ZGE0MTU2MDQxMGJkNmQ1NDdlNmZhOTdkMDE3OGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFlNDFmODU4ZDQyYjJmNzRjOTg4NjY4NjgzNjU0N2M2OGRhNTAzN2EzZWZiMmVjY2Q1ODA4MzFhMWY4NGNiNTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2e5b559a02764f3c95a99dd3fddf1950",
+      "statement": "The acoustic substep ratio is at least 4 and is rounded up to an even number when force_stage1_single_substep is set, otherwise to a multiple of 6.",
+      "evidence": [
+        {
+          "resource": "repo://Source/TimeIntegration/ERF_ComputeTimestep.cpp#L1150-L1172",
+          "version": "repo-lines-v1:sha256:61f3289c3e7b53389fb5a84bace20ca18d36390d82a9400a5684d441dfe99835:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMyYjRlMDYyNjZmMzk3NWE1YmMyYzVkNzY4NzZjZjYwMWZlZWVmNGZlNWEwOTcyNWZiOTY2MDQ4MzYwMzcwZWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUwOWM4NjA3MDRlYmViMDIyZDBlOTIwNjRkYmZkNzA2ZjUzZWQ0Nzc3YWVjNjM2MzEwOTRmZTUxZjZiYmNkOTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE5NGY3MGQwMTY2MjdmNTFmMmYyMWMzNTZkZjg2NTk1MTJiZjc2NGNkZTdiNTc4Y2IxM2QxMTVkNmJhN2NjM2QifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c8ff6b004e1341c998542fbc7024739f",
+      "statement": "On non-compressible levels the no-substep update ends by projecting the momenta (or the thin-body projection when thin-body forcing is present).",
+      "evidence": [
+        {
+          "resource": "repo://Source/TimeIntegration/ERF_TI_no_substep_fun.H#L296-L306",
+          "version": "repo-lines-v1:sha256:b2c4c27ce2af6f08303dd24cccccd7b325f0426cc959af8a95e0af07238c4100:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVkOTU2NjQ3NDQ2MWMxY2M0Njk3Y2VjYjc1ZjcwMmNmZTdiNjNkYTE4MWE2NWM4ZTExMDhhM2RkY2Q5ZjdmMjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzNTQ5Mjg1MDI0OTZkYjU0ZDE4MzllNjA3YWY1ZWE5YmRjNDAxMTdjZjg2YWUwMzY5Y2JjNjRhNTE5M2M1MjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFkOWUxMjU0NjQyNTU3NmQzZGVhZThjOWI5ZGJmMTI4ZDVkNmRkYWY1ZDdmZTg1NzkzNDkyN2RlZmZhM2I5ZGQifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-02T20:48:38.594Z"
+  }
+}
