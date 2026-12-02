@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:58f27c2ad10a9bf17bbf183d7e97edff3a6410c348c4604648eef0a6db7ae406",
+  "claims": [
+    {
+      "id": "claim_b63e234e4c45441cb877bb2a5b166cad",
+      "statement": "Regression tests default to 2 MPI ranks (ERF_TEST_NRANKS), fcompare tolerances of 2e-10 relative and absolute, gold files in Tests/ERFGoldFiles and extra inputs in Tests/test_files.",
+      "evidence": [
+        {
+          "resource": "repo://Tests/CMakeLists.txt#L1-L30",
+          "version": "repo-lines-v1:sha256:d859ac70e2fa3df6cd53b12d6c52eed5d0e1590ba9a617eccc26b37b30659aaa:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5OGI5ZWM3ZTJmNzk4ZjgxOGNlMDA3ZjFjNmQyNDQzOTI3ZTQ0Y2QwNzRkOTA4NDE4N2RhNjk2Mjk2MGQxODMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkzODQ1NmZiNDM1ZWQwZmM3ZTM1NTc3ODkxNjZlMWYxOTRkMGQ2YTYwYTBhMWE0NzZjMzRjMTM3ZWYyN2Q2YzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxNWRkZmZmMDdlNDQxNGMyNzEwZDU2ZDNjNDlhMzBmNzM0ZjlkNDBmZjkxMTYyMTU2YWZkNDUxMDJiNGQ4NWEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ce9cfdfefd5447c88d654e98c2661900",
+      "statement": "add_test_r runs erf_exec on the test's .i deck and then fcompare against the gold plotfile with --abort_if_not_all_found and configurable tolerances, with a 600 s timeout and the regression label, failing at configure time if required variables are empty.",
+      "evidence": [
+        {
+          "resource": "repo://Tests/ERFTestHelpers.cmake#L147-L203",
+          "version": "repo-lines-v1:sha256:069a935cce90e68ddbb989189a8ef546c3f8cf4d749571ba146edec69dc85841:eyJzZWxlY3RlZExpbmVDb3VudCI6NTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3N2E0ZjQ2ODY0NTkzNzU3NzYyNjdjZGRkOGFkMzE5OWZmMTM1NzliZTA1YzRmYmM1ODM5ZTVkYjgwZDg3YjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE3MWNhZTkxMDMyNzNmY2E0YzE4N2JlZjk3NzFkNDFkYjk3YzU3Mjg1ZTgxNjFhZTg3ODVlZjUxZmMyYTIwY2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlmNWJlNjQxNTBhYzRmYWYwMTJmOWExYjBkODY0MmRmYWExYmMyMTIyYWEyYzJkMWM2ZWUzNzBkOGE4OTUxNTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM2ZmQxOTlkMGVmZTJmOWIxYWZmNjAyN2RhMjRiMDQzMGU5OGI0ZWZmNjMyYzQ3MDNmOGFjMDE0N2RjZGFiNWYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4cb392b21dcc42628919c2956949bc3d",
+      "statement": "setup_test copies the test's input directory into the build tree, sets the gold path to the gold directory named after the test, and runs fcompare on a single rank.",
+      "evidence": [
+        {
+          "resource": "repo://Tests/ERFTestHelpers.cmake#L86-L111",
+          "version": "repo-lines-v1:sha256:e0efd4307a30a525426eea59d88d069e2fbbba54e038703eb0ce5fa30f9818b5:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhiZjFkNmJkZWZlM2Y1NWEyZjBkY2VmNmE2MDcxODk5MDZhMTBiYWQxNjA0NDUzNzY2MTFiZDJkMWUzZjJmMmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM5OTFjYTg4OTgwMmZiOTU0ZjQyNzliMWMwZmQ2NWI5OTA5ZmYxYWU4NDVmYjAzOTY0ZTYwNmMyMTVmZTVjYjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc4OTc2YTk2YTU3YTllOTEzOWY5YjIyZDAwNWY2MzIyMWJjZWNkMDRiNTdjMjkyMDE5ZDk5NDU0MmE2MTk1MzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE4ZWJjOWM1OTliZGQ5OWNiODI2YzJjYzViODU4MDdkYmUyZDI5Mjg2ZjVlYmUxYzhmMzE3Y2MyZDliM2ZmOTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f7148bf0600042589f1a4d7e302c90e3",
+      "statement": "The general test helpers live in ERFTestHelpers.cmake, separate from CTestList.cmake, so a parent project can include them.",
+      "evidence": [
+        {
+          "resource": "repo://Tests/CTestList.cmake#L1-L10",
+          "version": "repo-lines-v1:sha256:ce26b79b8d0a03795742c1e647c4c773df515c9da7613d701e595ff7588e4ce4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJlYzFkMzg1ZWU3ZmE0MDliZTBjOWU5YTE0YzJhMzY4YzVhMTBjNWI5Y2NiN2UwNjA4MzNkZGJjMTZmOTQ5NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI1ZDJkYWM4ODQzMjg0ZDUyODYwMmU5ZjVjMmQ3ZjQzMDVmMmU5OWQyNGZkZWM4MGNlM2JkMGE1OTJkYzA0NWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRmNmJhZjAzZTk4YWFlOGEyZDZjNWNmMzg5ODZmNWI4MzE1NGUyZDU1YzBiYWMyMTI1YmE0NDllZmY2MmQzYTgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f35b6881ccb44e359767d54e75e74043",
+      "statement": "Unit tests are built into erf_unit_tests and registered with gtest_discover_tests under the unit label by default.",
+      "evidence": [
+        {
+          "resource": "repo://Tests/Unit/CMakeLists.txt#L40-L110",
+          "version": "repo-lines-v1:sha256:1826b60c0e7b077862f3c198b2f676cef7961b4054e5f0ce4b3a06cd827f2e98:eyJzZWxlY3RlZExpbmVDb3VudCI6NzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ1ZDVmZjM1ZWUyMjljNzdhMmNhNWJlMDI0ZTZhYjdjNTQ3MDdlMTc1YjBlM2VkNzkyNWNlMDBmODg2MmJmMzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiYjllNDRlYTJkMDE0NTk1ZDBhYTAwNjQxMTQzYWM3YzlkNTAyN2EyMjQ3NGMyYThiNTMyNzJlZGQ4MTkxOTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVjY2I1OTc1NTFkZGY2NDNjYmFmMzNmZTljMzM2OWRlZGJlNmEwMzI0NmVlOWIwNWM5MTIzZGFkNTA3ZDZiMjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY0ZGMzMGFjNDcxZjJmYmQ1MThkYTUzNmIxOTI2ZTNhZDJkZmFhMjhlYmU0NzEwNGE1MzlhZjQ1M2FiODQ4OWMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d5503dfbcf364f5286c10718599c9a8f",
+      "statement": "A shuffle-and-repeat run of the unit tests is registered to detect order dependence.",
+      "evidence": [
+        {
+          "resource": "repo://Tests/Unit/CMakeLists.txt#L675-L690",
+          "version": "repo-lines-v1:sha256:564f1c4ac052b78b934b6d13ee2ca5316fefbcc6d077ae92c27365276d0fb0bc:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyZDYyZDIzOGFkNDA2MzM0MTJiODlmN2U5MTZlMWQzYWE0ZDExZmM5ODU5NjhlZjM3ZGE4YzRiYzA3Mjk5ZmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjViNDZjOGRmMTAwYmVmYjA2NjJlOWMxZGFkZDllZjk3ZDVkYTNhOWMwMDk0NGYzMjViNDljMWU2ZWU3YzcwYjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU2OTM3NTJhYTdjYzUyZjcyM2Q1ZjVkNDcyNjllZGY1ZTJkYTRhYzljYmRlZjk3Yjg3ZmYzZjU3OWZmYmZiOTQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_92d41fb8fabe48d9a43c90def2ea5774",
+      "statement": "Nightly regression tests use the AMReX regression-testing framework with GNU Make builds (useCmake = 0, TEST=TRUE USE_ASSERTION=TRUE).",
+      "evidence": [
+        {
+          "resource": "repo://Tests/Nightly/ERF-tests-cpu-only.ini#L1-L20",
+          "version": "repo-lines-v1:sha256:40d51001a5244c09a6e3b631aa507132e3f7c940e8ce0ec944939285b63340e9:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM0M2I1NWNiMTQ4NWZlNTNiMzUwNzUyNjMxOWU0NzA1MWVmOWY3MTExYzVjMjQ2NGJhZDY5MDgxMjA3MDc1OWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI5MzMxYjJhOTY5Mjc1MGMzN2JmNTRmMDVkMTgzMDQ0OGY2MmU2ZjI5ZjA4NDFiMjY3ZTkzYjA1ODA0ZDQ3ZGMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f54207a0aa514ba190bbe80145b0d4a2",
+      "statement": "add_test_restart_abort registers tests that expect a restart to fail with a specific message.",
+      "evidence": [
+        {
+          "resource": "repo://Tests/ERFTestHelpers.cmake#L210-L263",
+          "version": "repo-lines-v1:sha256:6272b7fb88eb1d3e0ca7e81e3346d25659a6e946b4dc954f7d054666bb1758cb:eyJzZWxlY3RlZExpbmVDb3VudCI6NTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0NTZkMGYzZjgwNDcwMzYyOTk2OTIwMTAyNDljYzViNDAyYmI1N2Y2ZjJiY2NkNTc4Y2Y3ZmVlZDFlYzA3ZmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU3NTk5NzY0MDcxOGUxZmE3MDE3YmJkMWEwNDFkZmMxODQxOTZkYTI1OWY5MDUyMzgwNGE3YTVmMDhlYjg0YWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBjZGY4ZDg5N2M5NmQzNTM3OGQ4NDk3NGNiY2RlMTI0Yzg5NDAwMzdkYjU4ZGJkYzU4NWM2ODk4ZjlhZWNmNjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE5NzU1ODRlOTZjNTUxYjIzMmJlOTIwYzIzMzUyNGVlZWRjYWZiMjYyODcwNGY1YjgxODg5MzJjZThhNDQxYTcifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-02T20:48:38.594Z"
+  }
+}
