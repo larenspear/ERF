@@ -4425,9 +4425,17 @@ ERF::Interp2DArrays (int lev, const BoxArray& my_ba2d, const DistributionMapping
     for (auto* field_lev : {&sst_lev, &tsk_lev}) {
         if (!(*field_lev)[lev-1][0] && !(*field_lev)[lev][0]) { continue; }
 #ifdef ERF_USE_NETCDF
-        double time_since_start_low = t_new[0] + (start_time - start_low_time);
-        int n_time_old = static_cast<int>(time_since_start_low /  low_time_interval);
-        int ntimes_to_interp = std::min(n_time_old+3, static_cast<int>((*field_lev)[lev-1].size()));
+        int n_time_old = 0;
+        int ntimes_to_interp = static_cast<int>((*field_lev)[lev-1].size());
+        if (solverChoice.init_type != InitType::Metgrid) {
+            // For wrflowinp, level 0 lazily loads a sliding window around t_new[0]
+            // and ERF::timeStep fills later slices via update_sst_tsk + Interp2DTimeSlice.
+            // For Metgrid, level 0 loads all met_em SST/TSK slices upfront and never calls
+            // update_sst_tsk, so interpolate every loaded slice onto lev here.
+            double time_since_start_low = t_new[0] + (start_time - start_low_time);
+            n_time_old = std::max(0, static_cast<int>(time_since_start_low / low_time_interval));
+            ntimes_to_interp = std::min(n_time_old+3, static_cast<int>((*field_lev)[lev-1].size()));
+        }
 #else
         // TODO: Fix if SST/TSK is provided without NETCDF
         int n_time_old       = 0;

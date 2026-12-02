@@ -2699,11 +2699,20 @@ SurfaceLayer::fill_tsurf_with_sst_and_tsk (const int& lev,
 
         auto t_surf_arr = t_surf[lev]->array(mfi);
 
+        if (!m_sst_lev[lev][n_time_lo] || !m_sst_lev[lev][n_time_hi]) {
+            amrex::Abort("SurfaceLayer::fill_tsurf_with_sst_and_tsk: null SST MultiFab at level " +
+                         std::to_string(lev) + " for time slice " + std::to_string(n_time_lo) +
+                         "/" + std::to_string(n_time_hi));
+        }
         const auto sst_lo_arr = m_sst_lev[lev][n_time_lo]->const_array(mfi);
         const auto sst_hi_arr = m_sst_lev[lev][n_time_hi]->const_array(mfi);
 
         // TSK carries the SST from the low file over water (update_sst_tsk), so it is
         // interpolated in time between the same two slices as the SST.
+        if (use_tsk && !m_tsk_lev[lev][n_time_lo]) {
+            amrex::Abort("SurfaceLayer::fill_tsurf_with_sst_and_tsk: null TSK MultiFab at level " +
+                         std::to_string(lev) + " for time slice " + std::to_string(n_time_lo));
+        }
         const auto tsk_lo_arr = (use_tsk) ? m_tsk_lev[lev][n_time_lo]->const_array(mfi) :
                                             Array4<const Real> {};
         const auto tsk_hi_arr = (use_tsk && m_tsk_lev[lev][n_time_hi]) ?

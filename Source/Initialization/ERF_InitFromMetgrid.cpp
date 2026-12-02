@@ -339,6 +339,14 @@ ERF::init_from_metgrid (int lev)
                 final_bdy_time = NC_epochTime[itime];
                 Print() << "final_bdy_time is " << std::setprecision(timeprecision) << final_bdy_time
                         << " from metgrid file but note that time variable in simulation is elapsed time" << std::endl;
+                // Metgrid supplies SST/SKINTEMP on the same time axis as the met_em files.
+                // Without setting the low-file clock, SurfaceLayer::fill_tsurf_with_sst_and_tsk
+                // sees the default final_low_time = -1 and clamps to the last slice from t = 0.
+                if (nc_low_file.empty()) {
+                    start_low_time    = start_bdy_time;
+                    final_low_time    = final_bdy_time;
+                    low_time_interval = bdy_time_interval;
+                }
             }
         } // lev==0
 
@@ -768,6 +776,12 @@ ERF::init_from_metgrid (int lev)
             Print() << "start_bdy_time = " << start_bdy_time << std::endl;
             Print() << "final_bdy_time = " << final_bdy_time << std::endl;
             Print() << "bdy_time_interval = " << bdy_time_interval << std::endl;
+
+            if (nc_low_file.empty()) {
+                start_low_time    = start_bdy_time;
+                final_low_time    = final_bdy_time;
+                low_time_interval = bdy_time_interval;
+            }
 
             bdy_data_xlo.clear();
             bdy_data_xhi.clear();
