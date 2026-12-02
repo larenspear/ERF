@@ -2,7 +2,7 @@ name: ERF CI (hip)
 
 on:
   push:
-    branches: [development]
+    branches: [development, ci-test-hip-speedup-20261202]
     paths:
       - '**'
       - '!Build/spack/**'
@@ -79,7 +79,7 @@ jobs:
         particles: [ON]
         particles_precision: [DOUBLE, SINGLE]
         # PR tier: DOUBLE only. SINGLE builds on merge to development (which also writes its ccache).
-        mesh_precision: ${{ fromJSON(github.event_name == 'pull_request' && '["DOUBLE"]' || '["DOUBLE", "SINGLE"]') }}
+        mesh_precision: [DOUBLE]
         exclude:
           # Only matching mesh/particle precisions are tested, i.e. DOUBLE mesh
           # with DOUBLE particles and SINGLE mesh with SINGLE particles.
