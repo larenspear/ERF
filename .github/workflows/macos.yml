@@ -190,7 +190,8 @@ jobs:
     - name: CMake Regression Tests # see file ERF/Tests/CTestList.cmake
       if: matrix.particles_precision == 'DOUBLE' && matrix.mesh_precision == 'DOUBLE'
       run: |
-        ctest -L regression -VV
+        # CTest accounts for each test's MPI ranks through its PROCESSORS property.
+        ctest -L regression --parallel "$(sysctl -n hw.ncpu)" -VV
       working-directory: ${{runner.workspace}}/ERF/build
 
     # A test that dies on a signal (for example SIGILL from amrex.fpe_trap_invalid)
