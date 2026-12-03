@@ -11,25 +11,19 @@ name: CancelStaleCI
 # behind it. The erf-model org is capped at 20 concurrent jobs, so this is
 # the normal case rather than the rare one.
 #
-# Cancelling over the API needs a single runner slot and does not have that
-# problem.
+# Running on pull_request_target gives base-repo actions: write without
+# needing separate PostPR/PRSync noop beacon workflows (saving a runner slot
+# on every PR sync/close). This workflow never checks out or executes PR code;
+# all fork-supplied values are handled as data in github-script.
 #
 # The cancellation rule is monotonic: an event may only cancel runs created
 # BEFORE it, never after. So under a backed-up queue the canceller for an
 # older commit can leave stale work behind for the next canceller, but it can
-# never kill a newer commit's CI. Everything here runs with fork-supplied
-# values (branch names in particular can contain shell metacharacters), so
-# the logic lives in github-script where the payload is data, not shell text.
+# never kill a newer commit's CI.
 
 on:
-  workflow_run:
-    # "requested" fires when the beacon run is *created*, so this workflow
-    # queues immediately instead of waiting for the noop beacon to win a
-    # runner slot first -- under saturation that would be two trips through
-    # the queue. It also does not fire on manual re-runs of old beacons.
-    workflows: [PostPR, PRSync]
-    types:
-      - requested
+  pull_request_target:
+    types: [synchronize, closed]
 
 permissions:
   contents: read
@@ -48,29 +42,35 @@ jobs:
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         with:
           script: |
-            const trigger = context.payload.workflow_run;
-            const isClose = trigger.name === 'PostPR';
+            const pr = context.payload.pull_request;
+            const isClose = context.payload.action === 'closed';
 
-            if (!trigger.head_repository) {
+            if (!pr || !pr.head || !pr.head.repo) {
               // The fork can be deleted between the event and this run; with
               // no way to pin the runs to a source repo, cancel nothing.
-              core.warning('Triggering run has no head repository; not cancelling anything.');
+              core.warning('Pull request has no head repository; not cancelling anything.');
               return;
             }
 
-            const sourceRepoId = trigger.head_repository.id;
-            const sourceOwner  = trigger.head_repository.owner.login;
-            const branch       = trigger.head_branch;
-            const triggerSha   = trigger.head_sha;
-            const cutoff       = new Date(trigger.created_at);
+            const sourceRepoId = pr.head.repo.id;
+            const sourceOwner  = pr.head.repo.owner.login;
+            const branch       = pr.head.ref;
+            const triggerSha   = pr.head.sha;
+
+            // Use this workflow run's own created_at as the monotonic cutoff so
+            // we never cancel runs created after this event was queued.
+            const { data: selfRun } = await github.rest.actions.getWorkflowRun({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              run_id: context.runId,
+            });
+            const cutoff = new Date(selfRun.created_at);
 
             if (isClose) {
               // A close event can be arbitrarily stale by the time it gets a
               // runner: the PR may have been reopened, or the fork branch
               // reused for a new PR. Re-read the PR state now and stand down
-              // if anything from this fork+branch is open again. (The
-              // monotonic cutoff below already protects a genuinely new PR's
-              // runs, but not a reopened PR's still-queued original runs.)
+              // if anything from this fork+branch is open again.
               const prs = await github.paginate(github.rest.pulls.list, {
                 owner: context.repo.owner,
                 repo: context.repo.repo,
@@ -78,19 +78,17 @@ jobs:
                 head: `${sourceOwner}:${branch}`,
                 per_page: 100,
               });
-              if (prs.some(pr => pr.head.repo && pr.head.repo.id === sourceRepoId)) {
+              if (prs.some(openPr => openPr.head.repo && openPr.head.repo.id === sourceRepoId)) {
                 core.info(`A PR from ${sourceOwner}:${branch} is open again; not cancelling anything.`);
                 return;
               }
-              core.info(`PR closed -- cancelling unfinished runs for ${sourceOwner}:${branch} older than this event`);
+              core.info(`PR #${pr.number} closed -- cancelling unfinished runs for ${sourceOwner}:${branch} older than this event`);
             } else {
-              core.info(`New commit ${triggerSha} on ${sourceOwner}:${branch} -- cancelling older unfinished runs`);
+              core.info(`PR #${pr.number} synced to ${triggerSha} on ${sourceOwner}:${branch} -- cancelling older unfinished runs`);
             }
 
-            // Only these may ever be cancelled. The beacons (PostPR, PRSync)
-            // are deliberately absent -- stale ones are 15-second noops --
-            // and so is everything else: this mechanism must not be able to
-            // touch deployment, cache-maintenance, or manually dispatched
+            // Only these may ever be cancelled; this mechanism must not be able
+            // to touch deployment, cache-maintenance, or manually dispatched
             // runs. A new CI workflow must be added here to be covered.
             const allowedPaths = new Set([
               '.github/workflows/ci.yml',
