@@ -3,7 +3,7 @@ name: ERF CI
 # MPICH on merge only, not PR
 on:
   push:
-    branches: [development]
+    branches: [development, ci-test-parallel-reg-20261203]
     paths:
       - '**'
       - '!Build/spack/**'
