@@ -2,10 +2,14 @@ name: Spack containers
 
 # Runnable ERF images on GHCR from the Spack recipe in Build/spack: Spack installs ERF
 # with MPICH, NetCDF and HDF5, Noah-MP, RRTMGP, FFT and particles for x86_64_v3 and pushes
-# the runtime closure as image layers on a base image. Tags: development and the latest
-# release, rebuilt weekly, plus <tag>-<build date>, which never moves. A release tag
-# builds that release. The first push creates the package private; make
-# ghcr.io/<owner>/erf public once in the package settings.
+# the runtime closure as image layers on a digest-pinned base image. erf is the CPU image
+# on Ubuntu 24.04; erf-cuda is the same stack built for CUDA sm80 on NVIDIA's Ubuntu 24.04
+# runtime image, which supplies the CUDA libraries. Both bases carry glibc 2.39 so a site's
+# Cray MPICH (requiring glibc 2.38 on Polaris and Perlmutter) can be bound in for
+# multi-node runs. Tags: development and the latest release, rebuilt weekly, plus
+# <tag>-<build date>, which never moves. A release tag builds that release. The first push
+# creates a private package; make ghcr.io/<owner>/erf and erf-cuda public once in the
+# package settings.
 
 on:
   schedule:
@@ -15,14 +19,14 @@ on:
   workflow_dispatch:
     inputs:
       spec:
-        description: build this one spec instead of the image list
+        description: one spec instead of the image list (root +cuda selects erf-cuda; cuda_arch=80 and ^mpich~cuda required)
         default: ""
       tag:
-        description: image tag for that spec (empty = the version the spec names)
+        description: image tag for that spec (empty = the version the spec names, with -sm80 for CUDA)
         default: ""
       base_image:
-        description: base image for the Spack layers (may be pinned by digest)
-        default: "ubuntu:22.04"
+        description: base image override for CPU Spack layers (empty = digest-pinned ubuntu:24.04)
+        default: ""
 
 permissions:
   contents: read
@@ -35,7 +39,16 @@ env:
   # The Spack and spack-packages refs of gcc-rrtmgp.yml, which fills the build cache read here.
   SPACK_REF: cd657f2c90770f5722715f6a0f95d7a5a359359b
   PACKAGES_REF: fa11df3be41f58bac19b73346422e06b103ee5b5
-  IMAGE_OPTIONS: "+netcdf +noahmp +rrtmgp +fft +particles ^mpich"
+  # ^mpich~cuda: the image MPI is not CUDA-aware. The plan check rejects +cuda.
+  IMAGE_OPTIONS: "+netcdf +noahmp +rrtmgp +fft +particles ^mpich~cuda"
+  # Base images are pinned by digest for reproducibility; update digests intentionally.
+  CPU_BASE: ubuntu:24.04@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391
+  # The toolkit installed on the runner and the base image must carry the same CUDA release.
+  CUDA_VERSION: "12.8"
+  CUDA_BASE: nvidia/cuda:12.8.1-runtime-ubuntu24.04@sha256:ebef3c171eeef0298e4eb2e4be843105edf3b8b0ac45e0b43acee358e8046867
+  CUDA_ARCH: "80"
+  # The plan check fails if erf, amrex, or kokkos is not compiled with this GCC.
+  GCC_VERSION: "12"
 
 jobs:
   plan:
@@ -56,32 +69,79 @@ jobs:
         env:
           ONE_SPEC: ${{ inputs.spec }}
           ONE_TAG: ${{ inputs.tag }}
+          CPU_BASE_OVERRIDE: ${{ inputs.base_image }}
           REF_TYPE: ${{ github.ref_type }}
           REF_NAME: ${{ github.ref_name }}
+          SHA: ${{ github.sha }}
         run: |
           python3 - <<'PY' > matrix.txt
           import datetime, json, os, re
           from pathlib import Path
 
           options = os.environ["IMAGE_OPTIONS"]
-          def image(version):
-              return {"spec": f"erf@{version} {options}", "tag": "development" if version == "develop" else version}
+          cpu_base = os.environ["CPU_BASE_OVERRIDE"].strip() or os.environ["CPU_BASE"]
+          cuda, cuda_base, arch = os.environ["CUDA_VERSION"], os.environ["CUDA_BASE"], os.environ["CUDA_ARCH"]
+          sha = os.environ["SHA"]
+
+          def tag_of(version):
+              return "development" if version == "develop" else version
+
+          # Development images build the commit that triggered the run, not the branch tip
+          # at the moment Spack clones it. A release builds its checksummed tarball.
+          def erf_version(version):
+              return f"git.{sha}=develop" if version == "develop" else version
+
+          def cpu(version):
+              return {"spec": f"erf@{erf_version(version)} {options}", "tag": tag_of(version),
+                      "image": "erf", "base": cpu_base, "cuda": "", "max_gb": 2}
+
+          # 8 GB on disk upper bound; pruning static ERF archives keeps it well below this,
+          # while an accidental Spack-built CUDA toolkit layer pushes it over 10 GB.
+          def gpu(version):
+              return {"spec": f"erf@{erf_version(version)} +cuda cuda_arch={arch} {options} ^cuda@{cuda}",
+                      "tag": f"{tag_of(version)}-sm{arch}", "image": "erf-cuda", "base": cuda_base,
+                      "cuda": cuda, "max_gb": 8}
+
+          def root_section(spec):
+              return spec.split("^", 1)[0]
+
+          def root_has_cuda(spec):
+              return any(re.search(r"(?:^|\+)cuda(?:$|[+~])", token) for token in root_section(spec).split())
+
+          def mpich_tilde_cuda(spec):
+              return re.search(r"\^mpich(?:@[^\s^]+)?~cuda(?:\s|$|[+~])", spec) or \
+                  re.search(r"\^mpich(?:@[^\s^]+)?\s+~cuda(?:\s|$)", spec)
 
           if os.environ["ONE_SPEC"]:
-              spec = os.environ["ONE_SPEC"]
+              spec = os.environ["ONE_SPEC"].strip()
+              if re.match(r"erf@develop\b", spec):
+                  spec = re.sub(r"^erf@develop\b", f"erf@git.{sha}=develop", spec, count=1)
               version = re.match(r"erf@([^\s+~^%]+)", spec)
-              tag = os.environ["ONE_TAG"] or (version.group(1) if version else "")
+              inferred = tag_of(version.group(1).split("=")[-1]) if version else ""
+              named = os.environ["ONE_TAG"].strip()
+              if not mpich_tilde_cuda(spec):
+                  raise SystemExit("pin ^mpich~cuda; this image's MPI is not CUDA-aware")
+              if root_has_cuda(spec):
+                  archs = [token.split("=", 1)[1] for token in root_section(spec).split() if token.startswith("cuda_arch=")]
+                  if archs != [arch]:
+                      raise SystemExit(f"a CUDA image must set cuda_arch={arch} on the root spec, not {archs or 'an implicit arch'}")
+                  if not re.search(r"(?:^|\s)\^cuda(?:@|\s|$)", spec):
+                      spec += f" ^cuda@{cuda}"
+                  tag = named or (f"{inferred}-sm{arch}" if inferred else "")
+                  images = [{"spec": spec, "tag": tag, "image": "erf-cuda", "base": cuda_base, "cuda": cuda, "max_gb": 8}]
+              else:
+                  tag = named or inferred
+                  images = [{"spec": spec, "tag": tag, "image": "erf", "base": cpu_base, "cuda": "", "max_gb": 2}]
               if not tag:
                   raise SystemExit("the spec names no version; pass a tag")
-              images = [{"spec": spec, "tag": "development" if tag == "develop" else tag}]
           elif os.environ["REF_TYPE"] == "tag":
-              images = [image(os.environ["REF_NAME"])]
+              images = [cpu(os.environ["REF_NAME"]), gpu(os.environ["REF_NAME"])]
           else:
               # The newest release in the recipe's checksum table.
               recipe = Path("Build/spack/spack_repo/erf/packages/erf/package.py").read_text()
               releases = re.findall(r'\(\s*"(\d{2}\.\d{2})",\s*"[0-9a-f]{64}"', recipe)
               latest = max(releases, key=lambda v: tuple(int(x) for x in v.split(".")))
-              images = [image("develop"), image(latest)]
+              images = [cpu("develop"), cpu(latest), gpu("develop"), gpu(latest)]
           print("images=" + json.dumps(images))
           print("date=" + datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%d"))
           PY
@@ -89,14 +149,14 @@ jobs:
           cat matrix.txt >> "$GITHUB_OUTPUT"
 
   images:
-    name: image ${{ matrix.image.tag }}
+    name: ${{ matrix.image.image }}:${{ matrix.image.tag }}
     needs: plan
     permissions:
       contents: read
       packages: write
-    # Must match the base image's Ubuntu release (glibc).
+    # Binaries built on the runner (glibc 2.35) run in the Ubuntu 24.04 base images (glibc 2.39).
     runs-on: ubuntu-22.04
-    timeout-minutes: 300
+    timeout-minutes: 330
     strategy:
       fail-fast: false
       matrix:
@@ -105,16 +165,23 @@ jobs:
       SPEC: ${{ matrix.image.spec }}
       TAG: ${{ matrix.image.tag }}
       DATED_TAG: ${{ matrix.image.tag }}-${{ needs.plan.outputs.date }}
-      BASE_IMAGE: ${{ inputs.base_image || 'ubuntu:22.04' }}
+      SCRATCH_TAG: unchecked-${{ github.run_id }}-${{ matrix.image.tag }}
+      CHECKED_IMAGE: ${{ matrix.image.image }}:checked-${{ matrix.image.tag }}
+      BASE_IMAGE: ${{ matrix.image.base }}
+      CUDA: ${{ matrix.image.cuda }}
       GHCR_USER: ${{ github.actor }}
       GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
+      # AMReX's CUDA install script lives in the submodule.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          submodules: ${{ matrix.image.cuda != '' }}
           persist-credentials: false
 
       - name: Image name
-        run: echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/erf" >> "$GITHUB_ENV"
+        env:
+          IMAGE_NAME: ${{ matrix.image.image }}
+        run: echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/$IMAGE_NAME" >> "$GITHUB_ENV"
 
       - name: Free up disk space
         uses: ./.github/actions/free-space-ubuntu
@@ -126,42 +193,161 @@ jobs:
             cmake pkg-config
           sudo mkdir -p /opt/software && sudo chown "$(id -u):$(id -g)" /opt/software
 
+      - name: Install the CUDA toolkit
+        if: matrix.image.cuda != ''
+        run: |
+          Submodules/AMReX/.github/workflows/dependencies/dependencies_nvcc.sh "$CUDA"
+          echo "/usr/local/cuda/bin" >> "$GITHUB_PATH"
+          /usr/local/cuda/bin/nvcc --version | grep -q "release $CUDA," \
+            || { echo "::error::the runner's toolkit is not CUDA $CUDA"; exit 1; }
+
       - uses: spack/setup-spack@16b756799ede8b28951287f89bcd3fdb32ec1ca3 # v3.0.0
         with:
           spack_path: ${{ github.workspace }}/spack_install_dir
           spack_ref: ${{ env.SPACK_REF }}
           packages_ref: ${{ env.PACKAGES_REF }}
 
-      # Only build tools are externals: everything the executable needs at run time must be
-      # a Spack package, since only those become image layers.
+      # Only build tools and the CUDA toolkit are externals: everything else the executable
+      # needs at run time must be a Spack package, since only those become image layers.
+      # The build cache must not supply cuda: a cached toolkit becomes an image layer.
+      # ERF's git URL is this repository, so erf@git.<sha> resolves on a fork as well.
       - name: Register the recipe, the build tools, the build cache and the image registry
+        env:
+          REPOSITORY_URL: ${{ github.server_url }}/${{ github.repository }}.git
         run: |
           . spack_install_dir/share/spack/setup-env.sh
           spack repo add "$GITHUB_WORKSPACE/Build/spack/spack_repo/erf"
           spack config add "config:install_tree:root:/opt/software"
           spack config add "packages:all:target:[x86_64_v3]"
+          cat > erf-packages.yaml <<EOF
+          packages:
+            all:
+              prefer: ["%gcc@$GCC_VERSION"]
+            erf:
+              package_attributes:
+                git: $REPOSITORY_URL
+          EOF
+          cat > erf-concretizer.yaml <<'EOF'
+          concretizer:
+            reuse:
+              roots: true
+              from:
+              - type: local
+              - type: buildcache
+                exclude: [cuda]
+              - type: external
+          EOF
+          spack config add -f erf-packages.yaml
+          spack config add -f erf-concretizer.yaml
           spack compiler find
           spack external find --not-buildable \
             cmake gmake git python perl pkgconf autoconf automake libtool m4 bison flex
+          if [ -n "$CUDA" ]; then
+            spack external find --not-buildable cuda
+          fi
           spack mirror add --unsigned \
             --oci-username-variable GHCR_USER --oci-password-variable GHCR_TOKEN \
-            erf-buildcache oci://ghcr.io/${{ github.repository_owner }}/spack-buildcache
+            erf-buildcache "oci://ghcr.io/${GITHUB_REPOSITORY_OWNER}/spack-buildcache"
           spack mirror add --unsigned \
             --oci-username-variable GHCR_USER --oci-password-variable GHCR_TOKEN \
             erf-images "oci://$IMAGE"
+
+      # Fail fast before spending hours building the wrong thing: the toolkit must be the
+      # runner's external, amrex must carry the GPU variants, mpich must be ~cuda, and
+      # erf/amrex/kokkos must compile with the intended GCC.
+      - name: Concretize and check the plan
+        run: |
+          . spack_install_dir/share/spack/setup-env.sh
+          spack --color=never spec -I -l "$SPEC" | tee concretized.txt
+          spack spec --json "$SPEC" > concretized.json
+          python3 - <<'PY'
+          import json, os, re
+          nodes = json.load(open("concretized.json"))["spec"]["nodes"]
+          by_hash = {n.get("hash"): n for n in nodes}
+          by_name = {}
+          for n in nodes:
+              by_name.setdefault(n["name"], []).append(n)
+          cuda, toolkit, arch, gcc = (os.environ[k] for k in ("CUDA", "CUDA_VERSION", "CUDA_ARCH", "GCC_VERSION"))
+          problems = []
+          def compiler_of(node):
+              found = None
+              for edge in node.get("dependencies", []):
+                  virtuals = edge.get("virtuals") or edge.get("parameters", {}).get("virtuals") or []
+                  if "cxx" in virtuals or "c" in virtuals:
+                      dep = by_hash.get(edge["hash"], {})
+                      found = f"{edge['name']}@{dep.get('version', '?')}"
+                      if "cxx" in virtuals:
+                          return found
+              return found or "none"
+          def accepts_gcc(compiler):
+              return compiler == f"gcc@{gcc}" or compiler.startswith(f"gcc@{gcc}.")
+          for name in ("erf", "amrex", "kokkos"):
+              found = by_name.get(name, [])
+              if not found:
+                  problems.append(f"{name} is not in the plan")
+                  continue
+              for node in found:
+                  compiler = compiler_of(node)
+                  if not accepts_gcc(compiler):
+                      problems.append(f"{name} would compile with {compiler}, not gcc {gcc}")
+          for node in by_name.get("ekat", []):
+              compiler = compiler_of(node)
+              if not accepts_gcc(compiler):
+                  problems.append(f"ekat would compile with {compiler}, not gcc {gcc}")
+          mpich_tokens = re.findall(r"mpich@[^\s\]]+", open("concretized.txt").read())
+          if not mpich_tokens:
+              problems.append("mpich is not in the concretized spec")
+          for token in mpich_tokens:
+              pinned_off = "~cuda" in token or "cuda=False" in token or "cuda=false" in token
+              if "+cuda" in token or not pinned_off:
+                  problems.append(f"mpich is not ~cuda: {token}")
+          if cuda:
+              found = by_name.get("cuda", [])
+              if len(found) != 1:
+                  problems.append(f"{len(found)} cuda nodes in the plan")
+              else:
+                  if not found[0].get("external"):
+                      problems.append("cuda is not the runner's toolkit: Spack would build it or take a cached copy, which becomes an image layer")
+                  if not str(found[0]["version"]).startswith(toolkit):
+                      problems.append(f"cuda {found[0]['version']} is not the {toolkit} release the base image carries")
+              amrex = by_name["amrex"][0].get("parameters", {})
+              archs = [str(a) for a in amrex.get("cuda_arch", [])]
+              if not amrex.get("cuda") or arch not in archs:
+                  problems.append(f"amrex is not +cuda cuda_arch={arch}: cuda={amrex.get('cuda')} cuda_arch={archs}")
+          elif "cuda" in by_name:
+              problems.append("a CPU image depends on cuda")
+          for problem in problems:
+              print(f"::error::{problem}")
+          raise SystemExit(1 if problems else 0)
+          PY
 
       - name: spack install
         run: |
           . spack_install_dir/share/spack/setup-env.sh
           spack install --verbose --fail-fast "$SPEC"
 
+      # ERF installs static libraries (liberf_api.a, liberf_srclib.a) and CMake configs
+      # that are ~2 GB in CUDA builds and unused at runtime. Only ERF's own prefix is
+      # pruned; dependency prefixes stay intact for the build cache push below.
+      - name: Prune build-only files from the ERF runtime prefix
+        shell: bash
+        run: |
+          . spack_install_dir/share/spack/setup-env.sh
+          erf_prefix=$(spack location -i "$SPEC")
+          echo "ERF prefix before pruning: $(du -sh "$erf_prefix" | cut -f1)"
+          rm -rf "$erf_prefix/lib"/*.a "$erf_prefix/lib64"/*.a \
+            "$erf_prefix/lib/cmake" "$erf_prefix/lib64/cmake" \
+            "$erf_prefix/include"
+          echo "ERF prefix after pruning:  $(du -sh "$erf_prefix" | cut -f1)"
+
       # GHCR sometimes answers a manifest upload with 403; a repeat push only redoes the manifests.
-      - name: Push the dated image
+      - name: Push an unchecked image
+        id: scratch
         run: |
           . spack_install_dir/share/spack/setup-env.sh
           for attempt in 1 2 3; do
             if spack buildcache push --unsigned --without-build-dependencies \
-                 --base-image "$BASE_IMAGE" --tag "$DATED_TAG" erf-images "$SPEC"; then
+                 --base-image "$BASE_IMAGE" --tag "$SCRATCH_TAG" erf-images "$SPEC"; then
               exit 0
             fi
             echo "push attempt $attempt failed; retrying in 30 s"
@@ -169,57 +355,207 @@ jobs:
           done
           exit 1
 
-      # The source label links the package to this repository.
-      - name: Label the image
+      - name: Log in and pull the unchecked image
+        run: |
+          echo "$GHCR_TOKEN" | docker login ghcr.io -u "$GHCR_USER" --password-stdin
+          docker pull --quiet "$IMAGE:$SCRATCH_TAG"
+
+      # The source label links the package to this repository. NVIDIA's base image prints a
+      # banner before every command unless the entrypoint is cleared.
+      - name: Label the local image
         env:
           BUILDX_NO_DEFAULT_ATTESTATIONS: "1"
           SOURCE: ${{ github.server_url }}/${{ github.repository }}
           REVISION: ${{ github.sha }}
+          TITLE: ${{ matrix.image.image }}
         run: |
-          echo "$GHCR_TOKEN" | docker login ghcr.io -u "$GHCR_USER" --password-stdin
-          docker pull --quiet "$IMAGE:$DATED_TAG"
-          printf 'FROM %s\n' "$IMAGE:$DATED_TAG" | docker build --provenance=false \
+          printf 'FROM %s\nENTRYPOINT []\nCMD ["/bin/bash"]\n' "$IMAGE:$SCRATCH_TAG" | docker build --provenance=false \
             --label "org.opencontainers.image.source=$SOURCE" \
             --label "org.opencontainers.image.revision=$REVISION" \
             --label "org.opencontainers.image.version=$TAG" \
-            --label "org.opencontainers.image.title=erf" \
+            --label "org.opencontainers.image.title=$TITLE" \
             --label "org.opencontainers.image.description=ERF: $SPEC" \
-            -t "$IMAGE:$DATED_TAG" -
-          docker push --quiet "$IMAGE:$DATED_TAG"
+            -t "$CHECKED_IMAGE" -
 
+      # No GPU here. A CUDA executable is loaded against the toolkit's driver stub,
+      # which proves every other library resolves. It does not run the solver.
       - name: Run the image
         run: |
-          docker run --rm "$IMAGE:$DATED_TAG" erf_exec --help
-          docker run --rm "$IMAGE:$DATED_TAG" bash -c '
-            set -e
-            prefix=$(dirname "$(dirname "$(command -v erf_exec)")")
-            mkdir -p /tmp/run && cd /tmp/run
-            cp -r "$prefix/share/erf/examples/ScalarAdvDiff/." .
-            mpiexec -n 2 erf_exec inputs_advect_uniformU max_step=2 erf.plot_int_1=-1 erf.check_int=-1'
+          if [ -z "$CUDA" ]; then
+            docker run --rm "$CHECKED_IMAGE" erf_exec --help
+            docker run --rm "$CHECKED_IMAGE" bash -c '
+              set -e
+              prefix=$(dirname "$(dirname "$(command -v erf_exec)")")
+              mkdir -p /tmp/run && cd /tmp/run
+              cp -r "$prefix/share/erf/examples/ScalarAdvDiff/." .
+              mpiexec -n 2 erf_exec inputs_advect_uniformU max_step=2 erf.plot_int_1=-1 erf.check_int=-1'
+          else
+            mkdir -p stub && cp /usr/local/cuda/lib64/stubs/libcuda.so stub/libcuda.so.1
+            docker run --rm -v "$PWD/stub:/stub:ro" -e LD_LIBRARY_PATH=/stub "$CHECKED_IMAGE" bash -c '
+              set -e
+              missing=$(ldd "$(command -v erf_exec)" | grep "not found" || true)
+              if [ -n "$missing" ]; then echo "$missing"; exit 1; fi
+              erf_exec --help'
+          fi
+
+      - name: Check the image contract
+        env:
+          MAX_GB: ${{ matrix.image.max_gb }}
+          REVISION: ${{ github.sha }}
+        run: |
+          mkdir -p image-record
+          stub=()
+          if [ -n "$CUDA" ]; then stub=(-v "$PWD/stub:/stub:ro" -e LD_LIBRARY_PATH=/stub); fi
+          develop=0
+          case "$SPEC" in
+            *"=develop"*) develop=1 ;;
+          esac
+          if ! docker run --rm "${stub[@]}" "$CHECKED_IMAGE" erf_exec --describe-json > image-record/description.json 2> image-record/describe-stderr.txt; then
+            if [ "$develop" -eq 1 ]; then
+              echo "::error::development image did not write --describe-json"
+              cat image-record/describe-stderr.txt
+              exit 1
+            fi
+            echo "::notice::erf_exec --describe-json is not available in $SPEC"
+            cat image-record/describe-stderr.txt
+            rm -f image-record/description.json
+          fi
+          docker image inspect "$CHECKED_IMAGE" --format '{{json .Config.Entrypoint}}' > entrypoint.txt
+          docker run --rm "$CHECKED_IMAGE" true > no-op-output.txt
+          docker run --rm "$CHECKED_IMAGE" sh -c 'echo "${CUDA_VERSION:-}"' > cuda-in-image.txt
+          docker image inspect "$CHECKED_IMAGE" --format '{{.Size}}' > size-bytes.txt
+          docker image inspect "$CHECKED_IMAGE" --format '{{index .Config.Labels "org.opencontainers.image.revision"}}' > revision-label.txt
+          docker image inspect "$CHECKED_IMAGE" --format '{{index .Config.Labels "org.opencontainers.image.version"}}' > version-label.txt
+          python3 - <<'PY'
+          import json, os, pathlib, re
+          cuda, toolkit, spec, max_gb, revision, tag = (
+              os.environ[k] for k in ("CUDA", "CUDA_VERSION", "SPEC", "MAX_GB", "REVISION", "TAG"))
+          problems = []
+          entrypoint = pathlib.Path("entrypoint.txt").read_text().strip()
+          if entrypoint not in ("null", "[]"):
+              problems.append(f"the image has an entrypoint {entrypoint}; commands would not run as given")
+          output = pathlib.Path("no-op-output.txt").read_text()
+          if output:
+              problems.append("a no-op command printed output, so a banner would precede every run: " + output.strip().splitlines()[0])
+          in_image = pathlib.Path("cuda-in-image.txt").read_text().strip()
+          if cuda and not in_image.startswith(toolkit + "."):
+              problems.append(f"the base image carries CUDA {in_image or 'none'}, the toolkit is {toolkit}")
+          size_gb = int(pathlib.Path("size-bytes.txt").read_text()) / 1e9
+          if size_gb > float(max_gb):
+              problems.append(f"the image is {size_gb:.1f} GB on disk, over its {max_gb} GB budget")
+          labeled = pathlib.Path("revision-label.txt").read_text().strip()
+          if labeled != revision:
+              problems.append(f"revision label is {labeled or 'empty'}, not the commit that triggered the run")
+          if pathlib.Path("version-label.txt").read_text().strip() != tag:
+              problems.append("version label is not the published tag")
+          description = pathlib.Path("image-record/description.json")
+          if "=develop" in spec and not description.exists():
+              problems.append("a development image did not write --describe-json")
+          if description.exists():
+              d = json.loads(description.read_text())
+              if d.get("gpu_backend") != ("cuda" if cuda else "none"):
+                  problems.append(f"the executable reports gpu_backend {d.get('gpu_backend')}")
+              features = d.get("features", {})
+              if features.get("mpi") is not True:
+                  problems.append("the executable does not report mpi")
+              root_spec = spec.split("^", 1)[0]
+              missing = [t[1:] for t in root_spec.split() if t.startswith("+") and t[1:] in features and not features[t[1:]]]
+              if missing:
+                  problems.append("the executable was built without " + ", ".join(missing))
+              if "=develop" in spec:
+                  source = d.get("source_describe") or ""
+                  if not re.fullmatch(r"[0-9a-f]{12,40}", source) or not revision.startswith(source):
+                      problems.append(f"source_describe {source!r} is not the commit that triggered the run")
+          for problem in problems:
+              print(f"::error::{problem}")
+          raise SystemExit(1 if problems else 0)
+          PY
+
+      - name: Publish the dated tag
+        run: |
+          docker tag "$CHECKED_IMAGE" "$IMAGE:$DATED_TAG"
+          docker push --quiet "$IMAGE:$DATED_TAG"
 
       - name: Record the image
         run: |
-          mkdir -p image-record
           docker image inspect "$IMAGE:$DATED_TAG" --format '{{index .RepoDigests 0}}' | tee image-record/digest.txt
           docker image inspect "$IMAGE:$DATED_TAG" --format '{{len .RootFS.Layers}} layers, {{.Size}} bytes' | tee image-record/size.txt
-          if ! docker run --rm "$IMAGE:$DATED_TAG" erf_exec --describe-json > image-record/description.json 2>/dev/null; then
-            rm -f image-record/description.json
-            echo "::notice::erf_exec --describe-json is not available in $SPEC"
-          fi
+          # shellcheck disable=SC2016
           printf '### %s\n\n- spec: `%s`\n- digest: `%s`\n- %s\n' "$IMAGE:$DATED_TAG" "$SPEC" \
             "$(cat image-record/digest.txt)" "$(cat image-record/size.txt)" >> "$GITHUB_STEP_SUMMARY"
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: image-${{ matrix.image.tag }}-${{ needs.plan.outputs.date }}
+          name: ${{ matrix.image.image }}-${{ matrix.image.tag }}-${{ needs.plan.outputs.date }}
           path: image-record
           if-no-files-found: error
 
-      # The moving tag advances only after the image has run.
+      # The moving tag advances only after the dated tag has been published.
       - name: Move the ${{ matrix.image.tag }} tag
         run: |
           docker tag "$IMAGE:$DATED_TAG" "$IMAGE:$TAG"
           docker push --quiet "$IMAGE:$TAG"
+
+      - name: Delete the unchecked tag
+        if: always() && steps.scratch.outcome == 'success'
+        env:
+          IMAGE_NAME: ${{ matrix.image.image }}
+        run: |
+          python3 - <<'PY'
+          import json, os, time, urllib.error, urllib.request
+          token = os.environ["GHCR_TOKEN"]
+          package = os.environ["IMAGE_NAME"]
+          tag = os.environ["SCRATCH_TAG"]
+          owner = os.environ["GITHUB_REPOSITORY_OWNER"]
+          headers = {
+              "Authorization": f"Bearer {token}",
+              "Accept": "application/vnd.github+json",
+              "X-GitHub-Api-Version": "2022-11-28",
+          }
+          def request(method, url):
+              req = urllib.request.Request(url, headers=headers, method=method)
+              try:
+                  with urllib.request.urlopen(req) as resp:
+                      return resp.status, resp.read()
+              except urllib.error.HTTPError as exc:
+                  return exc.code, exc.read()
+          bases = [
+              f"https://api.github.com/orgs/{owner}/packages/container/{package}/versions",
+              f"https://api.github.com/users/{owner}/packages/container/{package}/versions",
+              f"https://api.github.com/user/packages/container/{package}/versions",
+          ]
+          base = None
+          for candidate in bases:
+              status, body = request("GET", candidate + "?per_page=100")
+              if status == 200:
+                  base = candidate
+                  break
+          if base is None:
+              raise SystemExit(f"cannot list versions of {package}: {status} {body[:300]!r}")
+          version_id = None
+          for attempt in range(5):
+              status, body = request("GET", base + "?per_page=100")
+              if status != 200:
+                  raise SystemExit(f"cannot list versions of {package}: {status} {body[:300]!r}")
+              versions = json.loads(body)
+              for version in versions:
+                  tags = (version.get("metadata") or {}).get("container", {}).get("tags") or []
+                  if tag in tags:
+                      version_id = version["id"]
+                      break
+              if version_id is not None:
+                  break
+              time.sleep(5)
+          if version_id is None:
+              raise SystemExit(f"unchecked tag {tag} was not found to delete")
+          for attempt in range(3):
+              status, body = request("DELETE", f"{base}/{version_id}")
+              if status in (200, 204):
+                  print(f"deleted unchecked tag {tag}")
+                  raise SystemExit(0)
+              time.sleep(5)
+          raise SystemExit(f"failed to delete unchecked tag {tag}: {status} {body[:300]!r}")
+          PY
 
       - name: Push dependencies to the build cache
         if: always()

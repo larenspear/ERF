@@ -111,11 +111,29 @@ embedded boundaries are off, matching ERF's CMake settings. ERF 23.10 through
 
 ## Container images
 
-`.github/workflows/spack-containers.yml` publishes runnable images built
-from this recipe: `ghcr.io/erf-model/erf:development` and the latest
-release, each with a dated copy that never moves. They carry MPICH, NetCDF
-and HDF5, Noah-MP, RRTMGP, FFT and particles for `x86_64_v3`; `erf_exec`
-is on `PATH` and the examples are under `share/erf/examples`.
+`.github/workflows/spack-containers.yml` builds and publishes runnable images
+from this recipe to GitHub Container Registry (GHCR):
+
+* `ghcr.io/erf-model/erf` — CPU (`x86_64_v3`) on a digest-pinned Ubuntu 24.04
+  base, with tags `development` and `<latest release>`.
+* `ghcr.io/erf-model/erf-cuda` — CUDA `sm_80` on a digest-pinned NVIDIA
+  Ubuntu 24.04 runtime base, with tags `development-sm80` and
+  `<latest release>-sm80`. Run with the host GPU driver exposed and
+  `amrex.use_gpu_aware_mpi=0`.
+
+Each tag also has an immutable dated twin (`<tag>-YYYYMMDD`). Both images
+include MPICH (built without CUDA awareness), NetCDF, HDF5, Noah-MP, RRTMGP,
+FFT, and particles. `erf_exec` is on `PATH`, example inputs are under
+`share/erf/examples`, and ERF's static build archives are pruned from the
+runtime prefix.
+
+Development images build the exact commit that triggered the workflow and record
+it in the `org.opencontainers.image.revision` label. Before building, each job
+verifies the concretized Spack plan (external CUDA toolkit, intended GCC for
+ERF/AMReX/Kokkos, and `mpich~cuda`). Before publishing any dated or moving tag,
+each job verifies the image contract: no entrypoint or startup banner, matching
+CUDA runtime version, requested `--describe-json` features, and an on-disk size
+budget.
 
 ## License
 
