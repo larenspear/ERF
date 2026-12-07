@@ -221,8 +221,12 @@ jobs:
           spack config add "packages:all:target:[x86_64_v3]"
           cat > erf-packages.yaml <<EOF
           packages:
-            all:
-              prefer: ["%gcc@$GCC_VERSION"]
+            c:
+              prefer: ["gcc@$GCC_VERSION"]
+            cxx:
+              prefer: ["gcc@$GCC_VERSION"]
+            fortran:
+              prefer: ["gcc@$GCC_VERSION"]
             erf:
               package_attributes:
                 git: $REPOSITORY_URL
@@ -281,7 +285,7 @@ jobs:
               return found or "none"
           def accepts_gcc(compiler):
               return compiler == f"gcc@{gcc}" or compiler.startswith(f"gcc@{gcc}.")
-          for name in ("erf", "amrex", "kokkos"):
+          for name in ("erf", "amrex"):
               found = by_name.get(name, [])
               if not found:
                   problems.append(f"{name} is not in the plan")
@@ -290,10 +294,11 @@ jobs:
                   compiler = compiler_of(node)
                   if not accepts_gcc(compiler):
                       problems.append(f"{name} would compile with {compiler}, not gcc {gcc}")
-          for node in by_name.get("ekat", []):
-              compiler = compiler_of(node)
-              if not accepts_gcc(compiler):
-                  problems.append(f"ekat would compile with {compiler}, not gcc {gcc}")
+          for name in ("kokkos", "ekat"):
+              for node in by_name.get(name, []):
+                  compiler = compiler_of(node)
+                  if not accepts_gcc(compiler):
+                      problems.append(f"{name} would compile with {compiler}, not gcc {gcc}")
           mpich_tokens = re.findall(r"mpich@[^\s\]]+", open("concretized.txt").read())
           if not mpich_tokens:
               problems.append("mpich is not in the concretized spec")
