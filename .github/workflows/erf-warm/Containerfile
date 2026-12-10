@@ -1,0 +1,31 @@
+# syntax=docker/dockerfile:1
+# Warm ERF image: an erf-dev (or erf-cuda-dev) image plus the ERF source at the commit
+# that image was built for, configured and fully built. A source change then recompiles
+# only the files it touches and relinks.
+#
+# Build context: an ERF checkout with its submodules and .git. Fixed paths:
+#   /opt/erf/src    source (Git checkout, writable)
+#   /opt/erf/build  Ninja build tree configured with /etc/erf/erf-dev.cmake
+# The build tree records these absolute paths. To work outside the image, copy /opt/erf
+# with `cp -a` (keeps timestamps) and mount the copy back at /opt/erf.
+ARG DEV_IMAGE
+FROM ${DEV_IMAGE}
+
+ARG JOBS=4
+
+# One layer for source, build and permissions: a later chmod or chown would copy every
+# file into a new layer. cp -a keeps the checkout's timestamps older than the objects.
+RUN --mount=type=bind,source=.,target=/ctx \
+    mkdir -p /opt/erf \
+    && cp -a /ctx /opt/erf/src \
+    && git config --system --add safe.directory '*' \
+    && cmake -S /opt/erf/src -B /opt/erf/build -G Ninja -C /etc/erf/erf-dev.cmake \
+    && cmake --build /opt/erf/build --target erf_exec --parallel "${JOBS}" \
+    && chmod -R a+rwX /opt/erf
+
+ENV ERF_SRC=/opt/erf/src \
+    ERF_BUILD=/opt/erf/build \
+    PATH=/opt/erf/build/Exec:${PATH}
+
+WORKDIR /opt/erf
+CMD ["/bin/bash"]
