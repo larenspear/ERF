@@ -21,11 +21,13 @@ RUN apt-get update \
 
 COPY erf-dev.cmake /etc/erf/erf-dev.cmake
 
-# CUDAHOSTCXX keeps nvcc's host compiler the same as the C++ compiler; CMake reads it
-# only when CUDA is enabled.
-ENV CC=/usr/bin/gcc-${GCC_VERSION} \
-    CXX=/usr/bin/g++-${GCC_VERSION} \
-    FC=/usr/bin/gfortran-${GCC_VERSION} \
+# Compile through the MPI wrappers, as Spack's compiler wrappers effectively do: some
+# configure checks (EKAT's MPI detection in ERF 26.10-26.11) include mpi.h without
+# adding MPI's include directory. The wrappers call /usr/bin/gcc-<GCC_VERSION>.
+# CUDAHOSTCXX keeps nvcc's host compiler the same; CMake reads it only when CUDA is enabled.
+ENV CC=mpicc \
+    CXX=mpicxx \
+    FC=mpifort \
     CUDAHOSTCXX=/usr/bin/g++-${GCC_VERSION} \
     CMAKE_PREFIX_PATH=${PREFIX_PATH} \
     PATH=${BIN_PATH}:${PATH} \
