@@ -6,10 +6,13 @@ name: Spack containers
 # on Ubuntu 24.04; erf-cuda is the same stack built for CUDA sm80 on NVIDIA's Ubuntu 24.04
 # runtime image, which supplies the CUDA libraries. Both bases carry glibc 2.39 so a site's
 # Cray MPICH (requiring glibc 2.38 on Polaris and Perlmutter) can be bound in for
-# multi-node runs. Tags: development and the latest release, rebuilt weekly, plus
-# <tag>-<build date>, which never moves. A release tag builds that release. The first push
-# creates a private package; make ghcr.io/<owner>/erf and erf-cuda public once in the
-# package settings.
+# multi-node runs. Each runtime image has a development twin, erf-dev and erf-cuda-dev:
+# the same Spack-built dependencies without ERF, plus the compilers (and for CUDA, NVIDIA's
+# devel base with nvcc) to build ERF from a mounted source checkout with the same options.
+# Tags: development and the latest release, rebuilt weekly, plus <tag>-<build date>, which
+# never moves. A release tag builds that release. The first push creates a private package;
+# make ghcr.io/<owner>/erf, erf-cuda, erf-dev and erf-cuda-dev public once in the package
+# settings.
 
 on:
   schedule:
@@ -46,6 +49,8 @@ env:
   # The toolkit installed on the runner and the base image must carry the same CUDA release.
   CUDA_VERSION: "12.8"
   CUDA_BASE: nvidia/cuda:12.8.1-runtime-ubuntu24.04@sha256:ebef3c171eeef0298e4eb2e4be843105edf3b8b0ac45e0b43acee358e8046867
+  # The development twin of CUDA_BASE: the same release with nvcc and headers.
+  CUDA_DEV_BASE: nvidia/cuda:12.8.1-devel-ubuntu24.04@sha256:520292dbb4f755fd360766059e62956e9379485d9e073bbd2f6e3c20c270ed66
   CUDA_ARCH: "80"
   # The plan check fails if erf, amrex, or kokkos is not compiled with this GCC.
   GCC_VERSION: "12"
@@ -81,6 +86,7 @@ jobs:
           options = os.environ["IMAGE_OPTIONS"]
           cpu_base = os.environ["CPU_BASE_OVERRIDE"].strip() or os.environ["CPU_BASE"]
           cuda, cuda_base, arch = os.environ["CUDA_VERSION"], os.environ["CUDA_BASE"], os.environ["CUDA_ARCH"]
+          cuda_dev_base = os.environ["CUDA_DEV_BASE"]
           sha = os.environ["SHA"]
 
           def tag_of(version):
@@ -91,16 +97,28 @@ jobs:
           def erf_version(version):
               return f"git.{sha}=develop" if version == "develop" else version
 
+          # The source the development image's build check compiles: the same commit or tag.
+          def source_ref(version):
+              return sha if version == "develop" else version
+
+          # A spec given on dispatch has no known source ref, so it gets no development image.
+          no_dev = {"dev_image": "", "dev_base": "", "dev_max_gb": 0, "ref": ""}
+
           def cpu(version):
               return {"spec": f"erf@{erf_version(version)} {options}", "tag": tag_of(version),
-                      "image": "erf", "base": cpu_base, "cuda": "", "max_gb": 2}
+                      "image": "erf", "base": cpu_base, "cuda": "", "max_gb": 2,
+                      "dev_image": "erf-dev", "dev_base": cpu_base, "dev_max_gb": 4,
+                      "ref": source_ref(version)}
 
           # 8 GB on disk upper bound; pruning static ERF archives keeps it well below this,
-          # while an accidental Spack-built CUDA toolkit layer pushes it over 10 GB.
+          # while an accidental Spack-built CUDA toolkit layer pushes it over 10 GB. The devel
+          # base alone is most of the development image's 14 GB budget.
           def gpu(version):
               return {"spec": f"erf@{erf_version(version)} +cuda cuda_arch={arch} {options} ^cuda@{cuda}",
                       "tag": f"{tag_of(version)}-sm{arch}", "image": "erf-cuda", "base": cuda_base,
-                      "cuda": cuda, "max_gb": 8}
+                      "cuda": cuda, "max_gb": 8,
+                      "dev_image": "erf-cuda-dev", "dev_base": cuda_dev_base, "dev_max_gb": 14,
+                      "ref": source_ref(version)}
 
           def root_section(spec):
               return spec.split("^", 1)[0]
@@ -128,10 +146,10 @@ jobs:
                   if not re.search(r"(?:^|\s)\^cuda(?:@|\s|$)", spec):
                       spec += f" ^cuda@{cuda}"
                   tag = named or (f"{inferred}-sm{arch}" if inferred else "")
-                  images = [{"spec": spec, "tag": tag, "image": "erf-cuda", "base": cuda_base, "cuda": cuda, "max_gb": 8}]
+                  images = [{"spec": spec, "tag": tag, "image": "erf-cuda", "base": cuda_base, "cuda": cuda, "max_gb": 8, **no_dev}]
               else:
                   tag = named or inferred
-                  images = [{"spec": spec, "tag": tag, "image": "erf", "base": cpu_base, "cuda": "", "max_gb": 2}]
+                  images = [{"spec": spec, "tag": tag, "image": "erf", "base": cpu_base, "cuda": "", "max_gb": 2, **no_dev}]
               if not tag:
                   raise SystemExit("the spec names no version; pass a tag")
           elif os.environ["REF_TYPE"] == "tag":
@@ -167,6 +185,8 @@ jobs:
       DATED_TAG: ${{ matrix.image.tag }}-${{ needs.plan.outputs.date }}
       SCRATCH_TAG: unchecked-${{ github.run_id }}-${{ matrix.image.tag }}
       CHECKED_IMAGE: ${{ matrix.image.image }}:checked-${{ matrix.image.tag }}
+      CHECKED_DEV_IMAGE: ${{ matrix.image.dev_image }}:checked-${{ matrix.image.tag }}
+      DEV_BASE_IMAGE: ${{ matrix.image.dev_base }}
       BASE_IMAGE: ${{ matrix.image.base }}
       CUDA: ${{ matrix.image.cuda }}
       GHCR_USER: ${{ github.actor }}
@@ -178,10 +198,13 @@ jobs:
           submodules: ${{ matrix.image.cuda != '' }}
           persist-credentials: false
 
-      - name: Image name
+      - name: Image names
         env:
           IMAGE_NAME: ${{ matrix.image.image }}
-        run: echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/$IMAGE_NAME" >> "$GITHUB_ENV"
+          DEV_IMAGE_NAME: ${{ matrix.image.dev_image }}
+        run: |
+          echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/$IMAGE_NAME" >> "$GITHUB_ENV"
+          echo "DEV_IMAGE=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/$DEV_IMAGE_NAME" >> "$GITHUB_ENV"
 
       - name: Free up disk space
         uses: ./.github/actions/free-space-ubuntu
@@ -505,62 +528,164 @@ jobs:
         if: always() && steps.scratch.outcome == 'success'
         env:
           IMAGE_NAME: ${{ matrix.image.image }}
+        run: python3 .github/workflows/spack-containers/delete-tag.py "$IMAGE_NAME" "$SCRATCH_TAG"
+
+      # The development image: ERF's installed link and run dependencies as Spack layers on
+      # the development base, then compilers and an initial cache on top. It is published
+      # only after a build of ERF from source at the same commit passes inside it.
+      - name: Describe the development environment
+        id: dev-env
+        if: matrix.image.dev_image != ''
         run: |
+          . spack_install_dir/share/spack/setup-env.sh
+          spack python .github/workflows/spack-containers/dev-environment.py "$SPEC" dev-env
+          cp dev-env/erf-dev.cmake image-record/erf-dev.cmake
+
+      - name: Push unchecked development layers
+        id: dev-scratch
+        if: steps.dev-env.outcome == 'success'
+        run: |
+          . spack_install_dir/share/spack/setup-env.sh
+          spack mirror add --unsigned \
+            --oci-username-variable GHCR_USER --oci-password-variable GHCR_TOKEN \
+            erf-dev-images "oci://$DEV_IMAGE"
+          mapfile -t roots < dev-env/roots.txt
+          for attempt in 1 2 3; do
+            if spack buildcache push --unsigned --without-build-dependencies \
+                 --base-image "$DEV_BASE_IMAGE" --tag "$SCRATCH_TAG" erf-dev-images "${roots[@]}"; then
+              exit 0
+            fi
+            echo "push attempt $attempt failed; retrying in 30 s"
+            sleep 30
+          done
+          exit 1
+
+      - name: Build the development image
+        if: steps.dev-scratch.outcome == 'success'
+        env:
+          BUILDX_NO_DEFAULT_ATTESTATIONS: "1"
+          SOURCE: ${{ github.server_url }}/${{ github.repository }}
+          REVISION: ${{ github.sha }}
+          TITLE: ${{ matrix.image.dev_image }}
+        run: |
+          docker pull --quiet "$DEV_IMAGE:$SCRATCH_TAG"
+          docker build --provenance=false \
+            -f .github/workflows/spack-containers/dev.Containerfile \
+            --build-arg "SPACK_LAYERS=$DEV_IMAGE:$SCRATCH_TAG" \
+            --build-arg "GCC_VERSION=$GCC_VERSION" \
+            --build-arg "PREFIX_PATH=$(cat dev-env/prefixes.txt)" \
+            --build-arg "BIN_PATH=$(cat dev-env/bin-path.txt)" \
+            --label "org.opencontainers.image.source=$SOURCE" \
+            --label "org.opencontainers.image.revision=$REVISION" \
+            --label "org.opencontainers.image.version=$TAG" \
+            --label "org.opencontainers.image.title=$TITLE" \
+            --label "org.opencontainers.image.description=ERF build environment for: $SPEC" \
+            -t "$CHECKED_DEV_IMAGE" dev-env
+
+      # The source the runtime image was built from, with every submodule a source build needs.
+      - name: Check out the source for the development build check
+        if: steps.dev-scratch.outcome == 'success'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ matrix.image.ref }}
+          path: erf-source
+          submodules: recursive
+          persist-credentials: false
+
+      # CPU: configure with the initial cache, build erf_exec, run two steps, and check that
+      # the executable describes the checked-out commit. CUDA: no GPU on the runner and a
+      # full nvcc build would double the job, so configure only: that proves nvcc, the CUDA
+      # AMReX package and the recipe's options resolve.
+      - name: Check the development image contract
+        if: steps.dev-scratch.outcome == 'success'
+        env:
+          MAX_GB: ${{ matrix.image.dev_max_gb }}
+          REF: ${{ matrix.image.ref }}
+        run: |
+          docker image inspect "$CHECKED_DEV_IMAGE" --format '{{json .Config.Entrypoint}}' > dev-entrypoint.txt
+          docker run --rm "$CHECKED_DEV_IMAGE" true > dev-no-op-output.txt
+          docker image inspect "$CHECKED_DEV_IMAGE" --format '{{.Size}}' > dev-size-bytes.txt
+          git -C erf-source rev-parse HEAD > dev-source-commit.txt
+          docker run --rm --user "$(id -u):$(id -g)" -e CUDA -e GCC_VERSION \
+            -v "$PWD/erf-source:/src:ro" -v "$PWD/image-record:/record" "$CHECKED_DEV_IMAGE" bash -c '
+              set -euo pipefail
+              export HOME=/tmp
+              git config --global --add safe.directory "*"
+              "$CXX" -dumpversion | grep -q "^$GCC_VERSION\b"
+              if [ -n "$CUDA" ]; then nvcc --version | grep -q "release $CUDA,"; fi
+              cmake -S /src -B /tmp/build -C /etc/erf/erf-dev.cmake > /record/dev-configure.txt 2>&1 \
+                || { tail -50 /record/dev-configure.txt; exit 1; }
+              grep -q "Using external AMReX" /record/dev-configure.txt
+              if [ -z "$CUDA" ]; then
+                cmake --build /tmp/build --target erf_exec --parallel 4 > /record/dev-build.txt 2>&1 \
+                  || { tail -50 /record/dev-build.txt; exit 1; }
+                /tmp/build/Exec/erf_exec --describe-json > /record/dev-description.json
+                mkdir -p /tmp/run && cd /tmp/run
+                cp -r /src/Exec/RegTests/ScalarAdvDiff/. .
+                mpiexec -n 2 /tmp/build/Exec/erf_exec inputs_advect_uniformU max_step=2 \
+                  erf.plot_int_1=-1 erf.check_int=-1
+              fi'
           python3 - <<'PY'
-          import json, os, time, urllib.error, urllib.request
-          token = os.environ["GHCR_TOKEN"]
-          package = os.environ["IMAGE_NAME"]
-          tag = os.environ["SCRATCH_TAG"]
-          owner = os.environ["GITHUB_REPOSITORY_OWNER"]
-          headers = {
-              "Authorization": f"Bearer {token}",
-              "Accept": "application/vnd.github+json",
-              "X-GitHub-Api-Version": "2022-11-28",
-          }
-          def request(method, url):
-              req = urllib.request.Request(url, headers=headers, method=method)
-              try:
-                  with urllib.request.urlopen(req) as resp:
-                      return resp.status, resp.read()
-              except urllib.error.HTTPError as exc:
-                  return exc.code, exc.read()
-          bases = [
-              f"https://api.github.com/orgs/{owner}/packages/container/{package}/versions",
-              f"https://api.github.com/users/{owner}/packages/container/{package}/versions",
-              f"https://api.github.com/user/packages/container/{package}/versions",
-          ]
-          base = None
-          for candidate in bases:
-              status, body = request("GET", candidate + "?per_page=100")
-              if status == 200:
-                  base = candidate
-                  break
-          if base is None:
-              raise SystemExit(f"cannot list versions of {package}: {status} {body[:300]!r}")
-          version_id = None
-          for attempt in range(5):
-              status, body = request("GET", base + "?per_page=100")
-              if status != 200:
-                  raise SystemExit(f"cannot list versions of {package}: {status} {body[:300]!r}")
-              versions = json.loads(body)
-              for version in versions:
-                  tags = (version.get("metadata") or {}).get("container", {}).get("tags") or []
-                  if tag in tags:
-                      version_id = version["id"]
-                      break
-              if version_id is not None:
-                  break
-              time.sleep(5)
-          if version_id is None:
-              raise SystemExit(f"unchecked tag {tag} was not found to delete")
-          for attempt in range(3):
-              status, body = request("DELETE", f"{base}/{version_id}")
-              if status in (200, 204):
-                  print(f"deleted unchecked tag {tag}")
-                  raise SystemExit(0)
-              time.sleep(5)
-          raise SystemExit(f"failed to delete unchecked tag {tag}: {status} {body[:300]!r}")
+          import json, os, pathlib, re
+          problems = []
+          entrypoint = pathlib.Path("dev-entrypoint.txt").read_text().strip()
+          if entrypoint not in ("null", "[]"):
+              problems.append(f"the development image has an entrypoint {entrypoint}")
+          output = pathlib.Path("dev-no-op-output.txt").read_text()
+          if output:
+              problems.append("a no-op command printed output: " + output.strip().splitlines()[0])
+          size_gb = int(pathlib.Path("dev-size-bytes.txt").read_text()) / 1e9
+          if size_gb > float(os.environ["MAX_GB"]):
+              problems.append(f"the development image is {size_gb:.1f} GB, over its {os.environ['MAX_GB']} GB budget")
+          description = pathlib.Path("image-record/dev-description.json")
+          if description.exists():
+              commit = pathlib.Path("dev-source-commit.txt").read_text().strip()
+              d = json.loads(description.read_text())
+              # A bare hash for development; for a release, the tag or a describe string.
+              source = d.get("source_describe") or ""
+              ref = os.environ["REF"]
+              if re.fullmatch(r"[0-9a-f]{7,40}", source):
+                  matches = commit.startswith(source)
+              else:
+                  matches = ref in source or commit[:12] in source
+              if not matches:
+                  problems.append(f"the source build describes {source!r}, not {ref} ({commit})")
+              if d.get("features", {}).get("mpi") is not True:
+                  problems.append("the source build does not report mpi")
+          elif not os.environ.get("CUDA"):
+              problems.append("the CPU source build wrote no --describe-json")
+          for problem in problems:
+              print(f"::error::{problem}")
+          raise SystemExit(1 if problems else 0)
           PY
+
+      - name: Publish the development image
+        id: dev-publish
+        if: steps.dev-scratch.outcome == 'success'
+        run: |
+          docker tag "$CHECKED_DEV_IMAGE" "$DEV_IMAGE:$DATED_TAG"
+          docker push --quiet "$DEV_IMAGE:$DATED_TAG"
+          docker image inspect "$DEV_IMAGE:$DATED_TAG" --format '{{index .RepoDigests 0}}' | tee image-record/dev-digest.txt
+          # shellcheck disable=SC2016
+          printf '### %s\n\n- build environment for: `%s`\n- digest: `%s`\n' "$DEV_IMAGE:$DATED_TAG" "$SPEC" \
+            "$(cat image-record/dev-digest.txt)" >> "$GITHUB_STEP_SUMMARY"
+          docker tag "$DEV_IMAGE:$DATED_TAG" "$DEV_IMAGE:$TAG"
+          docker push --quiet "$DEV_IMAGE:$TAG"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: steps.dev-env.outcome == 'success' && !cancelled()
+        with:
+          name: ${{ matrix.image.dev_image }}-${{ matrix.image.tag }}-${{ needs.plan.outputs.date }}
+          path: |
+            image-record/erf-dev.cmake
+            image-record/dev-*
+          if-no-files-found: warn
+
+      - name: Delete the unchecked development tag
+        if: always() && steps.dev-scratch.outcome == 'success'
+        env:
+          IMAGE_NAME: ${{ matrix.image.dev_image }}
+        run: python3 .github/workflows/spack-containers/delete-tag.py "$IMAGE_NAME" "$SCRATCH_TAG"
 
       - name: Push dependencies to the build cache
         if: always()

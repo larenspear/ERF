@@ -135,6 +135,41 @@ each job verifies the image contract: no entrypoint or startup banner, matching
 CUDA runtime version, requested `--describe-json` features, and an on-disk size
 budget.
 
+### Development images
+
+Each runtime image has a development twin for building ERF from source:
+
+* `ghcr.io/erf-model/erf-dev` — the CPU image's dependencies on the same
+  Ubuntu 24.04 base.
+* `ghcr.io/erf-model/erf-cuda-dev` — the CUDA image's dependencies on NVIDIA's
+  digest-pinned CUDA 12.8 `devel` base, which adds `nvcc` and the CUDA headers.
+
+The tags match the runtime images. A development image contains the same
+Spack-built AMReX, MPICH, NetCDF, HDF5, and FFT as its runtime twin, plus
+GCC 12, CMake, Ninja, ccache, and Git. It does not contain ERF. Mount an ERF
+checkout with its submodules and configure it with the initial cache at
+`/etc/erf/erf-dev.cmake`, which the workflow generates from this recipe:
+
+```sh
+git clone --recurse-submodules https://github.com/erf-model/ERF.git
+docker run --rm -it -v "$PWD/ERF:/src" ghcr.io/erf-model/erf-dev:development bash -c '
+  cmake -S /src -B /src/build-container -C /etc/erf/erf-dev.cmake &&
+  cmake --build /src/build-container --target erf_exec --parallel 4'
+```
+
+The resulting `erf_exec` has the build options of the runtime image with the
+same tag. RRTMGP, Kokkos, and Noah-MP build from the checkout's submodules.
+AMReX comes from the image (`ERF_USE_INTERNAL_AMREX=OFF`). To build a
+modified ERF against a fixed environment, pin the image by digest and record
+that digest with the source commit and any patches.
+
+A development image is published only after it builds ERF from source. For
+the CPU image, the workflow configures ERF at the commit or release the
+image was built for, builds `erf_exec`, runs two steps of `ScalarAdvDiff`,
+and checks that `--describe-json` reports that commit. The runners have no
+GPU, so for the CUDA image the workflow only configures ERF, which shows
+that `nvcc`, the CUDA build of AMReX, and the recipe's options resolve.
+
 ## License
 
 See [LICENSE.md](../../LICENSE.md) for ERF's license.
