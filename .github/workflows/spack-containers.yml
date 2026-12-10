@@ -610,7 +610,7 @@ jobs:
           docker image inspect "$CHECKED_DEV_IMAGE" --format '{{.Size}}' > dev-size-bytes.txt
           git -C erf-source rev-parse HEAD > dev-source-commit.txt
           # The source is mounted writable: Noah-MP's CMake generates NoahmpIO.H in the source tree.
-          docker run --rm --user "$(id -u):$(id -g)" -e CUDA -e GCC_VERSION \
+          docker run --rm --user "$(id -u):$(id -g)" -e CUDA -e GCC_VERSION -e SPEC \
             -v "$PWD/erf-source:/src" -v "$PWD/image-record:/record" "$CHECKED_DEV_IMAGE" bash -c '
               set -euo pipefail
               export HOME=/tmp
@@ -623,7 +623,16 @@ jobs:
               if [ -z "$CUDA" ]; then
                 cmake --build /tmp/build --target erf_exec --parallel 4 > /record/dev-build.txt 2>&1 \
                   || { tail -50 /record/dev-build.txt; exit 1; }
-                /tmp/build/Exec/erf_exec --describe-json > /record/dev-description.json
+                if ! /tmp/build/Exec/erf_exec --describe-json > /record/dev-description.json 2> /record/dev-describe-stderr.txt; then
+                  case "$SPEC" in
+                    *"=develop"*)
+                      echo "::error::development source build did not write --describe-json"
+                      cat /record/dev-describe-stderr.txt
+                      exit 1 ;;
+                  esac
+                  echo "::notice::erf_exec --describe-json is not available in $SPEC"
+                  rm -f /record/dev-description.json
+                fi
                 mkdir -p /tmp/run && cd /tmp/run
                 cp -r /src/Exec/RegTests/ScalarAdvDiff/. .
                 mpiexec -n 2 /tmp/build/Exec/erf_exec inputs_advect_uniformU max_step=2 \
@@ -656,8 +665,8 @@ jobs:
                   problems.append(f"the source build describes {source!r}, not {ref} ({commit})")
               if d.get("features", {}).get("mpi") is not True:
                   problems.append("the source build does not report mpi")
-          elif not os.environ.get("CUDA"):
-              problems.append("the CPU source build wrote no --describe-json")
+          elif not os.environ.get("CUDA") and "=develop" in os.environ["SPEC"]:
+              problems.append("the development CPU source build wrote no --describe-json")
           for problem in problems:
               print(f"::error::{problem}")
           raise SystemExit(1 if problems else 0)
