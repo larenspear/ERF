@@ -583,10 +583,13 @@ jobs:
             -t "$CHECKED_DEV_IMAGE" dev-env
 
       # The source the runtime image was built from, with every submodule a source build needs.
+      # Release tags live in erf-model/ERF, which a fork may not mirror; the Spack recipe
+      # takes release tarballs from there too.
       - name: Check out the source for the development build check
         if: steps.dev-scratch.outcome == 'success'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          repository: ${{ matrix.image.ref == github.sha && github.repository || 'erf-model/ERF' }}
           ref: ${{ matrix.image.ref }}
           path: erf-source
           submodules: recursive
@@ -606,8 +609,9 @@ jobs:
           docker run --rm "$CHECKED_DEV_IMAGE" true > dev-no-op-output.txt
           docker image inspect "$CHECKED_DEV_IMAGE" --format '{{.Size}}' > dev-size-bytes.txt
           git -C erf-source rev-parse HEAD > dev-source-commit.txt
+          # The source is mounted writable: Noah-MP's CMake generates NoahmpIO.H in the source tree.
           docker run --rm --user "$(id -u):$(id -g)" -e CUDA -e GCC_VERSION \
-            -v "$PWD/erf-source:/src:ro" -v "$PWD/image-record:/record" "$CHECKED_DEV_IMAGE" bash -c '
+            -v "$PWD/erf-source:/src" -v "$PWD/image-record:/record" "$CHECKED_DEV_IMAGE" bash -c '
               set -euo pipefail
               export HOME=/tmp
               git config --global --add safe.directory "*"
