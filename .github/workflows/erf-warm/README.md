@@ -19,7 +19,9 @@ The workflow `.github/workflows/erf-warm.yml` runs on manual dispatch on
 `larenspear/ERF` and publishes to `ghcr.io/larenspear/`. Before publishing, it
 checks the following in fresh containers:
 
-- The build tree is up to date (`ninja -n` reports no work).
+- The build tree is up to date. A dry run (`ninja -n`) may list only
+  `AMReX_buildInfo.cpp`, which AMReX regenerates on every build, and the
+  relink.
 - Touching one `Source/PBL` file recompiles at most three files.
 - For CPU, the executable reports the commit and runs two steps of
   ScalarAdvDiff.

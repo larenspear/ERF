@@ -110,8 +110,10 @@ jobs:
 
       # Each check runs in a fresh container, as a user would after a pull.
       #  1. No-op: the build tree is up to date after image layering (timestamps survived).
-      #  2. Incremental: touching one physics source recompiles only it (plus the build-info
-      #     file AMReX regenerates every build) and relinks.
+      #     AMReX regenerates AMReX_buildInfo.cpp on every build, so even a no-op build
+      #     compiles that one file and relinks; nothing else may be out of date.
+      #  2. Incremental: touching one physics source recompiles only it (plus build info)
+      #     and relinks.
       #  3. CPU only: the executable reports the commit and runs two steps.
       - name: Check the warm image
         env:
@@ -121,8 +123,11 @@ jobs:
           mkdir -p record
           docker run --rm warm:checked bash -c 'cmake --build "$ERF_BUILD" --target erf_exec -- -n' \
             | tee record/no-op.txt
-          grep -q "no work to do" record/no-op.txt \
-            || { echo "::error::a fresh container would rebuild: the build tree is not up to date"; exit 1; }
+          stale=$(grep -E "Building (CXX|CUDA|Fortran) object" record/no-op.txt | grep -vc "AMReX_buildInfo" || true)
+          if [ "$stale" -ne 0 ]; then
+            echo "::error::a fresh container would recompile $stale files: the build tree is not up to date"
+            exit 1
+          fi
           docker run --rm warm:checked bash -c '
             set -euo pipefail
             file=$(git -C "$ERF_SRC" ls-files "Source/PBL/*.cpp" | head -1)
