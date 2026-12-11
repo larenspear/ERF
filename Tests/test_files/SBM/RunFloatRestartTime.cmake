@@ -16,8 +16,10 @@ set(_run_dir "${TEST_ROOT}/sbm_float_restart_${_run_id}")
 file(MAKE_DIRECTORY "${_run_dir}")
 
 function(run_erf description)
+  # A 1 km box keeps the 0.1 s step within the acoustic CFL limit on this 4x4x4 grid.
   execute_process(
     COMMAND "${ERF_EXECUTABLE}" "${INPUT_FILE}" ${ARGN}
+            "geometry.prob_hi=1000 1000 1000"
     WORKING_DIRECTORY "${_run_dir}"
     RESULT_VARIABLE _result
     OUTPUT_VARIABLE _stdout
