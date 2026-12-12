@@ -22,7 +22,7 @@ jobs:
       max-parallel: 1
       fail-fast: false
       matrix:
-        fft: ['OFF', 'ON']
+        fft: ['ON', 'OFF'] # Exercise FFTW discovery before the control.
     env:
       FFT: ${{ matrix.fft }}
       SOURCE_SHA: 2b8d27e6d02b728a67b6481435c902f8671cec77
@@ -45,7 +45,10 @@ jobs:
       - name: Verify source and prepare empty local compiler cache
         run: |
           test "$(git -C "$ERF_DIR" rev-parse HEAD)" = "$SOURCE_SHA"
-          printf 'ERF %s, FFT %s, image %s, CPUs %s\n' "$SOURCE_SHA" "$FFT" "$ImageVersion" "$(nproc)"
+          # nproc can honor OMP_NUM_THREADS=1; that limits library threads, not CTest slots.
+          slots=$(env -u OMP_NUM_THREADS -u OMP_THREAD_LIMIT nproc)
+          echo "BENCH_CTEST_JOBS=$slots" >> "$GITHUB_ENV"
+          printf 'ERF %s, FFT %s, image %s, CPUs %s\n' "$SOURCE_SHA" "$FFT" "$ImageVersion" "$slots"
           git -C "$ERF_DIR" submodule status Submodules/AMReX Submodules/googletest
           test ! -e "$RUNNER_TEMP/bench-ccache"
           mkdir "$RUNNER_TEMP/bench-ccache"
@@ -100,7 +103,14 @@ jobs:
           spack env activate erf_netcdf
           HDF5_ROOT=$(spack location -i hdf5); export HDF5_ROOT
           NETCDF_ROOT=$(spack location -i netcdf-c); export NETCDF_ROOT
-          pkg-config --modversion fftw3
+          # The Spack pkgconf search path does not necessarily include Ubuntu's multiarch directory.
+          if [[ "$FFT" == ON ]]; then
+            fftw_pc=$(dpkg-query -L libfftw3-dev | grep -E '/fftw3\.pc$')
+            test -r "$fftw_pc"
+            test -r "${fftw_pc%/*}/fftw3f.pc"
+            export PKG_CONFIG_PATH="${PKG_CONFIG_PATH:+$PKG_CONFIG_PATH:}${fftw_pc%/*}"
+            pkg-config --modversion fftw3 fftw3f
+          fi
           mpiexec --version
           cmake -S "$ERF_DIR" -B "$ERF_DIR/build" \
             -DCMAKE_INSTALL_PREFIX:PATH="$GITHUB_WORKSPACE/erf-install" \
@@ -171,7 +181,7 @@ jobs:
           PRTE_MCA_rmaps_default_mapping_policy: :oversubscribe
         run: |
           if ! /usr/bin/time -f '%e' -o "$RUNNER_TEMP/regression.seconds" \
-            ctest -L regression --parallel "$(nproc)" -VV --no-tests=error --output-junit "$RUNNER_TEMP/regression.xml" > "$RUNNER_TEMP/regression.log" 2>&1; then
+            ctest -L regression --parallel "$BENCH_CTEST_JOBS" -VV --no-tests=error --output-junit "$RUNNER_TEMP/regression.xml" > "$RUNNER_TEMP/regression.log" 2>&1; then
             grep -E 'The following tests FAILED|[0-9]+ - .+ \((Failed|Timeout|Not Run|SEGFAULT|Subprocess aborted)\)' "$RUNNER_TEMP/regression.log" | tail -60 || true
             tail -50 "$RUNNER_TEMP/regression.log"
             exit 1
