@@ -26,6 +26,7 @@ on:
       - '!**.md'
       - '!**.rst'
       - '!license.txt'
+      - '!.github/tests/**'
       - '!.github/workflows/**'
       - '.github/workflows/cuda-ci.yml'
       - '.github/actions/**'
