@@ -1,246 +1,220 @@
+# FORK BENCHMARK ONLY. Not the proposed upstream workflow.
 name: Linux GCC NetCDF RRTMGP
-
+run-name: "Fork FFT OFF/ON benchmark at 2b8d27e6d"
 on:
-  push:
-    branches: [development]
-    paths:
-      - '**'
-      - '!Build/spack/**'
-      - '!Docs/**'
-      - '!paper/**'
-      - '!**.md'
-      - '!**.rst'
-      - '!license.txt'
-      - '!.github/workflows/**'
-      - '.github/workflows/gcc-rrtmgp.yml'
-      - '.github/actions/**'
-  pull_request:
-    types: [opened, synchronize, reopened]
-    paths:
-      - '**'
-      - '!Build/spack/**'
-      - '!Docs/**'
-      - '!paper/**'
-      - '!**.md'
-      - '!**.rst'
-      - '!license.txt'
-      - '!.github/workflows/**'
-      - '.github/workflows/gcc-rrtmgp.yml'
-      - '.github/actions/**'
   workflow_dispatch:
 
 permissions:
   contents: read
+  packages: read
 
-# Development pushes finish the active run and keep only the newest pending commit.
-# PR cancellation and commit-specific manual groups stay unchanged.
 concurrency:
-  group: ${{ github.event.pull_request.number || github.ref }}-${{ github.head_ref || (github.event_name == 'push' && 'latest') || github.sha }}-linux-gcc-rrtmgp
-  cancel-in-progress: ${{ github.ref != 'refs/heads/development' }}
+  group: fork-bench-fft-offoff-2b8d27e6d
+  cancel-in-progress: false
 
 jobs:
   library:
-    name: GNU@9.3 C++17 - NetCDF ${{matrix.netcdf}} - Particles ${{matrix.particles}} - RRTMGP ${{matrix.rrtmgp}}
+    if: github.repository == 'larenspear/ERF' && github.ref == 'refs/heads/bench-fft-offoff-2b8d27e6d'
+    name: Linux GCC cold build and CTest - FFT ${{ matrix.fft }}
     runs-on: ubuntu-22.04
     timeout-minutes: 180
-    permissions:
-      contents: read
-      packages: write
-    # env: {CXXFLAGS: "-fno-operator-names -Werror -Wall -Wextra -Wpedantic -Wnull-dereference -Wfloat-conversion -Wshadow -Woverloaded-virtual"}
     strategy:
+      max-parallel: 1
       fail-fast: false
       matrix:
-        particles: [ON]
-        # PR tier: NetCDF+RRTMGP only. The NetCDF-OFF (= gcc.yml + Kokkos) and NetCDF-only
-        # variants build on merge to development.
-        netcdf: ${{ fromJSON(github.event_name == 'pull_request' && '["ON"]' || '["OFF", "ON"]') }}
-        rrtmgp: ${{ fromJSON(github.event_name == 'pull_request' && '["ON"]' || '["OFF", "ON"]') }}
-        exclude:
-        - rrtmgp: ON
-          netcdf: OFF
+        fft: ['OFF', 'ON']
     env:
-      CCACHE_TRUNK_KEY: ubuntu-22.04-x64-gcc-spack-openmpi-double-particles-on-kokkos-netcdf-${{ matrix.netcdf }}-rrtmgp-${{ matrix.rrtmgp }}
+      FFT: ${{ matrix.fft }}
+      SOURCE_SHA: 2b8d27e6d02b728a67b6481435c902f8671cec77
       ERF_DIR: ${{ github.workspace }}/erf_clone
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    defaults:
+      run:
+        shell: bash
     steps:
+      - name: Check out identical ERF source in both jobs
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: erf-model/ERF
+          ref: 2b8d27e6d02b728a67b6481435c902f8671cec77
+          submodules: recursive
+          persist-credentials: false
+          path: erf_clone
 
-    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      with:
-        submodules: recursive
-        persist-credentials: false
-        path: erf_clone
+      - name: Verify source and prepare empty local compiler cache
+        run: |
+          test "$(git -C "$ERF_DIR" rev-parse HEAD)" = "$SOURCE_SHA"
+          printf 'ERF %s, FFT %s, image %s, CPUs %s\n' "$SOURCE_SHA" "$FFT" "$ImageVersion" "$(nproc)"
+          git -C "$ERF_DIR" submodule status Submodules/AMReX Submodules/googletest
+          test ! -e "$RUNNER_TEMP/bench-ccache"
+          mkdir "$RUNNER_TEMP/bench-ccache"
+          echo "CCACHE_DIR=$RUNNER_TEMP/bench-ccache" >> "$GITHUB_ENV"
 
-    - name: Install Dependencies
-      run: ${ERF_DIR}/Submodules/AMReX/.github/workflows/dependencies/dependencies.sh
+      - name: Install dependencies and ccache
+        run: |
+          "$ERF_DIR/Submodules/AMReX/.github/workflows/dependencies/dependencies.sh"
+          "$ERF_DIR/Submodules/AMReX/.github/workflows/dependencies/dependencies_ccache.sh"
+          sudo apt-get install -y ca-certificates python3-netcdf4 python3-numpy
+          sudo update-ca-certificates
 
-    - name: Install CCache
-      run: ${ERF_DIR}/Submodules/AMReX/.github/workflows/dependencies/dependencies_ccache.sh
+      - name: Free up disk space
+        uses: ./erf_clone/.github/actions/free-space-ubuntu
 
-    - name: Free up disk space
-      uses: ./erf_clone/.github/actions/free-space-ubuntu
+      - name: Set up pinned Spack and package repositories
+        uses: spack/setup-spack@16b756799ede8b28951287f89bcd3fdb32ec1ca3 # v3.0.0
+        with:
+          spack_path: ${{ github.workspace }}/spack_install_dir
+          spack_ref: cd657f2c90770f5722715f6a0f95d7a5a359359b
+          packages_ref: fa11df3be41f58bac19b73346422e06b103ee5b5
 
-    # GHCR trunk per configuration.
-    - name: Restore Cache
-      uses: ./erf_clone/.github/actions/ccache-trunk
-      with:
-        mode: restore
-        key: ${{ env.CCACHE_TRUNK_KEY }}
-        path: ~/.cache/ccache
-        token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Install identical Spack dependencies (read-only mirror)
+        env:
+          GHCR_USER: ${{ github.actor }}
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SSL_CERT_FILE: /etc/ssl/certs/ca-certificates.crt
+          REQUESTS_CA_BUNDLE: /etc/ssl/certs/ca-certificates.crt
+          CURL_CA_BUNDLE: /etc/ssl/certs/ca-certificates.crt
+        run: |
+          . "$GITHUB_WORKSPACE/spack_install_dir/share/spack/setup-env.sh"
+          spack env create erf_netcdf
+          spack env activate erf_netcdf
+          spack config add 'packages:all:require:target=x86_64_v3'
+          spack config add 'packages:all:providers:mpi:[openmpi]'
+          spack add netcdf-c netcdf-fortran parallel-netcdf hdf5 openmpi
+          spack concretize -f --fresh
+          spack mirror add --unsigned --oci-username-variable GHCR_USER --oci-password-variable GHCR_TOKEN \
+            erf-buildcache oci://ghcr.io/larenspear/spack-buildcache
+          spack install --deprecated
+          spack find -lv openmpi hdf5 netcdf-c parallel-netcdf
+          /usr/bin/python3 - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          lock = json.loads((Path(os.environ['SPACK_ENV'])/'spack.lock').read_text())
+          print('Spack concrete DAG fingerprint:', hashlib.sha256('\n'.join(sorted(lock['concrete_specs'])).encode()).hexdigest())
+          PY
 
-    - name: Setup Spack
-      uses: spack/setup-spack@16b756799ede8b28951287f89bcd3fdb32ec1ca3 # v3.0.0
-      with:
-        spack_path: ${{ github.workspace }}/spack_install_dir
-        spack_ref: cd657f2c90770f5722715f6a0f95d7a5a359359b
-        packages_ref: fa11df3be41f58bac19b73346422e06b103ee5b5
+      - name: Configure ERF
+        run: |
+          . "$GITHUB_WORKSPACE/spack_install_dir/share/spack/setup-env.sh"
+          spack env activate erf_netcdf
+          HDF5_ROOT=$(spack location -i hdf5); export HDF5_ROOT
+          NETCDF_ROOT=$(spack location -i netcdf-c); export NETCDF_ROOT
+          pkg-config --modversion fftw3
+          mpiexec --version
+          cmake -S "$ERF_DIR" -B "$ERF_DIR/build" \
+            -DCMAKE_INSTALL_PREFIX:PATH="$GITHUB_WORKSPACE/erf-install" \
+            -DCMAKE_BUILD_TYPE:STRING=RelWithDebInfo \
+            -DCMAKE_CXX_FLAGS_RELWITHDEBINFO='-O2 -g1 -DNDEBUG' \
+            -DAMReX_ASSERTIONS:BOOL=ON -DCMAKE_CXX_COMPILER_LAUNCHER=ccache \
+            -DERF_DIM:STRING=3 -DERF_ENABLE_MPI:BOOL=ON \
+            -DERF_PARALLEL_TEST_ALLOW_OVERSUBSCRIBE:BOOL=ON '-DERF_PARALLEL_TEST_NRANKS:STRING=1;2;4' \
+            -DERF_PRECISION:STRING=DOUBLE -DERF_PARTICLES_PRECISION:STRING=DOUBLE -DERF_ENABLE_PARTICLES:BOOL=ON \
+            -DERF_ENABLE_NETCDF:BOOL=OFF -DERF_ENABLE_HDF5:BOOL=OFF -DERF_ENABLE_RRTMGP:BOOL=OFF \
+            -DERF_ENABLE_FFT:BOOL="$FFT" -DHDF5_ROOT="$HDF5_ROOT" -DNETCDF_ROOT="$NETCDF_ROOT" \
+            -DERF_ENABLE_TESTS:BOOL=ON -DERF_ENABLE_ALL_WARNINGS:BOOL=ON -DERF_ENABLE_FCOMPARE:BOOL=ON \
+            -DPython3_EXECUTABLE=/usr/bin/python3
+          grep -Fx "ERF_ENABLE_FFT:BOOL=$FFT" "$ERF_DIR/build/CMakeCache.txt"
+          header="$ERF_DIR/build/Submodules/AMReX/AMReX_Config_3D.H"
+          test -r "$header"
+          if grep -Eq '^#define AMREX_USE_FFT([[:space:]]|$)' "$header"; then test "$FFT" = ON; else test "$FFT" = OFF; fi
 
-    - name: Install CA certificates
-      run: |
-        sudo apt-get update
-        sudo apt-get install -y ca-certificates python3-netcdf4 python3-numpy
-        sudo update-ca-certificates
+      - name: Compile and link from an empty compiler cache
+        id: build
+        env:
+          CCACHE_COMPRESS: '1'
+          CCACHE_COMPRESSLEVEL: '10'
+        run: |
+          ccache -z
+          if ! /usr/bin/time -f '%e' -o "$RUNNER_TEMP/build.seconds" \
+            cmake --build "$ERF_DIR/build" --parallel 2 --verbose > "$RUNNER_TEMP/build.log" 2>&1; then
+            grep -Ei 'fatal error:|: error:|undefined reference' "$RUNNER_TEMP/build.log" | head -40 || true
+            tail -80 "$RUNNER_TEMP/build.log"
+            exit 1
+          fi
+          printf 'Cold build seconds: '; cat "$RUNNER_TEMP/build.seconds"
+          ccache -s
+          ldd "$ERF_DIR/build/Exec/erf_exec" | grep -E 'libmpi|libfftw' || true
 
-    - name: set up NetCDF
-      run: |
-        echo ${{ github.workspace }}
-        echo ${{ runner.workspace }}
-        . ${{ github.workspace }}/spack_install_dir/share/spack/setup-env.sh
-        export SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt
-        export REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt
-        export CURL_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt
-        spack env create erf_netcdf
-        spack env activate erf_netcdf
-        spack config add "packages:all:require:target=x86_64_v3"
-        spack config add "packages:all:providers:mpi:[openmpi]"
-        spack add netcdf-c netcdf-fortran parallel-netcdf hdf5 openmpi
-        spack concretize -f --fresh
-        spack mirror add --unsigned \
-          --oci-username-variable GHCR_USER --oci-password-variable GHCR_TOKEN \
-          erf-buildcache oci://ghcr.io/${{ github.repository_owner }}/spack-buildcache
-        spack install --deprecated
-        spack find -lv openmpi hdf5 netcdf-c parallel-netcdf
-      env:
-        GHCR_USER: ${{ github.actor }}
-        GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Check registration and FFT coverage
+        id: registry
+        working-directory: ${{ github.workspace }}/erf_clone/build
+        run: |
+          Tests/Unit/erf_unit_tests --gtest_list_tests > "$RUNNER_TEMP/unit-list.txt"
+          grep -Eq '^[A-Za-z0-9_].*\.$' "$RUNNER_TEMP/unit-list.txt"
+          /usr/bin/python3 - <<'PY'
+          import json, os, subprocess
+          from pathlib import Path
+          root = Path(os.environ['RUNNER_TEMP']); fft = os.environ['FFT']; target = 'FFTProjection_StretchedOutflowTop'
+          for label in ('unit', 'parallel', 'regression'):
+              tests = json.loads(subprocess.check_output(['ctest','--show-only=json-v1','-L',label]))['tests']
+              enabled = [t['name'] for t in tests if not any(p['name']=='DISABLED' and p['value'] for p in t.get('properties', []))]
+              assert enabled and len(enabled)==len(set(enabled)) and not any('NOT_BUILT' in n for n in enabled)
+              (root/(label+'.names.json')).write_text(json.dumps(sorted(enabled)))
+              print(f'{label}: {len(enabled)} enabled, {len(tests)-len(enabled)} disabled')
+              if label=='regression': assert (target in enabled) == (fft=='ON')
+          PY
 
-    - name: Configure Project and Generate Build System
-      run: |
-        . ${{ github.workspace }}/spack_install_dir/share/spack/setup-env.sh
-        spack env activate erf_netcdf
-        HDF5_ROOT=$(spack location -i hdf5); export HDF5_ROOT
-        NETCDF_ROOT=$(spack location -i netcdf-c); export NETCDF_ROOT
-        cmake \
-          -B${ERF_DIR}/build \
-          -DCMAKE_INSTALL_PREFIX:PATH=${ERF_DIR}/install \
-          -DCMAKE_BUILD_TYPE:STRING=RelWithDebInfo \
-          -DCMAKE_CXX_FLAGS_RELWITHDEBINFO="-O2 -g1 -DNDEBUG" \
-          -DAMReX_ASSERTIONS:BOOL=ON \
-          -DCMAKE_CXX_COMPILER_LAUNCHER=ccache \
-          -DERF_DIM:STRING=3 \
-          -DERF_ENABLE_MPI:BOOL=ON \
-          -DERF_PARALLEL_TEST_ALLOW_OVERSUBSCRIBE:BOOL=ON \
-          '-DERF_PARALLEL_TEST_NRANKS:STRING=1;2;4' \
-          -DERF_ENABLE_PARTICLES:BOOL=${{matrix.particles}} \
-          -DERF_ENABLE_NETCDF:BOOL=${{matrix.netcdf}} \
-          -DERF_ENABLE_HDF5:BOOL=${{matrix.netcdf}} \
-          -DERF_ENABLE_KOKKOS:BOOL=ON \
-          -DHDF5_ROOT=${HDF5_ROOT} \
-          -DNETCDF_ROOT=${NETCDF_ROOT} \
-          -DERF_ENABLE_RRTMGP:BOOL=${{matrix.rrtmgp}} \
-          -DERF_ENABLE_TESTS:BOOL=ON \
-          -DERF_ENABLE_ALL_WARNINGS:BOOL=ON \
-          -DERF_ENABLE_FCOMPARE:BOOL=ON \
-          -DPython3_EXECUTABLE=/usr/bin/python3 \
-          ${ERF_DIR};
+      - name: Unit tests
+        working-directory: ${{ github.workspace }}/erf_clone/build
+        run: /usr/bin/time -f '%e' -o "$RUNNER_TEMP/unit.seconds" ctest -L unit -j 4 --output-on-failure --no-tests=error --output-junit "$RUNNER_TEMP/unit.xml"
 
-    - name: Compile and Link
-      shell: bash
-      run: |
-        export CCACHE_COMPRESS=1
-        export CCACHE_COMPRESSLEVEL=10
-        ccache -z
-        build_start=$(date +%s)
+      - name: Parallel tests
+        if: ${{ !cancelled() && steps.registry.outcome == 'success' }}
+        working-directory: ${{ github.workspace }}/erf_clone/build
+        run: /usr/bin/time -f '%e' -o "$RUNNER_TEMP/parallel.seconds" ctest -L parallel --output-on-failure --no-tests=error --output-junit "$RUNNER_TEMP/parallel.xml"
 
-        cmake --build ${ERF_DIR}/build --parallel 2 --verbose \
-        2>&1 | tee -a ${ERF_DIR}/build-output.txt;
+      - name: Full regression tests
+        if: ${{ !cancelled() && steps.registry.outcome == 'success' }}
+        working-directory: ${{ github.workspace }}/erf_clone/build
+        env:
+          PRTE_MCA_rmaps_default_mapping_policy: :oversubscribe
+        run: |
+          if ! /usr/bin/time -f '%e' -o "$RUNNER_TEMP/regression.seconds" \
+            ctest -L regression --parallel "$(nproc)" -VV --no-tests=error --output-junit "$RUNNER_TEMP/regression.xml" > "$RUNNER_TEMP/regression.log" 2>&1; then
+            grep -E 'The following tests FAILED|[0-9]+ - .+ \((Failed|Timeout|Not Run|SEGFAULT|Subprocess aborted)\)' "$RUNNER_TEMP/regression.log" | tail -60 || true
+            tail -50 "$RUNNER_TEMP/regression.log"
+            exit 1
+          fi
+          grep -E 'level 0: [0-9]+ solves; residual / divergence before:' "$RUNNER_TEMP/regression.log" | head -8 || true
+          tail -30 "$RUNNER_TEMP/regression.log"
 
-        echo '```' >> "$GITHUB_STEP_SUMMARY"
-        ccache --evict-older-than "$(( $(date +%s) - build_start + 120 ))s"
-        ccache -s | tee -a "$GITHUB_STEP_SUMMARY"
-        echo '```' >> "$GITHUB_STEP_SUMMARY"
-        du -hs ~/.cache/ccache
+      - name: Record counts, wall times and per-case results
+        if: ${{ !cancelled() && steps.registry.outcome == 'success' }}
+        run: |
+          /usr/bin/python3 - <<'PY'
+          import json, os, xml.etree.ElementTree as ET
+          from pathlib import Path
+          root = Path(os.environ['RUNNER_TEMP']); fft = os.environ['FFT']; complete = True
+          # GNU time prepends a status diagnostic for a failing command; seconds are last.
+          def seconds(phase): return float((root/(phase+'.seconds')).read_text().splitlines()[-1])
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as summary:
+              print(f'### FFT {fft}\n\nCold build: {seconds("build"):.2f} s', file=summary)
+              for label in ('unit','parallel','regression'):
+                  xml=root/(label+'.xml'); expected=set(json.loads((root/(label+'.names.json')).read_text())); ran=set(); failed=[]; skipped=set()
+                  if xml.exists():
+                      for t in ET.parse(xml).iterfind('.//testcase'):
+                          name=t.attrib['name']
+                          if t.find('skipped') is not None or t.get('status') in ('disabled','notrun'):
+                              if name in expected: skipped.add(name)
+                              continue
+                          assert name not in ran; ran.add(name)
+                          bad=t.find('failure') is not None or t.find('error') is not None
+                          if bad: failed.append(name)
+                          print('FFT_CASE '+json.dumps([label,name,float(t.attrib['time']),'fail' if bad else 'pass']))
+                  wall=seconds(label) if (root/(label+'.seconds')).exists() else None
+                  missing=expected-ran-skipped; unexpected=ran-expected
+                  data=dict(fft=fft,source=os.environ['SOURCE_SHA'],label=label,enabled=len(expected),executed=len(ran),failed=failed,skipped_enabled=sorted(skipped),missing=sorted(missing),unexpected=sorted(unexpected),seconds=wall,build_seconds=seconds('build'))
+                  print('FFT_RESULT '+json.dumps(data)); print(f'- {label}: {len(ran)}/{len(expected)} executed, {len(skipped)} skipped, {len(failed)} failures, {wall} s',file=summary)
+                  complete &= not (missing or unexpected or failed)
+                  if label=='regression' and fft=='ON': complete &= 'FFTProjection_StretchedOutflowTop' in ran
+          if not complete: raise SystemExit('Incomplete or failed tests; see FFT_RESULT lines')
+          PY
 
-    - name: Save Cache
-      if: always() && github.event_name != 'pull_request' && github.ref_name == github.event.repository.default_branch
-      uses: ./erf_clone/.github/actions/ccache-trunk
-      with:
-        mode: save
-        key: ${{ env.CCACHE_TRUNK_KEY }}
-        path: ~/.cache/ccache
-        token: ${{ secrets.GITHUB_TOKEN }}
-
-
-    - name: Report
-      run: |
-        build_log="${ERF_DIR}/build-output.txt"
-        if [ ! -f "$build_log" ] || [ ! -r "$build_log" ]; then
-          echo "::error::Missing or unreadable build log: $build_log"
-          exit 1
-        fi
-        grep -Ei "warning:|error:" "$build_log" \
-          | grep -Ev "Submodules/(amrex|AMReX|googletest)" | grep -Ev "lto-wrapper: warning:" | sort | uniq \
-          | awk 'BEGIN{i=0}{print $0}{i++}END{print "Warnings: "i}' > ${ERF_DIR}/build-output-warnings.txt
-        cat ${ERF_DIR}/build-output-warnings.txt
-        return=$(tail -n 1 ${ERF_DIR}/build-output-warnings.txt | awk '{print $2}')
-        test "${return}" -eq 0
-
-    - name: Check Unit Test Registration
-      run: |
-        Tests/Unit/erf_unit_tests --gtest_list_tests | tee ${{ github.workspace }}/unit-test-list.txt
-        grep -Eq '^[A-Za-z0-9_].*\.$' ${{ github.workspace }}/unit-test-list.txt
-      working-directory: ${{ github.workspace }}/erf_clone/build
-
-    - name: Run Serial Unit Tests
-      run: |
-        ctest -L unit -j 4 --output-on-failure --no-tests=error
-      working-directory: ${{ github.workspace }}/erf_clone/build
-
-    - name: Run Parallel Tests
-      run: |
-        ctest -L parallel --output-on-failure --no-tests=error
-      working-directory: ${{ github.workspace }}/erf_clone/build
-
-    - name: CMake Regression Tests # see file ERF/Tests/CTestList.cmake
-      env:
-        PRTE_MCA_rmaps_default_mapping_policy: :oversubscribe
-      run: |
-        if [ "${{ github.event_name }}" = "pull_request" ]; then
-          ctest -L '^(radiation|netcdf|wrfinput)$' --parallel "$(nproc)" -VV --no-tests=error
-        else
-          ctest -L regression --parallel "$(nproc)" -VV
-        fi
-      working-directory: ${{ github.workspace }}/erf_clone/build
-
-    - name: Upload backtraces from failed tests
-      if: failure()
-      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-      with:
-        name: backtraces-gcc-rrtmgp-netcdf-${{matrix.netcdf}}-rrtmgp-${{matrix.rrtmgp}}
-        path: |
-          ${{ github.workspace }}/erf_clone/build/Testing/Temporary/LastTest.log
-          ${{ github.workspace }}/erf_clone/build/Testing/Temporary/LastTestsFailed.log
-          ${{ github.workspace }}/erf_clone/build/Tests/**/Backtrace.*
-        if-no-files-found: ignore
-        retention-days: 14
-        overwrite: true
-
-    - name: Push Spack binaries to GHCR
-      if: always() && github.event_name != 'pull_request'
-      continue-on-error: true
-      env:
-        GHCR_USER: ${{ github.actor }}
-        GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      run: |
-        . ${{ github.workspace }}/spack_install_dir/share/spack/setup-env.sh
-        spack env activate erf_netcdf
-        spack buildcache push --unsigned --update-index --without-build-dependencies erf-buildcache
+      - name: Check compiler warnings
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: |
+          awk 'tolower($0) ~ /warning:|error:/ && $0 !~ /Submodules\/(amrex|AMReX|googletest)/ && $0 !~ /lto-wrapper: warning:/ {print}' "$RUNNER_TEMP/build.log" | sort -u > "$RUNNER_TEMP/build-warnings.txt"
+          wc -l "$RUNNER_TEMP/build-warnings.txt"
+          head -50 "$RUNNER_TEMP/build-warnings.txt"
+          test ! -s "$RUNNER_TEMP/build-warnings.txt"
